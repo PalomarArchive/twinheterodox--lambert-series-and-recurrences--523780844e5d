@@ -14,6 +14,12 @@ Run `make check` with Python 3.9 or newer and NumPy. The two programs independen
 
 [Reproduction details](README.txt) · [Verification programs](checks/) · [Audit scope](review/scope.txt)
 
+## Lean formalization
+
+[Hexagon 2611.01509v1](https://hexagonmath.org/2611.01509v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/529e949b5678f768c842f99e5d6d0c7071282673/prime-square-lambert-digits/lean/README.md)
+
+Lean proves the digit laws for coprime exponents and signed weights, the shift limit and positive limiting frequencies for every binary word in the prime-square example. The numerical interval for ones uses four explicit finite estimates. The [proof guide](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/529e949b5678f768c842f99e5d6d0c7071282673/prime-square-lambert-digits/lean/README.md#numerical-scope) lists them.
+
 ## License
 
 Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
