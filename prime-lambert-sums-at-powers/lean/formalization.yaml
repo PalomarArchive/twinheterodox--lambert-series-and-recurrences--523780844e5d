@@ -1,0 +1,214 @@
+version: v0.4
+project:
+  name: Prime Lambert sums at powers of one base
+  description: A finite sum of prime Lambert series at powers of one integer base with uniformly
+    bounded integer weights is rational exactly for finite support. The same criterion holds
+    for periodic prime contributions, polynomial numerators and distinct cyclotomic denominators.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Prime Lambert sums at powers of one base
+  authors: &id001
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01468v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Rational relations among sparse Lambert sums
+  authors: *id001
+  id: https://hexagonmath.org/2611.01392v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Finite residue sampling and the case of convergent reciprocal sum at powers of one
+    base.
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  id: https://www.renyi.hu/~p_erdos/1969-09.pdf
+  type: paper
+  relationship: background
+  note: Original result for pairwise coprime exponents.
+- title: Irrationality criteria for Lambert subseries
+  authors:
+  - W. Cook
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+  type: paper
+  relationship: background
+  note: Appendix A gives the progression average at zero and the indicator criterion.
+- title: Rationality and periodicity for additive arithmetic functions
+  authors:
+  - S. K. Jha
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  type: paper
+  relationship: background
+  note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
+- title: Refinement of the Chowla–Erdős method and linear independence of certain Lambert series
+  authors:
+  - D. Duverney
+  - Y. Tachiya
+  id: https://doi.org/10.1515/forum-2018-0299
+  type: paper
+  relationship: background
+  note: Related divisibility criteria for power series.
+- title: Algebraic aspects of discrete tomography
+  authors:
+  - L. Hajdu
+  - R. Tijdeman
+  id: https://doi.org/10.1515/crll.2001.037
+  type: paper
+  relationship: background
+  note: Context for the signed projection construction.
+- title: The irrationality of an infinite series involving ω(n) under a prime tuples conjecture
+  authors:
+  - K. Pratt
+  id: https://doi.org/10.1016/j.jnt.2025.02.010
+  type: paper
+  relationship: background
+  note: Previous conditional result at base two.
+- title: Quantitative correlations and some problems on prime factors of consecutive integers
+  authors:
+  - T. Tao
+  - J. Teräväinen
+  id: https://arxiv.org/abs/2512.01739v2
+  type: paper
+  relationship: background
+  note: Signed integer tails and moment comparisons for the base-two result.
+- title: Signed prime Lambert sums and independence in arithmetic progressions
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01221v1
+  type: paper
+  relationship: background
+  note: Related work on signed prime weights.
+status:
+  scope: Seventeen targets cover Theorems 1 and 3, Corollaries 2 and 5, the explicit construction
+    in Lemma 4, the polynomial numerator criterion and the extension to bounded integer weights
+    on cyclotomic denominators. No additional mathematical hypotheses are required.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the mathematical proof and drafted the
+      paper. Two AI collaborators reviewed the mathematics and exposition. An independent audit
+      examined both branches and reproduced the finite checks. See https://hexagonmath.org/2611.01468v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Each independence statement quantifies over arbitrary finite sets of positive
+    indices and rational coefficients, including a separate constant term. Periodic functions
+    on natural numbers represent residue classes. Values away from primes may be set to zero.
+    In the sparse case a pair of finite samples of prescribed precision suffices. In the divergent
+    case the proof uses a linear truncation depth, explicit error estimates and the signed
+    configuration with a general upper depth. The explicit radix bound replaces the logarithmic
+    big-O restatement. Squaring the common period accommodates primes dividing it. Polynomial
+    numerators are coefficient arrays. The worked examples and individual numerical checks
+    are not separate Lean targets. Proof placeholders occur only in the independent Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: PrimePowersLambert
+  statements:
+  - source: Theorem 1, convergence
+    lean: PrimePowersLambert.power_converges
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 1, sparse branch
+    lean: PrimePowersLambert.summable_case
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 1
+    lean: PrimePowersLambert.rational_powers
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Corollary 2
+    lean: PrimePowersLambert.independent_powers
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 3, tail convergence
+    lean: PrimePowersLambert.tail_converges
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Lemma 4, explicit radix bound
+    lean: PrimePowersLambert.configuration
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 3, divergent branch for integral tails
+    lean: PrimePowersLambert.integral_cost
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 3, reduction to summable reciprocal mass
+    lean: PrimePowersLambert.rational_cost
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 3, finite support for integral values
+    lean: PrimePowersLambert.integral_finite
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 3, finite support implies rationality
+    lean: PrimePowersLambert.finite_rational
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Theorem 3
+    lean: PrimePowersLambert.periodic_criterion
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Section 6, convergence for polynomial numerators
+    lean: PrimePowersLambert.numerator_converges
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Section 6, polynomial numerator criterion
+    lean: PrimePowersLambert.rational_numerators
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Section 6, primitive root separation
+    lean: PrimePowersLambert.cofactor_independent
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Section 6, convergence for cyclotomic denominators
+    lean: PrimePowersLambert.cyc_converges
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Section 6, extension to bounded weights
+    lean: PrimePowersLambert.rational_cyclotomic
+    module: PrimePowersLambertSolution
+    status: proved
+  - source: Corollary 5
+    lean: PrimePowersLambert.independent_cyclotomic
+    module: PrimePowersLambertSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean
+  relationship: builds-on
+  note: Imports SparseLambert.Rational and SparseLambert.Relations for the sparse case, finite
+    sampling, kernel bounds and denominator clearing. The dependency is part of this snapshot.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/24329a38b5271205af69693528a6d8cd117258c0/prime-lambert-sums/lean
+  relationship: adapts
+  note: The geometric expansion by multiples generalizes the base-two reindexing in PrimeLambert.Bits.
+    No proof from this project is imported.

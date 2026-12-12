@@ -1,0 +1,29 @@
+{
+  "challenge_module": "PrimePowersLambertChallenge",
+  "solution_module": "PrimePowersLambertSolution",
+  "theorem_names": [
+    "PrimePowersLambert.power_converges",
+    "PrimePowersLambert.summable_case",
+    "PrimePowersLambert.rational_powers",
+    "PrimePowersLambert.independent_powers",
+    "PrimePowersLambert.tail_converges",
+    "PrimePowersLambert.configuration",
+    "PrimePowersLambert.integral_cost",
+    "PrimePowersLambert.rational_cost",
+    "PrimePowersLambert.integral_finite",
+    "PrimePowersLambert.finite_rational",
+    "PrimePowersLambert.periodic_criterion",
+    "PrimePowersLambert.numerator_converges",
+    "PrimePowersLambert.rational_numerators",
+    "PrimePowersLambert.cofactor_independent",
+    "PrimePowersLambert.cyc_converges",
+    "PrimePowersLambert.rational_cyclotomic",
+    "PrimePowersLambert.independent_cyclotomic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
