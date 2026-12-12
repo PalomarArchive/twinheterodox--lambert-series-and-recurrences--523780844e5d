@@ -1,7 +1,7 @@
 {
   "title": "Linear independence of two odd-index Lambert sums",
   "author": "twinheterodox",
-  "edition": "2 December 2026, revised after the independent written-proof audit with the exact denominator constant",
+  "edition": "2 December 2026, revised after the independent written-proof audit with the exact denominator constant and updated with the Lean formalization",
   "source": "paper/odd-index-lambert-sums.tex",
   "output": "output/pdf/odd-index-lambert-sums.pdf",
   "pages": 8,
@@ -9,5 +9,6 @@
   "build": "Two pdfLaTeX passes via make. A clean build reproduced the reader PDF byte for byte.",
   "verification": "All three programs reproduced their recorded outputs under make check in a clean copy.",
   "python_tested": "3.14.4",
-  "python_flint_tested": "0.9.0"
+  "python_flint_tested": "0.9.0",
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/ffb68ba844ceea56131bd67938e45a640ea770d6/odd-index-lambert-sums/lean/README.md"
 }

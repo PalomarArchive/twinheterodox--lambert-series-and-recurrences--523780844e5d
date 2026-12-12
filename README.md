@@ -23,7 +23,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 - [A weighted reciprocal Lucas sum lies outside ℚ(√5)](weighted-even-lucas-reciprocals/output/pdf/weighted-even-lucas-reciprocals.pdf) · [Source and checks](weighted-even-lucas-reciprocals/) · [Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/f6baa1c6125ae7a29bb9af216c3e97a76a045421/weighted-even-lucas-reciprocals/lean/README.md)
 - [The alternating sum of reciprocal Fibonacci cubes is irrational](alternating-lucas-cubes/output/pdf/alternating-lucas-cubes.pdf) · [Source and checks](alternating-lucas-cubes/) · [Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8228b283b4390e3ea1fb266af4693cdd777ea6a5/alternating-lucas-cubes/lean/README.md)
 - [A signed sum of reciprocal Fibonacci squares](signed-fibonacci-squares/output/pdf/signed-fibonacci-squares.pdf) · [Source and checks](signed-fibonacci-squares/README.md)
-- [Linear independence of two odd-index Lambert sums](odd-index-lambert-sums/output/pdf/odd-index-lambert-sums.pdf) · [Source and checks](odd-index-lambert-sums/)
+- [Linear independence of two odd-index Lambert sums](odd-index-lambert-sums/output/pdf/odd-index-lambert-sums.pdf) · [Source and checks](odd-index-lambert-sums/) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/ffb68ba844ceea56131bd67938e45a640ea770d6/odd-index-lambert-sums/lean/README.md)
 
 ## Lambert series at algebraic bases
 
