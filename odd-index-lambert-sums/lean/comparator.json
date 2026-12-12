@@ -1,0 +1,18 @@
+{
+  "challenge_module": "OddLambertChallenge",
+  "solution_module": "OddLambertSolution",
+  "theorem_names": [
+    "OddLambert.has_linear",
+    "OddLambert.irrational_integer",
+    "OddLambert.irrational_linear",
+    "OddLambert.independent",
+    "OddLambert.irrational_shift",
+    "OddLambert.square_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

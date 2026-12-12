@@ -1,0 +1,123 @@
+version: v0.4
+project:
+  name: Linear independence of two odd-index Lambert sums
+  description: For every integer base b ≥ 2 the odd-index Lambert sums A and B with weights
+    1 and d² are linearly independent together with 1 over the rationals. For each rational
+    r the series of weight d² − r is irrational.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Linear independence of two odd-index Lambert sums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00222v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Linear independence of reciprocal and reciprocal-cube sums of Lucas sequences
+  authors:
+  - Shawn Krisman
+  id: https://hexagonmath.org/2611.00702v1
+  type: paper
+  relationship: background
+  note: Mixed determinant, nonvanishing and decay.
+- title: The series ∑ b³ⁿ/(b²ⁿ − 1)³ is irrational for every integer b ≥ 2
+  authors:
+  - Shawn Krisman
+  id: https://hexagonmath.org/2612.00128v1
+  type: paper
+  relationship: background
+  note: Denominator estimates and divisibility at primes dividing the base.
+status:
+  scope: Theorem 1 including the full range of bases and rational shifts. Six unconditional
+    statements cover convergence for real coefficients, irrationality for nonzero integer or
+    rational weights, independence with 1, the shifted series and B at base two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the proof and drafted the paper. Two
+      collaborating AI reviewers examined the draft. A separate AI audit checked signed weights
+      and the denominator constant. See https://hexagonmath.org/2612.00222v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed the Lean proof locally by adapting LucasInd and LucasB, verifying
+      the mixed estimates and identifying the moment series with the odd-index sums. The project
+      uses Mathlib, Comparator, Con-Ron and NanoDa.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: The series use d = 2k + 1 starting at k = 0. The proof shows that every nonzero
+    rational combination of the two sums is irrational and deduces independence with 1. At
+    order one it allows an extra factor b − 1. It uses the sufficient cubic cost coefficient
+    1055/1000 below 19/18. The exact coefficient evaluation and the finite checks are outside
+    the targets. Placeholders occur only in the separate Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: OddLambert
+  statements:
+  - source: Section 1, convergence of the odd series
+    lean: OddLambert.has_linear
+    module: OddLambertSolution
+    status: proved
+  - source: Section 2, integer coefficients
+    lean: OddLambert.irrational_integer
+    module: OddLambertSolution
+    status: proved
+  - source: Theorem 1, rational combinations
+    lean: OddLambert.irrational_linear
+    module: OddLambertSolution
+    status: proved
+  - source: Theorem 1, linear independence
+    lean: OddLambert.independent
+    module: OddLambertSolution
+    status: proved
+  - source: Theorem 1, shifted series
+    lean: OddLambert.irrational_shift
+    module: OddLambertSolution
+    status: proved
+  - source: Section 1, the series at base two
+    lean: OddLambert.square_two
+    module: OddLambertSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/telaviv/lucas-reciprocal-independence/tree/56f890cf97e2e2a2e260929cf6ce8d6b90476014
+  relationship: adapts
+  note: Ports selected LucasInd modules to Lean 4.36, including the mixed moments and determinant
+    estimates.
+- id: https://github.com/telaviv/lucas-b-irrationality/tree/51aae2c919b2d295fd15a8d74e32bd33c81c0a57
+  relationship: adapts
+  note: Extends LucasB to signed mixed moments. Changes the estimates at primes dividing the
+    base, the even and odd order denominator proofs and the exponent at order one.
+- id: https://github.com/telaviv/lucas-zeta3-irrationality/tree/daf7bd64b7b9c08c35d9e65e00d221a439770797
+  relationship: builds-on
+  note: LucasU is the basis for the two adapted projects. The retained file headers identify
+    the source arguments.
+- id: https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/lean
+  relationship: builds-on
+  note: Earlier QZeta3 formalization underlying parts of the determinant method via LucasU.
+    See NOTICE.

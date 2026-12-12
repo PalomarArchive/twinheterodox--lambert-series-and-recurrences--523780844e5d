@@ -1,0 +1,34 @@
+Odd-index Lambert sums
+Modifications by twinheterodox, 2026. Licensed under Apache-2.0.
+
+https://github.com/telaviv/lucas-reciprocal-independence/tree/56f890cf97e2e2a2e260929cf6ce8d6b90476014
+Ports selected LucasInd modules to Lean 4.36, including the mixed moments and determinant estimates.
+
+lean_fibzeta
+Copyright 2026 Shawn Krisman. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Some files are adapted from the Lean formalisation QZeta3 in
+https://github.com/uplift-universal-inc/qzeta_3-irrationality (directory lean/, Apache License 2.0,
+Lean formalisation by F. Solomon Admasu, v0.1.0, 2026-10-11). Each adapted file says so in its header and
+states what was changed.
+
+LucasU generalises lean_fibzeta (FibZeta); files adapted from it say so in their header.
+
+LucasInd generalises lean_lucasu (LucasU); files adapted from it say so in their header.
+
+https://github.com/telaviv/lucas-b-irrationality/tree/51aae2c919b2d295fd15a8d74e32bd33c81c0a57
+Extends LucasB to signed mixed moments. Changes the estimates at primes dividing the base, the even and odd order denominator proofs and the exponent at order one.
+
+lucas-b-irrationality
+Copyright 2026 Shawn Krisman. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Lean 4 proof that the series sum_{n>=1} b^{3n}/(b^{2n}-1)^3 is irrational for every integer b >= 2.
+
+The construction and several ingredients are imported from the Lean formalisation LucasU,
+https://github.com/telaviv/lucas-zeta3-irrationality (Apache License 2.0), used as a Lake dependency at commit
+daf7bd64b7b9c08c35d9e65e00d221a439770797. A few files here are adapted from LucasU files; each says so in its header.
+
+Through LucasU, some of those files descend from the Lean formalisation QZeta3 in
+https://github.com/uplift-universal-inc/qzeta_3-irrationality (directory lean/, Apache License 2.0, Lean
+formalisation by F. Solomon Admasu, v0.1.0, 2026-10-11). Each adapted file names its source and states what was
+changed.
