@@ -1,0 +1,21 @@
+{
+  "challenge_module": "SignedSquaresChallenge",
+  "solution_module": "SignedSquaresSolution",
+  "theorem_names": [
+    "SignedSquares.fibonacci",
+    "SignedSquares.irrational",
+    "SignedSquares.exclusion",
+    "SignedSquares.strides",
+    "SignedSquares.traces",
+    "SignedSquares.fib_identity",
+    "SignedSquares.trace_identity",
+    "SignedSquares.paired",
+    "SignedSquares.signed"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

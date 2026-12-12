@@ -1,0 +1,15 @@
+A signed sum of reciprocal Fibonacci squares
+twinheterodox
+
+QChi3 contains portions of Shawn Krisman's integer-base formalization
+at https://github.com/telaviv/q-chi3-irrationality/tree/e271c569cd13b782e4955c153922501b30950bec
+under the Apache License, Version 2.0. See UPSTREAM-NOTICE and
+NOTICE_UPLIFT.md for the original notices. The modules have been
+adapted for Lean 4.36.0 with exposed declarations, public imports
+and updated totient and multiplicity lemmas. QChi3.Main retains the
+integrality argument and numerical bounds needed here.
+
+The QZeta3 modules come from the sibling algebraic-base-lambert-values
+package. Its NOTICE credits the upstream authors. SignedSquares adapts
+the determinant and norm arguments from weighted-even-lucas-reciprocals
+to the character of conductor three.

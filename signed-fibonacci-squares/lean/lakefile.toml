@@ -1,0 +1,28 @@
+name = "signed-fibonacci-squares"
+version = "0.1.0"
+defaultTargets = ["SignedSquares"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "algebraic-base-lambert-values"
+path = "../../algebraic-base-lambert-values/lean"
+
+[[require]]
+name = "weighted-even-lucas-reciprocals"
+path = "../../weighted-even-lucas-reciprocals/lean"
+
+[[lean_lib]]
+name = "SignedSquares"
+
+[[lean_lib]]
+name = "SignedSquaresChallenge"
+
+[[lean_lib]]
+name = "SignedSquaresSolution"
+
+[[lean_lib]]
+name = "QChi3"

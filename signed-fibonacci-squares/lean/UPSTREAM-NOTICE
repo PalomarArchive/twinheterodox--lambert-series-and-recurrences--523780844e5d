@@ -1,0 +1,15 @@
+chi3-lambert-irrationality
+Copyright 2026 Shawn Krisman. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Lean 4 proof that the series sum_{m>=1} m b^m/(b^{2m}+b^m+1) is irrational for every integer b >= 2.
+
+The directories QZeta3/ and QCatalan/, and the files LICENSE and NOTICE_UPLIFT.md, are unmodified copies of the
+directory lean/ of https://github.com/uplift-universal-inc/q-catalan-irrationality at commit
+92b487d (Apache License 2.0; Lean formalisation of the irrationality of beta_{1/p}(2) by uplift-universal-inc).
+NOTICE_UPLIFT.md is that project's own notice and describes its provenance, including the QZeta3 code from
+https://github.com/uplift-universal-inc/qzeta_3-irrationality.
+
+Several files in QChi3/ adapt files from QZeta3/ or QCatalan/. Each of them names its source in its header
+and states what was changed. The files in QChi3/Cost/ follow the pattern of LucasB/Cost in the author's
+https://github.com/telaviv/lucas-b-irrationality (Apache License 2.0). QChi3/Main.lean copies two lemmas
+from that repository and from https://github.com/telaviv/lucas-zeta3-irrationality (Apache License 2.0).
