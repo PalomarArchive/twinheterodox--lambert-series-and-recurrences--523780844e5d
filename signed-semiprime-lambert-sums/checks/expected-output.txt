@@ -1,0 +1,7 @@
+106 primes passed the two residue-class tests.
+207360 basis-coefficient checks of the two divisions passed.
+62500 signed graphs passed the cross-weight and first-crossing tests.
+975 early digit images met the three-quarters bound.
+1681 two-place rows passed all 12 projection checks.
+2304 choices between a residue and its half-integer translate passed.
+1536 retained quotients passed all congruence and exact-power tests.
