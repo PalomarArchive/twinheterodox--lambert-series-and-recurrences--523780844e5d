@@ -1,0 +1,27 @@
+{
+  "challenge_module": "SparseLambertChallenge",
+  "solution_module": "SparseLambertSolution",
+  "theorem_names": [
+    "SparseLambert.absolute",
+    "SparseLambert.translate",
+    "SparseLambert.period",
+    "SparseLambert.sample",
+    "SparseLambert.avoid",
+    "SparseLambert.cancel",
+    "SparseLambert.gap",
+    "SparseLambert.detection",
+    "SparseLambert.vanish",
+    "SparseLambert.rational_iff",
+    "SparseLambert.subseries_converges",
+    "SparseLambert.difference",
+    "SparseLambert.relations",
+    "SparseLambert.plus",
+    "SparseLambert.negative"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

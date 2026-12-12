@@ -1,0 +1,173 @@
+version: v0.4
+project:
+  name: Rational relations among sparse Lambert sums
+  description: For integer weights with summable absolute weight divided by the exponent, a
+    Lambert sum at an integer base of at least two is rational exactly for finite support.
+    Also proves the symmetric difference criterion, rational relations and the two other denominators.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Rational relations among sparse Lambert sums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01392v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  id: https://www.renyi.hu/~p_erdos/1969-09.pdf
+  type: paper
+  relationship: background
+  note: Original result for pairwise coprime exponents.
+- title: Irrationality criteria for Lambert subseries
+  authors:
+  - W. Cook
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+  type: paper
+  relationship: background
+  note: Appendix A gives the progression average at zero and the indicator criterion.
+- title: Reciprocal Mersenne subseries
+  authors:
+  - W. Cook
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+  type: paper
+  relationship: background
+  note: Precursor for commuting differences at distinct prime powers.
+- title: Rationality and periodicity for additive arithmetic functions
+  authors:
+  - S. K. Jha
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  type: paper
+  relationship: background
+  note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
+- title: Refinement of the Chowla–Erdős method and linear independence of certain Lambert series
+  authors:
+  - D. Duverney
+  - Y. Tachiya
+  id: https://doi.org/10.1515/forum-2018-0299
+  type: paper
+  relationship: background
+  note: Related divisibility criteria for power series.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  id: https://arxiv.org/abs/2406.17593v4
+  type: paper
+  relationship: background
+  note: Background on distinct subseries and the example outside reciprocal summability.
+status:
+  scope: Fifteen targets. Proves Theorem 1, Corollary 2, the finite rational relation criterion
+    and both parts of Corollary 5 with the hypotheses in the paper. The intermediate targets
+    include finite alternatives to the progression limit and the choice of shifts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the mathematical argument and drafted
+      the manuscript. Independent AI review checked the proof and the finite arithmetic. A
+      further review covered exposition. See https://hexagonmath.org/2611.01392v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: The proof takes one finite progression sample at each corner with a prescribed
+    tail tolerance. It bounds the sum over one period from above. The full grid lemma for arbitrary
+    infinite compatible residues and the exact period mean are unnecessary here. A common coprime
+    multiplier separates corners. A logarithmic offset and a square-root exclusion radius give
+    explicit estimates. The worked examples, partition application and counterexamples outside
+    the hypotheses are omitted. Natural indices include zero, whose term vanishes by division
+    by zero in Lean. The plus series explicitly starts at one. Only the separate Challenge
+    uses proof placeholders.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: SparseLambert
+  statements:
+  - source: Section 1, absolute convergence
+    lean: SparseLambert.absolute
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 2, translation by one
+    lean: SparseLambert.translate
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 2, upper bound from a period
+    lean: SparseLambert.period
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 2, finite sampling in place of the grid limit
+    lean: SparseLambert.sample
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 3, selection of shifts
+    lean: SparseLambert.avoid
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 3, exact cancellation
+    lean: SparseLambert.cancel
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 3, separation at a changed corner
+    lean: SparseLambert.gap
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 3, coefficient isolation with explicit error
+    lean: SparseLambert.detection
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 3, eventual vanishing with explicit bounds
+    lean: SparseLambert.vanish
+    module: SparseLambertSolution
+    status: proved
+  - source: Theorem 1
+    lean: SparseLambert.rational_iff
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 1, convergence for arbitrary selections
+    lean: SparseLambert.subseries_converges
+    module: SparseLambertSolution
+    status: proved
+  - source: Corollary 2
+    lean: SparseLambert.difference
+    module: SparseLambertSolution
+    status: proved
+  - source: Section 1, rational relations
+    lean: SparseLambert.relations
+    module: SparseLambertSolution
+    status: proved
+  - source: Corollary 5, plus denominator
+    lean: SparseLambert.plus
+    module: SparseLambertSolution
+    status: proved
+  - source: Corollary 5, negative base
+    lean: SparseLambert.negative
+    module: SparseLambertSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
