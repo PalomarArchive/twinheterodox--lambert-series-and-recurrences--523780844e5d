@@ -1,0 +1,23 @@
+name = "higher-weight-lucas-sums"
+version = "0.1.0"
+defaultTargets = ["HigherLucas"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "weighted-even-lucas-reciprocals"
+path = "../../lean"
+
+[[lean_lib]]
+name = "HigherLucas"
+
+[[lean_lib]]
+name = "HigherLucasChallenge"
+roots = ["HigherLucasChallenge"]
+
+[[lean_lib]]
+name = "HigherLucasSolution"
+roots = ["HigherLucasSolution"]

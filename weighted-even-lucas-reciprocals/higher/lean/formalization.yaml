@@ -1,0 +1,178 @@
+version: v0.4
+project:
+  name: Higher weighted Lucas sums and even q-beta values
+  description: An integer descent at reciprocal quadratic units and a quadratic-rate linear
+    independence criterion. The higher q-beta and Lucas rank bounds are conditional on explicit
+    residue, denominator and growth inputs.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11B39
+  - 33D15
+sources:
+- title: Higher weighted Lucas sums and even q-beta values
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00942v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Diophantine properties for q-analogues of Dirichlet's beta function at positive integers
+  authors:
+  - F. Jouhet
+  - E. Mosaki
+  id: https://arxiv.org/abs/0811.4287v1
+  type: paper
+  relationship: background
+  note: External residue, denominator and size estimates used to formulate the hypotheses.
+- title: Séries hypergéométriques basiques, q-analogues des valeurs de la fonction zêta et
+    séries d’Eisenstein
+  authors:
+  - C. Krattenthaler
+  - T. Rivoal
+  - W. Zudilin
+  id: https://arxiv.org/abs/math/0311033
+  type: paper
+  relationship: background
+  note: Background on small linear forms.
+- title: Irrationality of odd q-zeta values at real quadratic units
+  authors:
+  - S. Krisman
+  id: https://hexagonmath.org/2611.00693v2
+  type: paper
+  relationship: background
+  note: Background on inversion at quadratic units.
+- title: On the linear independence of numbers
+  authors:
+  - Yu. V. Nesterenko
+  id: https://www.mathnet.ru/eng/vmumm4058
+  type: paper
+  relationship: background
+  note: The version for quadratic rates and a distinguished unit coordinate is proved in this
+    project.
+- title: A weighted reciprocal Lucas sum lies outside ℚ(√5)
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00639v1
+  type: paper
+  relationship: background
+  note: The weight-two exclusion used to prove independence of the first pair.
+- title: Evaluation of reciprocal sums of hyperbolic functions using quasimodular forms
+  authors:
+  - W. Wang
+  id: https://arxiv.org/abs/2312.16929v2
+  type: paper
+  relationship: background
+  note: Related results for even powers in the numerator.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/f6baa1c6125ae7a29bb9af216c3e97a76a045421/weighted-even-lucas-reciprocals/lean
+  relationship: builds-on
+  note: Imports the exclusion theorem and the Lucas specialization from WeightedLucas.
+- id: https://github.com/twinheterodox/dirichlet-series/tree/baff58e0d2a8b2afff6901cf280bb9865feb407b/even-beta-independence/lean
+  relationship: adapts
+  note: Reuses the simultaneous approximation and rational coordinate arguments in three files
+    under Apache-2.0.
+- id: https://github.com/uplift-universal-inc/q-catalan-irrationality/tree/92b487d16bf83c7246defbd5a37195f7c34ec505/lean
+  relationship: builds-on
+  note: Transitive dependency of the imported weight-two theorem. Adapts the QCatalan determinant
+    and denominator estimates to algebraic bases.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/61a092b137d73afcfd83ae8ae8d463e883af3366/algebraic-base-lambert-values/lean
+  relationship: builds-on
+  note: Transitive dependency of the imported weight-two theorem. Reuses norm and growth estimates
+    for algebraic bases.
+- id: https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/lean
+  relationship: builds-on
+  note: Transitive dependency of the imported weight-two theorem. Adapts the QZeta3 determinant,
+    specialization and cyclotomic pole estimates.
+status:
+  scope: Ten statements. The quadratic-rate criterion, the algebra of inversion and the specialization
+    to integers are proved. The applications in Theorems 1 and 2 require the explicit hypotheses
+    Inputs or Family. Only the separate Challenge has proof placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Developed the argument and wrote the paper and coefficient checker under human
+      direction. An independent AI reviewer checked the descent, analytic bounds, finite rank
+      and asymptotic constant. See https://hexagonmath.org/2611.00942v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: The inversion and integrality lemmas are at the two real embeddings. The coefficient
+    of each pole sum uses the combined residue law. The exact construction, residue law, simultaneous
+    polynomial clearing, reciprocity of the cyclotomic product and the analytic estimates including
+    the height of the centered multiplier are hypotheses. Inputs uses the scale k² for odd
+    n = 2k+1. Series use total real sums. Convergence for the higher weights is outside the
+    scope. The asymptotic statement is the eventual lower bound for every smaller constant.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: HigherLucas
+  statements:
+  - source: Section 4, quadratic-rate rank criterion
+    lean: HigherLucas.nesterenko
+    module: HigherLucasSolution
+    status: proved
+  - source: Lemma 3, inversion after combining residues
+    lean: HigherLucas.inversion
+    module: HigherLucasSolution
+    status: proved
+  - source: Lemma 4, integrality at an integral trace given reciprocal factors and clearing
+    lean: HigherLucas.center
+    module: HigherLucasSolution
+    status: proved
+  - source: Sections 2 and 3, assembly of small integer forms
+    lean: HigherLucas.forms_of_inputs
+    module: HigherLucasSolution
+    status: proved
+  - source: Section 4, rank bound
+    lean: HigherLucas.rank_bound
+    module: HigherLucasSolution
+    status: proved
+  - source: Theorem 2, finite rank under the stated inputs
+    lean: HigherLucas.rank_three
+    module: HigherLucasSolution
+    status: proved
+  - source: Theorem 2, independent triple under the stated inputs
+    lean: HigherLucas.triple
+    module: HigherLucasSolution
+    status: proved
+  - source: Theorem 2, asymptotic bound under the stated inputs
+    lean: HigherLucas.asymptotic
+    module: HigherLucasSolution
+    status: proved
+  - source: Section 4, infinite rational dimension under the stated inputs
+    lean: HigherLucas.infinite
+    module: HigherLucasSolution
+    status: proved
+  - source: Theorem 1, arbitrary positive stride under the stated inputs
+    lean: HigherLucas.lucas
+    module: HigherLucasSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. The imported WeightedLucas proof
+  includes work adapted from QCatalan and QZeta3 in its dependency tree. See the corresponding
+  notices. The approximation files are adapted from the even beta independence project.

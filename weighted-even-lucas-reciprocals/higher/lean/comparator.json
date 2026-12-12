@@ -1,0 +1,22 @@
+{
+  "challenge_module": "HigherLucasChallenge",
+  "solution_module": "HigherLucasSolution",
+  "theorem_names": [
+    "HigherLucas.nesterenko",
+    "HigherLucas.inversion",
+    "HigherLucas.center",
+    "HigherLucas.forms_of_inputs",
+    "HigherLucas.rank_bound",
+    "HigherLucas.rank_three",
+    "HigherLucas.triple",
+    "HigherLucas.asymptotic",
+    "HigherLucas.infinite",
+    "HigherLucas.lucas"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
