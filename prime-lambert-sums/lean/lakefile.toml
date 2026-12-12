@@ -1,0 +1,24 @@
+name = "prime-lambert-sums"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PrimeLambert"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "PrimeLambert"
+
+[[lean_lib]]
+name = "PrimeLambertSolution"
+
+[[lean_lib]]
+name = "PrimeLambertChallenge"

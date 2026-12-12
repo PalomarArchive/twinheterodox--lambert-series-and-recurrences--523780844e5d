@@ -1,0 +1,31 @@
+{
+  "challenge_module": "PrimeLambertChallenge",
+  "solution_module": "PrimeLambertSolution",
+  "theorem_names": [
+    "PrimeLambert.convergence",
+    "PrimeLambert.expansion",
+    "PrimeLambert.integral_tails",
+    "PrimeLambert.dilation",
+    "PrimeLambert.integer_cube",
+    "PrimeLambert.cancellation",
+    "PrimeLambert.interpolate",
+    "PrimeLambert.covariance",
+    "PrimeLambert.one_hit",
+    "PrimeLambert.variance",
+    "PrimeLambert.transfer",
+    "PrimeLambert.top_moment",
+    "PrimeLambert.decay",
+    "PrimeLambert.nonintegral",
+    "PrimeLambert.signs",
+    "PrimeLambert.classes",
+    "PrimeLambert.refinement",
+    "PrimeLambert.rational_iff",
+    "PrimeLambert.correction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

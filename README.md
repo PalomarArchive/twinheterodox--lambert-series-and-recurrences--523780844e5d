@@ -4,7 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
-- [Signed prime Lambert sums and independence in arithmetic progressions](prime-lambert-sums/output/pdf/prime-lambert-sums.pdf) · [Source and checks](prime-lambert-sums/)
+- [Signed prime Lambert sums and independence in arithmetic progressions](prime-lambert-sums/output/pdf/prime-lambert-sums.pdf) · [Source and checks](prime-lambert-sums/) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/24329a38b5271205af69693528a6d8cd117258c0/prime-lambert-sums/lean/README.md)
 - [Prime Lambert sums at powers of one base](prime-lambert-sums-at-powers/output/pdf/prime-lambert-sums-at-powers.pdf) · [Source and checks](prime-lambert-sums-at-powers/)
 - [Lambert sums over products of distinct primes](prime-product-lambert-sums/output/pdf/prime-product-lambert-sums.pdf) · [Source and checks](prime-product-lambert-sums/)
 - [Independent Lambert sums over prescribed prime classes](prime-products-by-class/output/pdf/prime-products-by-class.pdf) · [Source and checks](prime-products-by-class/README.md)

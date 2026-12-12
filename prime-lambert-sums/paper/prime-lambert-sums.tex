@@ -542,6 +542,16 @@ respectively. Over all
 \(\tfrac5{64}(\tfrac1{37}+\tfrac1{43})=\tfrac{25}{6364}\), as
 predicted by \eqref{eq:variance}.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/24329a38b5271205af69693528a6d8cd117258c0/prime-lambert-sums/lean/README.md}{Lean formalization} checks the binary expansion,
+prime dilation, interpolation and covariance bounds, and the transfer
+and decay estimates for the phase. It proves the exact refinement
+identity, including the correction at primes dividing the modulus.
+For Theorem~\ref{thm:main}, Lean assumes finite sampling estimates
+on the discarded terms, the independent residue model, its variance
+and the moment discrepancies. The analytic argument establishing
+these estimates remains outside the formalization.
+
 \begin{thebibliography}{9}
 \setlength{\itemsep}{0.22em}
 \bibitem{erdos} P.~Erdős, \emph{On the irrationality of certain series:
