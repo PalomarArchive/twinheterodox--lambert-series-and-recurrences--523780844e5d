@@ -1,0 +1,213 @@
+version: v0.4
+project:
+  name: Frequencies of digit blocks in sparse Lambert sums
+  description: The digit laws of signed sparse Lambert sums are singular. Pairwise coprime
+    exponents give positive limiting frequency for every finite word. For binary prime squares
+    four explicit finite estimates imply the numerical bounds for ones.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11K16
+  - 11A63
+sources:
+- title: Frequencies of digit blocks in sparse Lambert sums
+  authors: &id001
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01509v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Rational relations among sparse Lambert sums
+  authors: *id001
+  id: https://hexagonmath.org/2611.01392v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Supplies the rationality criterion and estimates for the translated series.
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  id: https://www.renyi.hu/~p_erdos/1969-09.pdf
+  type: paper
+  relationship: background
+  note: Original result for pairwise coprime exponents.
+- title: Irrationality criteria for Lambert subseries
+  authors:
+  - W. Cook
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+  type: paper
+  relationship: background
+  note: Appendix A gives the progression average at zero and the indicator criterion.
+- title: Ergodic properties of square-free numbers
+  authors:
+  - F. Cellarosi
+  - Ya. G. Sinai
+  id: https://doi.org/10.4171/JEMS/394
+  type: paper
+  relationship: background
+  note: Background on the rotation model for prime-square residues.
+- title: A dynamical point of view on the set of B-free integers
+  authors:
+  - E. H. El Abdalaoui
+  - M. Lemańczyk
+  - T. de la Rue
+  id: https://doi.org/10.1093/imrn/rnu164
+  type: paper
+  relationship: background
+  note: Context for general pairwise coprime exponents.
+status:
+  scope: Theorems 2 and 3, the positive frequency assertion of Theorem 1 and the shift limit
+    are unconditional. The numerical interval in Theorem 1 follows from four finite hypotheses
+    in prime_bounds. The two Python calculations are separate from the Lean proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the proof and drafted the manuscript.
+      An independent audit examined the three theorems and the shift limit and reproduced the
+      four frequency certificate integers. See https://hexagonmath.org/2611.01509v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: A closed subgroup of the product of all residue groups carries normalized Haar
+    measure. The statement of weak convergence uses N+1 samples. Frequencies use the first
+    N positions. The coefficient at zero contributes zero. Mean rigidity along factorials gives
+    singularity by bounding every common submeasure with Lebesgue measure. The shift limit
+    allows any sequence of shifts eventually divisible by each active exponent. The final numerical
+    bound assumes two finite reciprocal sums and two finite grid estimates over a complete
+    period. The convolution and its integer totals are external calculations. The proof guide
+    explains each input. Proof placeholders appear only in the separate Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: LambertDigits
+  statements:
+  - source: Theorem 1, all binary words
+    lean: LambertDigits.prime_blocks
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 4, mean of the binary fractional part
+    lean: LambertDigits.binary_mean
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 4, mean rounding error
+    lean: LambertDigits.grid_error
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 4, complete period on the grid
+    lean: LambertDigits.grid_average
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 4, omitted prime tail
+    lean: LambertDigits.square_tail
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 4, crossing estimate
+    lean: LambertDigits.enclosure
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 4, propagation of finite bounds
+    lean: LambertDigits.propagation
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 1, numerical enclosure under four finite estimates
+    lean: LambertDigits.prime_bounds
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 2, independent uniform residues
+    lean: LambertDigits.independent_residues
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 2, irrationality
+    lean: LambertDigits.sparse_irrational
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 2, full support
+    lean: LambertDigits.full_support
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 2, positive limiting word frequencies
+    lean: LambertDigits.all_blocks
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 3, almost sure convergence
+    lean: LambertDigits.random_convergence
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorems 2 and 3, weak convergence
+    lean: LambertDigits.distribution
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 3, invariance
+    lean: LambertDigits.invariant
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 3, ergodicity
+    lean: LambertDigits.ergodic_law
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorems 2 and 3, mean rigidity
+    lean: LambertDigits.mean_rigidity
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorems 2 and 3, singularity
+    lean: LambertDigits.singular
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 3, orbit closure
+    lean: LambertDigits.support_orbit
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 3, atomlessness criterion
+    lean: LambertDigits.atomless_iff
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 3, block frequencies
+    lean: LambertDigits.block_limit
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorem 3, positivity for occurring blocks
+    lean: LambertDigits.occurring
+    module: LambertDigitsSolution
+    status: proved
+  - source: Theorems 2 and 3, nonnormality
+    lean: LambertDigits.nonnormal
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 3, disagreement at fixed lag
+    lean: LambertDigits.disagreement_frequency
+    module: LambertDigitsSolution
+    status: proved
+  - source: Section 3, shift limit
+    lean: LambertDigits.shift_limit
+    module: LambertDigitsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean
+  relationship: builds-on
+  note: Imports SparseLambert.Relations for the rationality criterion, convergence, prefix
+    estimates and arithmetic progression bounds. This snapshot includes the dependency.

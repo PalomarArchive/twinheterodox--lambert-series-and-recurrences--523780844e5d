@@ -1,0 +1,37 @@
+{
+  "challenge_module": "LambertDigitsChallenge",
+  "solution_module": "LambertDigitsSolution",
+  "theorem_names": [
+    "LambertDigits.prime_blocks",
+    "LambertDigits.binary_mean",
+    "LambertDigits.grid_error",
+    "LambertDigits.grid_average",
+    "LambertDigits.square_tail",
+    "LambertDigits.enclosure",
+    "LambertDigits.propagation",
+    "LambertDigits.prime_bounds",
+    "LambertDigits.independent_residues",
+    "LambertDigits.sparse_irrational",
+    "LambertDigits.full_support",
+    "LambertDigits.all_blocks",
+    "LambertDigits.random_convergence",
+    "LambertDigits.distribution",
+    "LambertDigits.invariant",
+    "LambertDigits.ergodic_law",
+    "LambertDigits.mean_rigidity",
+    "LambertDigits.singular",
+    "LambertDigits.support_orbit",
+    "LambertDigits.atomless_iff",
+    "LambertDigits.block_limit",
+    "LambertDigits.occurring",
+    "LambertDigits.nonnormal",
+    "LambertDigits.disagreement_frequency",
+    "LambertDigits.shift_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

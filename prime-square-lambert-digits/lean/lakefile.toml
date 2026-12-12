@@ -1,0 +1,28 @@
+name = "prime-square-lambert-digits"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LambertDigits"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[require]]
+name = "sparse-lambert-sums"
+path = "../../sparse-lambert-sums/lean"
+
+[[lean_lib]]
+name = "LambertDigits"
+
+[[lean_lib]]
+name = "LambertDigitsSolution"
+
+[[lean_lib]]
+name = "LambertDigitsChallenge"
