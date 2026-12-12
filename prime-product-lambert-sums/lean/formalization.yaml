@@ -1,0 +1,163 @@
+version: v0.4
+project:
+  name: Lambert sums over products of distinct primes
+  description: For each integer base at least two, one and the Lambert sums over squarefree
+    exponents with any fixed positive number of prime factors are linearly independent over
+    the rationals. This includes the irrationality of the prime-pair sum and the equivalent
+    statement for rational polynomials in the number of distinct prime factors.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Lambert sums over products of distinct primes
+  authors: &id001
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00132v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Prime Lambert sums at powers of one base
+  authors: *id001
+  id: https://hexagonmath.org/2611.01468v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Lemma 4 supplies the signed array. The prime independence theorem handles the degree-one
+    case. The geometric expansion uses the sum over multiples.
+- title: Rational relations among sparse Lambert sums
+  authors: *id001
+  id: https://hexagonmath.org/2611.01392v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: Supplies the denominator clearing argument and underlying sparse Lambert results used
+    for degree one.
+- title: Rationality and periodicity for additive arithmetic functions
+  authors:
+  - S. K. Jha
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  type: paper
+  relationship: background
+  note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
+- title: Refinement of the Chowla–Erdős method and linear independence of certain Lambert series
+  authors:
+  - D. Duverney
+  - Y. Tachiya
+  id: https://doi.org/10.1515/forum-2018-0299
+  type: paper
+  relationship: background
+  note: Related divisibility criteria for power series.
+- title: Algebraic aspects of discrete tomography
+  authors:
+  - L. Hajdu
+  - R. Tijdeman
+  id: https://doi.org/10.1515/crll.2001.037
+  type: paper
+  relationship: background
+  note: Context for the signed projection construction.
+- title: The irrationality of an infinite series involving ω(n) under a prime tuples conjecture
+  authors:
+  - K. Pratt
+  id: https://doi.org/10.1016/j.jnt.2025.02.010
+  type: paper
+  relationship: background
+  note: Previous conditional result at base two.
+- title: Quantitative correlations and some problems on prime factors of consecutive integers
+  authors:
+  - T. Tao
+  - J. Teräväinen
+  id: https://arxiv.org/abs/2512.01739v2
+  type: paper
+  relationship: background
+  note: Signed integer tails and moment comparisons for the base-two result.
+status:
+  scope: Seven unconditional targets cover Theorem 1, the divisor counting and convergence
+    statements, the prime-pair corollaries, and irrationality for every nonconstant rational
+    polynomial in the number of distinct prime factors.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the mathematical argument and drafted
+      the paper. An independent AI reviewer checked Theorem 1 and the finite calculations.
+      A second review covered the exposition. See https://hexagonmath.org/2612.00132v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed and checked the Lean proofs locally and derived the alternative
+      divisor bound and deterministic choice of the marked prime count. Lean, Mathlib, Comparator,
+      Con-Ron and NanoDa were used.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: Squarefree positive exponents are selected by their number of distinct prime
+    divisors. The finite relation includes a separate rational constant. The proof reuses the
+    signed array and constructs congruences with equal prime losses. A divisor count bounds
+    all extra prime factors at once. A smaller prescribed count makes the marked term and the
+    error strictly separate from the integer lattice. This replaces the manuscript’s fluctuation
+    and fourth-moment argument. The moment formulas and numerical tests are outside the formal
+    targets. The polynomial statement uses forward differences over the rationals. Proof placeholders
+    occur only in the independent Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: PrimeProducts
+  statements:
+  - source: Section 1, divisor count
+    lean: PrimeProducts.coefficient
+    module: PrimeProductsSolution
+    status: proved
+  - source: Section 1, convergence of both series
+    lean: PrimeProducts.convergence
+    module: PrimeProductsSolution
+    status: proved
+  - source: Section 1, coefficient expansion
+    lean: PrimeProducts.expansion
+    module: PrimeProductsSolution
+    status: proved
+  - source: Theorem 1
+    lean: PrimeProducts.independent
+    module: PrimeProductsSolution
+    status: proved
+  - source: Section 4, prime pairs minus a rational multiple of the prime sum
+    lean: PrimeProducts.pairs_sub_prime
+    module: PrimeProductsSolution
+    status: proved
+  - source: Section 1, prime pairs
+    lean: PrimeProducts.pairs
+    module: PrimeProductsSolution
+    status: proved
+  - source: Theorem 1, equivalent polynomial formulation
+    lean: PrimeProducts.polynomial_irrational
+    module: PrimeProductsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/37d7a5eb5efff313b7a5a731a7501b49657a1217/prime-lambert-sums-at-powers/lean
+  relationship: builds-on
+  note: Imports PrimePowersLambert.Independence. Reuses the geometric ray sum, prime case,
+    signed array with distinct projections and base estimates.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean
+  relationship: builds-on
+  note: Uses SparseLambert.denominators for rational coefficients and the sparse-case library
+    underlying the prime independence theorem. Both path dependencies are in this repository.

@@ -1,0 +1,32 @@
+name = "prime-product-lambert-sums"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PrimeProducts"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[require]]
+name = "sparse-lambert-sums"
+path = "../../sparse-lambert-sums/lean"
+
+[[require]]
+name = "prime-lambert-sums-at-powers"
+path = "../../prime-lambert-sums-at-powers/lean"
+
+[[lean_lib]]
+name = "PrimeProducts"
+
+[[lean_lib]]
+name = "PrimeProductsSolution"
+
+[[lean_lib]]
+name = "PrimeProductsChallenge"

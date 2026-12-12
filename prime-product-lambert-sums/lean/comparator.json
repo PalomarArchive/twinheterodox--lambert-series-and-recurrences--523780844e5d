@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PrimeProductsChallenge",
+  "solution_module": "PrimeProductsSolution",
+  "theorem_names": [
+    "PrimeProducts.coefficient",
+    "PrimeProducts.convergence",
+    "PrimeProducts.expansion",
+    "PrimeProducts.independent",
+    "PrimeProducts.pairs_sub_prime",
+    "PrimeProducts.pairs",
+    "PrimeProducts.polynomial_irrational"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
