@@ -1,13 +1,13 @@
 {
   "title": "Lambert sums over products of distinct primes",
   "author": "twinheterodox",
-  "edition": "December 1, 2026 manuscript revised after the mathematical and exposition audits",
+  "edition": "December 1, 2026 manuscript with a Lean proof link added on December 12, 2026",
   "source": "paper/prime-product-lambert-sums.tex",
   "output": "output/pdf/prime-product-lambert-sums.pdf",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "pages": 7,
   "build": "Two pdfLaTeX passes. A clean replay reproduced the PDF byte for byte. The final log has no box, citation or reference warnings. qpdf checked the PDF structure.",
-  "layout": "All seven pages rendered and inspected. All 4,713 extracted word boxes are inside the page area. The reader PDF has ten external reference targets and uses blue text for links.",
+  "layout": "All seven pages rendered and inspected. All 4,735 extracted word boxes are inside the page area. The reader PDF has eleven external links including the pinned Lean project and uses blue text for links.",
   "checks": {
     "command": "make check",
     "coefficients": 5000,
