@@ -7,6 +7,12 @@ Prepared with Codex
 
 Give each prime $p$ a sign $\varepsilon_p\in\{-1,1\}$. Theorem 1(i) proves that the sum $\sum_p \varepsilon_p/(2^p-1)$ is irrational for every choice of signs. Theorem 1(ii) proves that for each modulus $d\ge 2$, the sums over primes in the reduced residue classes, together with $1$, are linearly independent over $\mathbb Q$. Corollary 3 determines all rational linear relations across moduli.
 
+## Lean formalization
+
+[Hexagon 2611.01221v1](https://hexagonmath.org/2611.01221v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/24329a38b5271205af69693528a6d8cd117258c0/prime-lambert-sums/lean/README.md)
+
+Lean proves the common-modulus decomposition with its finite correction, the binary tail identities and the finite phase argument. The signed irrationality and class independence results are conditional on explicit sampling and moment estimates.
+
 ## Reproducing the paper and its checks
 
 Run `make -B` from this directory to rebuild the seven-page PDF. The build uses GNU Make and pdfLaTeX with Latin Modern, microtype, the AMS packages, enumitem, geometry, xcolor, and hyperref.
