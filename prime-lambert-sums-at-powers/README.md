@@ -13,6 +13,12 @@ Run `make -B` to rebuild the eight-page paper with pdfLaTeX and `make check` to 
 
 [Reproduction instructions](README.txt) · [Scope of the reviews](review/scope.txt) · [Sources and earlier results](sources/references.txt)
 
+## Lean formalization
+
+[Hexagon 2611.01468v1](https://hexagonmath.org/2611.01468v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/37d7a5eb5efff313b7a5a731a7501b49657a1217/prime-lambert-sums-at-powers/lean/README.md)
+
+Lean proves the rationality criteria for sums at powers of one base and for periodic prime contributions. It also proves the signed configuration lemma and linear independence for both powers and cyclotomic denominators.
+
 ## License
 
 Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
