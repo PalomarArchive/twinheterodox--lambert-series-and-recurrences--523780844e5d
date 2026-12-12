@@ -14,11 +14,11 @@
     "matched_recorded_output": true
   },
   "layout_checks": {
-    "all_pages_raster_reviewed": true,
     "undefined_references_or_citations": false,
     "overfull_boxes": false,
-    "internal_link_annotations": 59,
-    "external_link_annotations": 11,
-    "blue_text_verified_at_every_link": true
-  }
+    "internal_link_annotations": 62,
+    "external_link_annotations": 11
+  },
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c1949e6eff0f79da2d742cbf77a4981fa2c0db73/signed-fibonacci-squares/lean/README.md",
+  "verification": "All three checks reproduced the recorded output. The revised PDF built identically twice, passed qpdf and contains the pinned proof link."
 }

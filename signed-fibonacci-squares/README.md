@@ -53,6 +53,12 @@ manuscript. The proof for unbounded determinant size uses those results
 and the arguments in Sections 3–5. The finite checks can be replayed
 independently of the PDF build.
 
+## Lean formalization
+
+[Hexagon 2612.00644v1](https://hexagonmath.org/2612.00644v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c1949e6eff0f79da2d742cbf77a4981fa2c0db73/signed-fibonacci-squares/lean/README.md)
+
+Lean proves both theorems and Corollary 3. The signed Fibonacci sum lies outside $\mathbb Q(\sqrt5)$ for every positive stride. The general result includes Pisot and Salem bases, and the recurrence statement holds for every integer trace $T\ge3$.
+
 ## License
 
 Project-owned material in this repository, including the corresponding files
