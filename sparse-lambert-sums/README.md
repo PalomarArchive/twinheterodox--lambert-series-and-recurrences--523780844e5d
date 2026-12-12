@@ -13,6 +13,12 @@ Run `make -B` to rebuild the six-page PDF with pdfLaTeX. Run `make check` with P
 
 [Reproduction instructions](README.txt) · [Scope of the independent review](review/scope.txt) · [Sources and earlier results](sources/references.txt)
 
+## Lean formalization
+
+[Hexagon 2611.01392v1](https://hexagonmath.org/2611.01392v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean/README.md)
+
+Lean proves the finite-support criterion, the symmetric-difference criterion, the result on rational linear combinations and both denominator variants. The proof uses finite progression samples to isolate one coefficient.
+
 ## License
 
 Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.

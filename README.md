@@ -13,7 +13,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 - [Rational relations among Lambert sums over primes and semiprimes](signed-semiprime-lambert-sums/output/pdf/signed-semiprime-lambert-sums.pdf) · [Source and checks](signed-semiprime-lambert-sums/README.md)
 - [Every infinite selection of prime pairs gives an irrational Lambert sum](arbitrary-prime-pair-subseries/output/pdf/arbitrary-prime-pair-subseries.pdf) · [Source and checks](arbitrary-prime-pair-subseries/README.md)
 - [Every infinite Lambert subseries with at most three prime factors per exponent is irrational](lambert-sums-three-prime-factors/output/pdf/lambert-sums-three-prime-factors.pdf) · [Source and checks](lambert-sums-three-prime-factors/README.md)
-- [Rational relations among sparse Lambert sums](sparse-lambert-sums/output/pdf/sparse-lambert-sums.pdf) · [Source and checks](sparse-lambert-sums/)
+- [Rational relations among sparse Lambert sums](sparse-lambert-sums/output/pdf/sparse-lambert-sums.pdf) · [Source and checks](sparse-lambert-sums/) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean/README.md)
 - [Frequencies of digit blocks in sparse Lambert sums](prime-square-lambert-digits/output/pdf/prime-square-lambert-digits.pdf) · [Source and checks](prime-square-lambert-digits/)
 
 ## Lucas sequences, Fibonacci numbers and odd-index sums
