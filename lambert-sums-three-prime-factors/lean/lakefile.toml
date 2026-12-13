@@ -1,0 +1,28 @@
+name = "lambert-sums-three-prime-factors"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LambertThree"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[require]]
+name = "arbitrary-prime-pair-subseries"
+path = "../../arbitrary-prime-pair-subseries/lean"
+
+[[lean_lib]]
+name = "LambertThree"
+
+[[lean_lib]]
+name = "LambertThreeSolution"
+
+[[lean_lib]]
+name = "LambertThreeChallenge"

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "LambertThreeChallenge",
+  "solution_module": "LambertThreeSolution",
+  "theorem_names": [
+    "LambertThree.bounded",
+    "LambertThree.main",
+    "LambertThree.counter",
+    "LambertThree.fixedLength"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
