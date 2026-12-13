@@ -4,6 +4,12 @@ For any integer base $b\ge 2$ and finitely many disjoint infinite sets of primes
 
 [Read the paper](output/pdf/arbitrary-prime-classes.pdf) · [LaTeX source](paper/arbitrary-prime-classes.tex) · [Download the verification archive](output/pdf/arbitrary-prime-classes-checks.zip)
 
+## Lean formalization
+
+[Hexagon 2612.01273v1](https://hexagonmath.org/2612.01273v1) · [Pinned Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3c81550ea50558cef7c3c68c487d43cfa7660e6a/arbitrary-prime-classes/lean/README.md) · [Statements](lean/DisjointPrimesChallenge.lean)
+
+Lean proves Theorem 1 and Corollaries 2 and 3, including irrationality of the mixed prime-pair sum. The [build guide](lean/README.md) explains the finite-support reduction and the reindexing of the pair sums.
+
 ## Reproduce the finite checks
 
 From this directory, or from the root of the extracted verification archive, run the following command with Python 3.9 or later. The program uses only the standard library.
@@ -14,6 +20,6 @@ python3 checks/verify.py
 
 Compare the output with [checks/expected-output.txt](checks/expected-output.txt). The program tests the divisor counts, the signed-array cancellations and retained-depth projections, and finite examples of the congruences used in the proof.
 
-The December 11, 2026 independent audit checked Theorem 1 and Corollaries 2 and 3 in the eleven-page draft. The current twelve-page version incorporates two proof simplifications from the audit. It received targeted checks, and the verification program reproduced the recorded output from an extracted archive.
+The December 11, 2026 independent audit checked Theorem 1 and Corollaries 2 and 3 in the eleven-page draft. The twelve-page version on Hexagon incorporates two proof simplifications from the audit. It received targeted checks, and the verification program reproduced the recorded output from an extracted archive.
 
 Project-owned material is available under the [Apache License, Version 2.0](../LICENSE).

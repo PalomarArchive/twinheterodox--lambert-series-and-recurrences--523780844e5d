@@ -906,6 +906,16 @@ for both separators and for the row modulus \(q\rad(q)\).
 These are finite checks of identities and congruences. The modulus
 bounds, probability estimates and limiting contradiction are analytic.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3c81550ea50558cef7c3c68c487d43cfa7660e6a/arbitrary-prime-classes/lean/README.md}{Lean~4 formalization} proves
+Theorem~\ref{thm:main} and Corollaries~\ref{cor:pairs}
+and~\ref{cor:countable}. The formalization of the earlier prime-class
+paper already includes the finite-class theorem without a growth
+assumption. For Corollary~\ref{cor:pairs}, Lean checks the bijection
+from the pairs in each sum to the products in its count pattern.
+For Corollary~\ref{cor:countable}, it restricts a relation to the union
+of the supports of its patterns. This works for any family of classes.
+
 \begin{thebibliography}{99}
 
 \bibitem{cook}
