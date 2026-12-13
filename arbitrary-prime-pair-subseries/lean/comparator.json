@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PrimePairsChallenge",
+  "solution_module": "PrimePairsSolution",
+  "theorem_names": [
+    "PrimePairs.irrational",
+    "PrimePairs.product_injective",
+    "PrimePairs.pairIrrational",
+    "PrimePairs.baseTwo"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

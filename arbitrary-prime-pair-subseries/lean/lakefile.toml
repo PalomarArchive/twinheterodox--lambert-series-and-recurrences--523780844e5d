@@ -1,0 +1,28 @@
+name = "arbitrary-prime-pair-subseries"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PrimePairs"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[require]]
+name = "prime-products-by-class"
+path = "../../prime-products-by-class/lean"
+
+[[lean_lib]]
+name = "PrimePairs"
+
+[[lean_lib]]
+name = "PrimePairsSolution"
+
+[[lean_lib]]
+name = "PrimePairsChallenge"
