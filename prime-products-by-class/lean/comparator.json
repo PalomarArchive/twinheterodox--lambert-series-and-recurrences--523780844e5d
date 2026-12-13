@@ -1,0 +1,21 @@
+{
+  "challenge_module": "PrimeClassesChallenge",
+  "solution_module": "PrimeClassesSolution",
+  "theorem_names": [
+    "PrimeClasses.coefficient",
+    "PrimeClasses.convergence",
+    "PrimeClasses.expansion",
+    "PrimeClasses.independent",
+    "PrimeClasses.growing",
+    "PrimeClasses.difference",
+    "PrimeClasses.grouped",
+    "PrimeClasses.residue_independent",
+    "PrimeClasses.mixed"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

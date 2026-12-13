@@ -1,0 +1,28 @@
+name = "prime-products-by-class"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PrimeClasses"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[require]]
+name = "prime-product-lambert-sums"
+path = "../../prime-product-lambert-sums/lean"
+
+[[lean_lib]]
+name = "PrimeClasses"
+
+[[lean_lib]]
+name = "PrimeClassesSolution"
+
+[[lean_lib]]
+name = "PrimeClassesChallenge"

@@ -1,0 +1,189 @@
+version: v0.4
+project:
+  name: Independent Lambert sums over prescribed prime classes
+  description: For each integer base at least two, one and the Lambert sums over squarefree
+    products of primes with prescribed nonzero count patterns in disjoint infinite classes are
+    linearly independent over the rationals. This includes the sums grouped by factor count
+    and reduced product residue.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Independent Lambert sums over prescribed prime classes
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01085v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Linear independence of Lambert sums for arbitrary disjoint sets of primes
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01273v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The later proof motivates retesting the prime supply and fixing counts in the classes
+    with too few primes. The formalization proves this strengthening as part of Theorem 1.
+- title: Lambert sums over products of distinct primes
+  authors: &id001
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00132v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The previous single-variable proof provides the divisor estimate, denominator geometry,
+    error bounds and integer obstruction.
+- title: Prime Lambert sums at powers of one base
+  authors: *id001
+  id: https://hexagonmath.org/2611.01468v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The signed array, base estimates and geometric sum over multiples are used here.
+- title: Rational relations among sparse Lambert sums
+  authors: *id001
+  id: https://hexagonmath.org/2611.01392v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The finite-support characterization of rationality for sparse Lambert sums treats the
+    remaining case.
+- title: Rationality and periodicity for additive arithmetic functions
+  authors:
+  - S. K. Jha
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  type: paper
+  relationship: background
+  note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
+- title: Refinement of the Chowla–Erdős method and linear independence of certain Lambert series
+  authors:
+  - D. Duverney
+  - Y. Tachiya
+  id: https://doi.org/10.1515/forum-2018-0299
+  type: paper
+  relationship: background
+  note: Related divisibility criteria for power series.
+- title: Algebraic aspects of discrete tomography
+  authors:
+  - L. Hajdu
+  - R. Tijdeman
+  id: https://doi.org/10.1515/crll.2001.037
+  type: paper
+  relationship: background
+  note: Context for the signed projection construction.
+- title: The irrationality of an infinite series involving ω(n) under a prime tuples conjecture
+  authors:
+  - K. Pratt
+  id: https://doi.org/10.1016/j.jnt.2025.02.010
+  type: paper
+  relationship: background
+  note: Previous conditional result at base two.
+- title: Quantitative correlations and some problems on prime factors of consecutive integers
+  authors:
+  - T. Tao
+  - J. Teräväinen
+  id: https://arxiv.org/abs/2512.01739v2
+  type: paper
+  relationship: background
+  note: Signed integer tails and moment comparisons for the base-two result.
+status:
+  scope: Nine targets cover Theorem 1, its strengthening to arbitrary disjoint infinite prime
+    sets, Corollary 2, the mixed pair example, differences between patterns and the divisor
+    count, convergence and grouping identities.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction Codex developed the argument and wrote the manuscript
+      and verification code. Independent audits reviewed two drafts. See https://hexagonmath.org/2612.01085v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Codex developed the Lean proof locally with Mathlib. It uses distinct integer
+      weights to separate count patterns and a divisor bound to select a shift. The finite checks
+      were rerun separately.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
+fidelity:
+  divergences: A count pattern is a function on a finite type. Unique prime factorization counts
+    each squarefree product once. The growth condition is tested at integer arguments, which
+    suffice. The stronger theorem only assumes infinitude of each class. The proof uses the
+    supply retest of the later paper on arbitrary prime classes, replaces the moment argument
+    by deterministic size bounds and uses Dirichlet’s theorem from Mathlib for reduced classes.
+    The moment formulas, numerical checks and illustrative density calculation are outside the
+    targets. Placeholders occur only in the Challenge.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
+    of the proof library.
+alignment:
+  namespace: PrimeClasses
+  statements:
+  - source: Section 2, divisor coefficients
+    lean: PrimeClasses.coefficient
+    module: PrimeClassesSolution
+    status: proved
+  - source: Section 2, convergence
+    lean: PrimeClasses.convergence
+    module: PrimeClassesSolution
+    status: proved
+  - source: Section 2, expansion
+    lean: PrimeClasses.expansion
+    module: PrimeClassesSolution
+    status: proved
+  - source: Theorem 1 and the finite reciprocal case in Section 2, strengthened to arbitrary
+      infinite classes
+    lean: PrimeClasses.independent
+    module: PrimeClassesSolution
+    status: proved
+  - source: Theorem 1, reciprocal growth hypothesis
+    lean: PrimeClasses.growing
+    module: PrimeClassesSolution
+    status: proved
+  - source: Section 1, irrational differences between distinct patterns
+    lean: PrimeClasses.difference
+    module: PrimeClassesSolution
+    status: proved
+  - source: Corollary 2, decomposition by count pattern
+    lean: PrimeClasses.grouped
+    module: PrimeClassesSolution
+    status: proved
+  - source: Corollary 2, independence by product residue and degree
+    lean: PrimeClasses.residue_independent
+    module: PrimeClassesSolution
+    status: proved
+  - source: Section 1, mixed prime pairs modulo four at base two
+    lean: PrimeClasses.mixed
+    module: PrimeClassesSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/277ec2cd5a8f2380d082a412e5ee84968f7e1231/prime-product-lambert-sums/lean
+  relationship: builds-on
+  note: Uses the prime divisor mean, the geometry of the denominators, the error envelope and
+    the integer obstruction. All three path dependencies are in this repository.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/37d7a5eb5efff313b7a5a731a7501b49657a1217/prime-lambert-sums-at-powers/lean
+  relationship: builds-on
+  note: Uses the signed projection array, geometric expansion and base estimates.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean
+  relationship: builds-on
+  note: Uses the sparse Lambert rationality criterion with integer coefficients.
