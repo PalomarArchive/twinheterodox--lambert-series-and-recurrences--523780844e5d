@@ -1,0 +1,18 @@
+{
+  "challenge_module": "DisjointPrimesChallenge",
+  "solution_module": "DisjointPrimesSolution",
+  "theorem_names": [
+    "DisjointPrimes.finiteClasses",
+    "DisjointPrimes.allClasses",
+    "DisjointPrimes.pairIndex",
+    "DisjointPrimes.pairSum",
+    "DisjointPrimes.twoColors",
+    "DisjointPrimes.mixedIrrational"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
