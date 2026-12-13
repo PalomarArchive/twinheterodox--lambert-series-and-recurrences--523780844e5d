@@ -1016,6 +1016,16 @@ python3 checks/verify_audit.py
 Both programs use Python's standard library. The archive's README
 links the expected output of each command.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/e8cccdc506d3cc83f84038ac1bdb0da6571eea96/arbitrary-prime-pair-subseries/lean/README.md}{Lean~4 formalization} proves
+Theorem~\ref{thm:main} for every integer base \(b\ge 2\) and
+includes the base-two consequence. It represents each unordered pair
+by \(p<q\) and checks that reindexing by \(pq\) preserves the sum.
+For a divergent reciprocal sum the formal proof uses two arrays of
+composite denominators and an average over shifts. This argument
+avoids the use of the Green--Tao theorem and the sieve in the
+proof above.
+
 \begin{thebibliography}{99}
 
 \bibitem{cook}

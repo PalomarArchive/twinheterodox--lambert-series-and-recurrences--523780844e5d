@@ -6,6 +6,12 @@ At base two this answers [Erdős Problem 257](https://www.erdosproblems.com/257)
 
 [Read the paper](output/pdf/arbitrary-prime-pair-subseries.pdf) · [LaTeX source](paper/arbitrary-prime-pair-subseries.tex) · [Download the verification archive](output/pdf/arbitrary-prime-pair-subseries-checks.zip)
 
+## Lean formalization
+
+[Hexagon 2612.01288v1](https://hexagonmath.org/2612.01288v1) · [Pinned Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/e8cccdc506d3cc83f84038ac1bdb0da6571eea96/arbitrary-prime-pair-subseries/lean/README.md) · [Statements](lean/PrimePairsChallenge.lean)
+
+Lean proves Theorem 1 for arbitrary selections of pairs and for their sets of products. The [proof guide](lean/README.md) explains the alternate argument with composite denominators and a divisor average.
+
 ## Reproduce the finite checks
 
 Run these commands from this directory or the root of the extracted verification archive with Python 3.10 or later. Both programs use the standard library.
