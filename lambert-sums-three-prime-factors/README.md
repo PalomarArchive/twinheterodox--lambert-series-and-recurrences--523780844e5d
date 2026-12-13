@@ -20,6 +20,13 @@ It follows that any infinite selection giving a rational sum in [Erdős Problem 
 
 Expanding each term as a geometric series gives a coefficient that counts selected divisors. The proof tracks how many of those divisors disappear when we divide by a prime. After three divisions, the last correction asks only whether one particular product belongs to $E$. With a fourth factor allowed, the correction could still depend on how many primes complete that product.
 
+## Lean formalization
+
+[Hexagon 2612.01341v1](https://hexagonmath.org/2612.01341v1) · [Pinned Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/7021f289c8e7dff64c317edfbe730eed20e80258/lambert-sums-three-prime-factors/lean/README.md) · [Statements](lean/LambertThreeChallenge.lean)
+
+Lean proves Theorem 1 with finitely many exceptions and Corollary 1 at base two. It also proves irrationality for any infinite selection of semiprimes or products of exactly three primes, allowing repetitions. The [proof guide](lean/README.md) explains how the formal proof uses three arrays of composite denominators.
+
+
 ## Reproduce the paper and checks
 
 From this directory, with Python 3.10 or later and pdfLaTeX available, run
