@@ -21,6 +21,14 @@ sets whose reciprocal sums are all finite.
 - [Dependencies](sources/references.txt)
 - [Review](review/scope.txt)
 
+## Lean formalization
+
+[Hexagon 2612.01085v1](https://hexagonmath.org/2612.01085v1) · [Pinned Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/a3980c54d90aa5ecbadd0b9b4ede93a7948caa50/prime-products-by-class/lean/README.md) · [Nine statements](lean/PrimeClassesChallenge.lean)
+
+Lean proves Theorem 1 for arbitrary disjoint infinite prime classes, the residue-class result in Corollary 2 and the mixed pair example. The [build guide](lean/README.md) explains the proof and how to reproduce the checks.
+
+## Reproduce the computations
+
 From this directory, run make to build the PDF with pdfLaTeX or make
 check to run all three finite verification programs with standard-library
 Python 3.8 or later. The mathematical proof of the asymptotic estimates

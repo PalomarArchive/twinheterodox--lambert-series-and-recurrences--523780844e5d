@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,needspace}
-\usepackage[margin=1in]{geometry}
+\usepackage[hmargin=1in,vmargin=.93in]{geometry}
 \usepackage{xcolor}
 \definecolor{linkblue}{HTML}{174D87}
 \usepackage[colorlinks=true,allcolors=linkblue,breaklinks=true,
@@ -559,6 +559,16 @@ The auditor's program checks \(204{,}034\) further divisor coefficients
 and all \(5{,}566{,}656\) retained projections in its examples with one
 through four blocks. Run \texttt{make check} from the manuscript
 directory to reproduce these calculations.
+
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/a3980c54d90aa5ecbadd0b9b4ede93a7948caa50/prime-products-by-class/lean/README.md}{Lean~4 formalization} proves
+Theorem~\ref{th:main} and Corollary~\ref{cor:residues}, including
+the mixed prime-pair example modulo four. It covers arbitrary disjoint
+infinite prime classes, as in our
+\href{https://hexagonmath.org/2612.01273v1}{later paper}.
+The formal proof selects the prime counts by size and uses a divisor
+bound to control the error.
+
 
 \begin{thebibliography}{99}\small
 \bibitem{cook} W.~Cook, \emph{Irrationality criteria for Lambert

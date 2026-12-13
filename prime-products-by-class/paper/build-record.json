@@ -1,9 +1,19 @@
 {
-  "build_date_utc": "2026-12-10",
+  "build_date_utc": "2026-12-12",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "command": "make all check",
+  "command": "make output/pdf/prime-products-by-class.pdf",
   "pages": 8,
   "clean_build_reproduced_pdf_byte_for_byte": true,
   "finite_programs_passed": 3,
-  "undefined_references": false
+  "undefined_references": false,
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/a3980c54d90aa5ecbadd0b9b4ede93a7948caa50/prime-products-by-class/lean/README.md",
+  "pdf_checks": {
+    "unresolved_references_or_citations": false,
+    "overfull_boxes": false,
+    "internal_link_annotations": 52,
+    "external_link_annotations": 14,
+    "embedded_files": 0,
+    "lean_link_page": 8,
+    "qpdf_structural_check_passed": true
+  }
 }
