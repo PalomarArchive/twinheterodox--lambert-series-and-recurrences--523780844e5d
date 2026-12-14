@@ -31,10 +31,12 @@ sources:
   - twinheterodox
   id: https://hexagonmath.org/2612.01085v1
   type: paper
-  relationship: background
+  relationship: adapts
   license: CC-BY-4.0
-  note: The earlier paper assumes reciprocal growth. Its formalization proves the stronger finite-class
-    statement of the present paper using the argument developed here.
+  note: The paper removes the common growth assumption of Hexagon 2612.01085v1. The Lean development
+    in that earlier project already implements the stronger finite-class result using the present
+    argument. This project imports it and proves the extension to finitely supported patterns
+    on arbitrary index sets.
 - title: Lambert sums over products of distinct primes
   authors: &id001
   - twinheterodox
@@ -62,7 +64,7 @@ sources:
 - title: Rationality and periodicity for additive arithmetic functions
   authors:
   - S. K. Jha
-  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/34ea52776b340c42090be084913a7a55ce1bb5e2/paper/main.pdf
   type: paper
   relationship: background
   note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
@@ -113,15 +115,20 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Codex developed and checked the proof and prepared the manuscript under human
-      direction. An independent audit reviewed the earlier draft. See https://hexagonmath.org/2612.01273v1#provenance
+      direction. See https://hexagonmath.org/2612.01273v1
+  - method: other
+    models: []
+    tool_setup: An independent AI review checked the underlying argument. A separate AI audit
+      reviewed the eleven-page draft and suggested two proof simplifications incorporated into
+      the twelve-page version. The revised text received targeted checks. https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3c81550ea50558cef7c3c68c487d43cfa7660e6a/arbitrary-prime-classes/README.md#L17
   - method: agent
     models: []
     framework: OpenAI Codex
     tool_setup: Codex developed the Lean proofs locally with Mathlib and the previously verified
       prime-class independence theorem. The Python checks were rerun separately.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries describe the original mathematics and manuscript review. The
+    final entry describes the later Lean formalization.
 fidelity:
   divergences: An arbitrary index type replaces the countable index set in Corollary 3. Each
     relation has finitely many nonzero patterns of finite support. The proof restricts to the
