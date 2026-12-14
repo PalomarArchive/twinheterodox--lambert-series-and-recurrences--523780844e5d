@@ -44,7 +44,7 @@ sources:
 - title: Rationality and periodicity for additive arithmetic functions
   authors:
   - S. K. Jha
-  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/34ea52776b340c42090be084913a7a55ce1bb5e2/paper/main.pdf
   type: paper
   relationship: background
   note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
@@ -70,15 +70,29 @@ sources:
   id: https://doi.org/10.1016/j.jnt.2025.02.010
   type: paper
   relationship: background
-  note: Previous conditional result at base two.
+  note: The earlier conditional result treats the single-prime sum at integer bases under a
+    prime tuples conjecture.
 - title: Quantitative correlations and some problems on prime factors of consecutive integers
   authors:
   - T. Tao
   - J. Teräväinen
   id: https://arxiv.org/abs/2512.01739v2
   type: paper
-  relationship: background
-  note: Signed integer tails and moment comparisons for the base-two result.
+  relationship: adapts
+  note: The degree-one, base-two case is Theorem 1.3. The new result gives joint independence
+    with the sums over products of two or more distinct primes. The integer-tail construction
+    uses Section 5.
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  id: https://www.erdosproblems.com/257
+  type: book
+  relationship: other
+  note: Page 62, question (iii) asks about every infinite set of exponents at base two. The
+    theorem covers the complete set of squarefree products of any fixed positive number of primes,
+    and proves independence as this number varies. The unrestricted question remains open in
+    the paper.
 status:
   scope: Seven unconditional targets cover Theorem 1, the divisor counting and convergence
     statements, the prime-pair corollaries, and irrationality for every nonconstant rational
