@@ -31,13 +31,15 @@ sources:
   - S. Krisman
   id: https://hexagonmath.org/2612.00428v1
   type: paper
-  relationship: background
-  note: The conductor-three determinant, prime-adic content and cyclotomic estimates. The formalization
-    adapts the integer-base Lean proof to algebraic bases.
+  relationship: adapts
+  note: At every integer b ≥ 2, exclusion from ℚ(b) recovers the irrationality in Theorem 1.1.
+    The new result extends the conductor-three determinant and cyclotomic estimates to real
+    algebraic integers b > 1 whose other conjugates have modulus at most one. Taking b equal
+    to the fourth power of the golden ratio gives the Fibonacci application.
 - title: Irrationality of the q-Catalan value β_{1/p}(2)
   authors:
   - uplift-universal
-  id: https://github.com/uplift-universal-inc/q-catalan-irrationality/tree/92b487d16bf83c7246defbd5a37195f7c34ec505/paper/main.pdf
+  id: https://github.com/uplift-universal-inc/q-catalan-irrationality/blob/92b487d16bf83c7246defbd5a37195f7c34ec505/paper/main.pdf
   type: paper
   relationship: background
   note: Precursor to the conductor-three estimates and general determinant infrastructure.
