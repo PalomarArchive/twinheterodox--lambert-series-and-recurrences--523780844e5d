@@ -49,10 +49,12 @@ sources:
 - title: Rationality and periodicity for additive arithmetic functions
   authors:
   - S. K. Jha
-  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/34ea52776b340c42090be084913a7a55ce1bb5e2/paper/main.pdf
   type: paper
-  relationship: background
-  note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
+  relationship: adapts
+  note: Theorem 1.1 gives the single-base case for bounded integer weights on primes. Theorem
+    1 here allows independently chosen bounded weights at finitely many powers of one base.
+    This extends the prime case only. Jha also treats prime powers.
 - title: Refinement of the Chowla–Erdős method and linear independence of certain Lambert series
   authors:
   - D. Duverney
@@ -75,22 +77,27 @@ sources:
   id: https://doi.org/10.1016/j.jnt.2025.02.010
   type: paper
   relationship: background
-  note: Previous conditional result at base two.
+  note: Theorem 1.3 treats the unweighted prime sum at integer bases under a prime tuples conjecture.
+    The prime sum follows here unconditionally.
 - title: Quantitative correlations and some problems on prime factors of consecutive integers
   authors:
   - T. Tao
   - J. Teräväinen
   id: https://arxiv.org/abs/2512.01739v2
   type: paper
-  relationship: background
-  note: Signed integer tails and moment comparisons for the base-two result.
+  relationship: adapts
+  note: Taking every prime with weight one at base two recovers Theorem 1.3. The present proof
+    combines integer tails and extends the conclusion to bounded signed weights at several powers
+    of one base.
 - title: Signed prime Lambert sums and independence in arithmetic progressions
   authors:
   - twinheterodox
   id: https://hexagonmath.org/2611.01221v1
   type: paper
-  relationship: background
-  note: Related work on signed prime weights.
+  relationship: adapts
+  note: The base-two signed prime case and the independence of sums restricted to reduced residue
+    classes are specializations. The criterion here permits several powers of an arbitrary integer
+    base.
 status:
   scope: Seventeen targets cover Theorems 1 and 3, Corollaries 2 and 5, the explicit construction
     in Lemma 4, the polynomial numerator criterion and the extension to bounded integer weights
@@ -109,7 +116,8 @@ automation:
     - GPT-6.2-Astra max
     tool_setup: Under human direction Codex developed the mathematical proof and drafted the
       paper. Two AI collaborators reviewed the mathematics and exposition. An independent audit
-      examined both branches and reproduced the finite checks. See https://hexagonmath.org/2611.01468v1#provenance
+      examined both branches and reproduced the finite checks. The independent auditor identified
+      the need to choose g sufficiently large for H ≥ D at the variance cutoff. https://github.com/twinheterodox/lambert-series-and-recurrences/blob/37d7a5eb5efff313b7a5a731a7501b49657a1217/prime-lambert-sums-at-powers/review/scope.txt
   - method: agent
     models: []
     framework: OpenAI Codex
