@@ -36,8 +36,11 @@ sources:
   - W. Cook
   id: https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
   type: paper
-  relationship: background
-  note: Appendix A gives the progression average at zero and the indicator criterion.
+  relationship: adapts
+  note: Appendix A proves the indicator criterion for each integer base at least two. Its progression
+    mean at zero also handles nonnegative weights. Theorem 1 allows signed integer weights with
+    summable absolute weight divided by the exponent and characterizes rationality by finite
+    support.
 - title: Reciprocal Mersenne subseries
   authors:
   - W. Cook
@@ -48,7 +51,7 @@ sources:
 - title: Rationality and periodicity for additive arithmetic functions
   authors:
   - S. K. Jha
-  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/34ea52776b340c42090be084913a7a55ce1bb5e2/paper/main.pdf
   type: paper
   relationship: background
   note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
