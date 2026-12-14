@@ -30,8 +30,11 @@ sources:
   - uplift-universal-inc
   id: https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/paper/main.pdf
   type: paper
-  relationship: background
-  note: Supplies the moment determinant and cyclotomic denominator method.
+  relationship: adapts
+  note: For every integer base p ≥ 2, Theorem 1.2 excludes the Lambert sum from
+    ℚ(p) = ℚ and thus recovers the cited irrationality result. We extend the
+    moment determinant and cyclotomic denominator method to algebraic integer
+    bases by controlling the other conjugates and taking a field norm.
 related_formalizations:
 - id: https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/lean
   relationship: adapts
@@ -51,15 +54,21 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Developed the mathematical argument and drafted the paper under human
+    tool_setup: Developed the initial argument and drafted the paper under human
       direction. See the original provenance statement at https://hexagonmath.org/2611.00623v1#provenance
+  - method: other
+    models: []
+    tool_setup: A separate AI model reviewed the initial nine-page manuscript and
+      supplied the uniform closed-disk argument used in Section 4 to control the
+      remaining conjugates. The audit does not name the model.
+      https://github.com/twinheterodox/lambert-series-and-recurrences/blob/61a092b137d73afcfd83ae8ae8d463e883af3366/algebraic-base-lambert-values/review/audit-scope.json
   - method: agent
     models: []
     framework: OpenAI Codex
     tool_setup: Local proof development with Lean, Mathlib and Comparator.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second
-    covers the subsequent Lean formalization.
+  notes: The first two entries describe the manuscript and its proof, including
+    the separate reviewer's contribution. The last covers the later Lean formalization.
 fidelity:
   divergences: The proof uses the sufficient cyclotomic cost coefficient 107/192 and applies
     the maximum modulus principle at fixed radii above one. It does not claim the sharper
