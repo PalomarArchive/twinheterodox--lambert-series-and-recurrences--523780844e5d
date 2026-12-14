@@ -29,10 +29,11 @@ sources:
   - twinheterodox
   id: https://hexagonmath.org/2612.01273v1
   type: paper
-  relationship: background
+  relationship: adapts
   license: CC-BY-4.0
-  note: The disjoint-class result covers special selections of pairs. The present argument allows
-    arbitrary selections.
+  note: For products of two distinct primes the earlier theorem gives irrationality for complete
+    pair selections determined by classes. Theorem 1 here permits arbitrary edge selections.
+    The joint independence of general class patterns is a separate assertion.
 - title: Independent Lambert sums over prescribed prime classes
   authors:
   - twinheterodox
@@ -68,7 +69,7 @@ sources:
 - title: Rationality and periodicity for additive arithmetic functions
   authors:
   - S. K. Jha
-  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/34ea52776b340c42090be084913a7a55ce1bb5e2/paper/main.pdf
   type: paper
   relationship: background
   note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
@@ -89,6 +90,25 @@ sources:
   relationship: background
   note: Used in the paper. The Lean proof uses composite denominators and does not invoke this
     theorem.
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  id: https://www.erdosproblems.com/257
+  type: book
+  relationship: other
+  note: Page 62, question (iii) asks about every infinite set of exponents at base two. Theorem
+    1 answers this for arbitrary infinite selections of products of two distinct primes. The
+    unrestricted question remains open in the paper.
+- title: Quantitative correlations and some problems on prime factors of consecutive integers
+  authors:
+  - T. Tao
+  - J. Teräväinen
+  id: https://arxiv.org/abs/2512.01739v2
+  type: paper
+  relationship: background
+  note: The proof uses the integer tails and the separation of a retained contribution from
+    Sections 5.1 and 5.2. The exponents here are selected pairs of distinct primes.
 status:
   scope: Theorem 1 in both the pair and exponent formulations, injectivity of the product map
     on increasing prime pairs, and the base-two consequence.
