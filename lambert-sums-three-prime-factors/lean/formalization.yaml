@@ -29,10 +29,11 @@ sources:
   - twinheterodox
   id: https://hexagonmath.org/2612.01288v1
   type: paper
-  relationship: background
+  relationship: adapts
   license: CC-BY-4.0
-  note: The prime-pair argument supplies the first two arrays, the divergence estimate and the
-    arithmetic of the Lambert expansion.
+  note: The earlier theorem for arbitrary infinite sets of products of two distinct primes is
+    a special case. The generalization mixes up to three prime factors counted with multiplicity
+    and allows finitely many exceptions. It retains the first two arrays and divergence estimate.
 - title: Linear independence of Lambert sums for arbitrary disjoint sets of primes
   authors:
   - twinheterodox
@@ -77,7 +78,7 @@ sources:
 - title: Rationality and periodicity for additive arithmetic functions
   authors:
   - S. K. Jha
-  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/34ea52776b340c42090be084913a7a55ce1bb5e2/paper/main.pdf
   type: paper
   relationship: background
   note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
@@ -98,6 +99,26 @@ sources:
   relationship: background
   note: Used in the paper. The Lean proof uses composite denominators and does not invoke this
     theorem.
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  id: https://www.erdosproblems.com/257
+  type: book
+  relationship: other
+  note: Page 62, question (iii) asks about every infinite set of exponents at base two. Theorem
+    1 covers sets whose elements have at most three prime factors counted with multiplicity
+    apart from finitely many exceptions. The unrestricted question remains open in the paper.
+- title: Quantitative correlations and some problems on prime factors of consecutive integers
+  authors:
+  - T. Tao
+  - J. Teräväinen
+  id: https://arxiv.org/abs/2512.01739v2
+  type: paper
+  relationship: adapts
+  note: Taking all primes at base two recovers Theorem 1.3. The new proof uses the integer-tail
+    approach of Sections 5.1 and 5.2 for arbitrary mixtures of exponents with up to three prime
+    factors.
 status:
   scope: Theorem 1, Corollary 1, the uniform bound of three factors, and the fixed factor count
     specializations including semiprimes and products of three primes.
@@ -114,15 +135,21 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Codex and OpenAI API calls were used in the original mathematical work and manuscript
-      preparation. An independent audit reviewed the earlier draft. See https://hexagonmath.org/2612.01341v1#provenance
+      preparation under human direction. See https://hexagonmath.org/2612.01341v1
+  - method: other
+    models: []
+    tool_setup: An independent Codex review of the squarefree draft proposed extending the theorem
+      to mixed exponents. A separate Codex check examined that extension. An independent audit
+      of the combined draft checked Theorem 1 and Corollary 1 and reproduced the finite calculations.
+      https://github.com/twinheterodox/lambert-series-and-recurrences/blob/7021f289c8e7dff64c317edfbe730eed20e80258/lambert-sums-three-prime-factors/review/README.md
   - method: agent
     models: []
     framework: OpenAI Codex
     tool_setup: Codex developed an alternate proof locally with Lean and Mathlib, then checked
       the declarations and reran the three finite checks separately.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries describe the original mathematics and manuscript review. The
+    final entry describes the later Lean formalization.
 fidelity:
   divergences: Nat.primeFactorsList.length counts with multiplicity. The Lean proof uses the
     sparse criterion when the reciprocal sum converges. Otherwise it constructs three arrays
