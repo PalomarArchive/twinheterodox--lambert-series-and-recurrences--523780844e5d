@@ -1,0 +1,1316 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.94in,top=1.02in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,booktabs,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Sparse changes of denominator in reciprocal Mersenne sums},
+ pdfsubject={Sharp bounds on the size and spacing of shifts in reciprocal Mersenne sums}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\I}{\mathcal I}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{16.5}{20}\selectfont\bfseries Sparse changes of denominator in reciprocal Mersenne sums\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+In an infinite sum of reciprocals of distinct Mersenne numbers, allow
+occasional changes of denominator from \(2^n-1\) to \(2^n-4\).
+We prove that every sufficiently small positive real number, and also \(1/2\),
+has such an expansion with \(O(\log X/\log\log X)\) changes through
+exponent \(X\), even if a change at \(a\) forbids another before \(2a-2\).
+We show that waiting until \(2a-1\) forces logarithmically many changes
+for some arbitrarily small targets. For denominators \(2^n-b_n\) with
+real shifts \(1\le b_n\le B\) and no spacing restriction, we prove that
+a uniformly sublinear number of changes suffices for all sufficiently
+small positive targets exactly when \(B>3\).
+\end{abstract}
+
+\section{How few denominators need to change?}\label{sec:intro}
+
+Can we write \(1/2\) as an infinite sum of terms \(1/(2^n-1)\), using
+each exponent at most once? Erd\H{o}s \cite[p.~105]{E} asked whether
+\emph{every} such sum is irrational. This is problem~257 in Bloom's list
+\cite{Bloom}. The question remains open even for the target \(1/2\).
+
+For some other targets the obstacle is easy to see. The sum of
+\emph{all} the terms after \(1/15\) satisfies
+\[
+ \sum_{j>4}\frac1{2^j-1}
+ \le \frac{32}{31}\sum_{j>4}2^{-j}
+ =\frac2{31}<\frac1{15}.
+\]
+A number just below \(1/15\) is too small to use any of the first four
+terms and too large to make up from the rest. There are gaps like this
+arbitrarily close to zero. We ask how often we need a second choice of
+denominator to fill them all.
+
+Write \(w_n=1/(2^n-1)\) and \(R_n=\sum_{j>n}w_j\). At each exponent we may
+omit the term, take \(w_n\), or, for \(n\ge3\), take \(v_n=1/(2^n-4)\).
+Call this last choice a \emph{change}. We require infinitely many terms.
+Let \(M(X)\) count the changes through exponent \(X\). We include
+\(1/2\) because \(1/2=w_2+w_3+1/42\). Since \(1/42<R_3\), we can
+expand the remainder using only exponents from 4 onwards.
+
+\begin{theorem}\label{main}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{basic} Every \(x\in(0,R_3]\cup\{1/2\}\) has an expansion in which
+consecutive changes \(a<a'\) satisfy \(a'\ge2a\).
+\item\label{lower} Even under the weaker rule \(a'\ge2a-1\), for each
+integer \(s\ge5\) some \(x_s\in[2^{1-s},w_{s-1}]\) has a unique expansion.
+Its changes occur precisely at \(s,2s,4s,\ldots\).
+\item\label{upper} Every \(x\in(0,R_3]\cup\{1/2\}\) has an expansion with
+\[
+             a'\ge 2a-2 \qquad\text{and}\qquad
+             M(X)=O\!\left(\frac{\log X}{\log\log X}\right)
+             \quad(X\to\infty).
+\]
+The implied constant and the threshold for \(X\) are absolute.
+\end{enumerate}
+\end{theorem}
+
+The \emph{doubling rule} in part~\ref{basic} gives
+\(M(X)\le1+\lfloor\log_2 X\rfloor\) for \(X\ge1\).
+For \(x_{10}\) the changes must occur at \(10,20,40,80,\ldots\)
+even if we allow 19 after 10, 39 after 20, and so on.
+Allowing 18 after 10 and, in general, \(2a-2\) after \(a\) makes
+\(M(X)=o(\log X)\) possible for every target in part~\ref{basic}.
+The optimal count under this rule remains open.
+
+\subsection{Why subtract four?}
+
+Erd\H{o}s also considered bounded shifts of the powers of two
+\cite[p.~105]{E}. To see how large a shift we need, consider expansions
+\begin{equation}\label{eq:reps}
+ x=\sum_{n\in\mathcal A}\frac{1}{2^n-b_n},
+ \qquad \mathcal A\subseteq\N=\{1,2,\ldots\}\text{ infinite},
+ \qquad 1\le b_n<2^n .
+\end{equation}
+The \emph{shift} is \(b_n\). A term with \(b_n=1\) is \emph{ordinary}.
+Every other selected term counts as a change.
+A bound is \emph{uniform} if each target has one expansion satisfying
+it for all cutoffs \(X\), with the same bound for every target.
+
+\begin{theorem}\label{sizes}
+Allow real shifts in \([1,B]\), where \(B\ge1\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{intshifts} Without a spacing restriction, some interval
+\((0,\epsilon]\) admits a uniform bound \(M(X)=o(X)\) if and only if
+\(B>3\). In that case the two shifts 1 and \(\min(B,4)\) suffice for
+a uniform bound \(M(X)=O_B(\log X)\).
+\item\label{realshifts} Under the doubling rule \(a'\ge2a\), the least \(B\)
+that permits an expansion for every sufficiently small positive target
+is \(11/3\). The two shifts 1 and \(11/3\) suffice.
+\end{enumerate}
+\end{theorem}
+
+Shifts 1 and 3 alone already represent every target in \((0,1/8]\).
+The issue at \(B=3\) is the cost. For arbitrarily large \(X\), some
+target forces changes at a positive fraction of the first \(X\) exponents.
+For integer shifts the smallest upper bound permitting a uniform
+sublinear count is therefore 4.
+
+\subsection{Earlier interval results}
+
+Kova\v{c} and Tao \cite[\S5, p.~17]{KT} obtained an interval containing
+\(3/4\) using every exponent and denominators \(2^n+b_n\) with
+\(b_n\in\{1,\ldots,5\}\). For subtractions, Kova\v{c} \cite{K} used every
+exponent from 100 onwards and allowed the six shifts \(1,\ldots,6\).
+With omissions allowed, the interval criterion of Crmari\'c and
+Kova\v{c} \cite[Lemma~4(a)]{CK} gives the interval for shifts 1 and 3.
+In Section~\ref{sec:three} we use the same comparison to show why
+a sublinear count is impossible at 3 and why any larger shift suffices.
+The interval criterion allows independent choices at each position.
+Under doubling one change rules out another for a long stretch.
+
+\subsection{Why one position matters}
+
+When the remainder falls in a gap, using shift 4 at the next exponent
+\(a\) lets us take every ordinary term through \(2a-2\).
+Sections~\ref{sec:gap}--\ref{sec:algorithm} prove this and explain
+the constant \(11/3\). Section~\ref{sec:forcing} constructs targets
+that force the entire block and then force us to skip \(2a-1\).
+The first new opportunity to break the pattern is therefore the
+last selected term, at \(2a-2\).
+
+In Section~\ref{two} we use that term to construct two continuations
+of the same sum. The aim is to get through a long stretch using
+only a bounded number of changes.
+If either continuation offers many places for another change,
+we try them one at a time. Section~\ref{records} shows how to distinguish
+nearby failures by recording a prime and a few binary digits.
+Two trials with the same record would differ at a prime multiple
+by more than their combined errors. Thus if there are more trials
+than possible records, some trial succeeds.
+
+What if there are very few places to choose from? Then the two continuations
+consist mostly of long intervals, each entirely selected or entirely omitted.
+We show that the selections agree except at a few positions. Yet at
+a prime multiple deep inside a block of agreement we can still detect
+the first change on which they differ. This contradicts equality of the sums.
+We use Bertrand's postulate and the prime number theorem to find suitable primes.
+
+Section~\ref{restore} returns to ordinary denominators. For a rational
+target with infinitely many changes from shift 1 to shift 4, restoring
+the original denominators gives an irrational sum under \(a'\ge2a-2\).
+If \(M(X)=o(\log X)\), it gives a Liouville number even without spacing.
+
+\section{How much of the gap can one change cover?}\label{sec:gap}
+
+By Kakeya's criterion \cite[p.~251]{Kakeya}, the subsums of a convergent
+decreasing positive series fill an interval exactly when each term is
+at most the sum of all later terms. Here \(w_n>R_n\) for every \(n\)
+\cite[Remark~4.1]{KT}. We need the size of the difference.
+With \(z=2^{-n}\), expanding the fractions and summing the resulting
+geometric series gives
+\begin{equation}\label{eq:tail}
+ w_n=\sum_{k\ge1}z^k,\qquad
+ R_n=\sum_{k\ge1}\frac{z^k}{2^k-1},\qquad
+ w_n-R_n=\frac23z^2+O(z^3).
+\end{equation}
+The rearrangement is valid by positivity. The ordinary choices cannot
+reach the open interval \((R_n,w_n)\). We will use both bounds
+\begin{equation}\label{eq:bounds}
+ T_n:=z+\frac{z^2}{3}<R_n
+ \le T_n+\frac{z^3}{7(1-z)}.
+\end{equation}
+In particular, the rational threshold \(T_n\) captures the tail to
+second order.
+
+Changing the shift at \(j\) from 1 to \(b\) adds
+\begin{equation}\label{eq:gain}
+ \delta_j(b)=\frac{1}{2^j-b}-w_j
+ =\frac{(b-1)4^{-j}}{(1-b2^{-j})(1-2^{-j})}.
+\end{equation}
+For a target just below \(w_n\), even a changed term at \(n\) is too
+large. At the first available position \(n+1\), the gain is
+\((b-1)z^2/4+O_b(z^3)\). Comparing this with \eqref{eq:tail} suggests
+the boundary \((b-1)/4=2/3\), or \(b=11/3\).
+
+\begin{proposition}\label{prop:necessary}
+If \(1\le B<11/3\), then for every sufficiently large \(n\) the rational
+number \(\xi_n=w_n-8^{-n}\) has no representation with shifts in
+\([1,B]\) satisfying the doubling rule.
+\end{proposition}
+
+\begin{proof}
+Since \(\xi_n<w_n\), all selected exponents exceed \(n\). The first change, if any, gains
+at most \(\delta_{n+1}(B)\) by monotonicity in \eqref{eq:gain}. Every further change has index at least \(2n+2\).
+Even including every ordinary term, we obtain at most
+\[
+ R_n+\delta_{n+1}(B)+\sum_{j\ge2n+2}\delta_j(B)
+ =z+\left(\frac13+\frac{B-1}{4}\right)z^2+O_B(z^3).
+\]
+The last sum is \(O_B(z^4)\). The bound falls short of \(\xi_n=z+z^2+O(z^4)\)
+since \(\frac13+\frac{B-1}4<1\).
+\end{proof}
+
+\section{An expansion that leaves room for doubling}\label{sec:algorithm}
+
+Fix one alternative shift \(b\) with \(11/3\le b\le4\), and put
+\(v_j(b)=1/(2^j-b)\), so that \(v_j(4)=v_j\). We use the idea of keeping the remainder in an
+interval of available tail sums, as in Kova\v{c} and Tao
+\cite[Lemma~5.1]{KT}. The extra requirement here is to ensure a long
+run of ordinary choices immediately after a change.
+
+For example, take \(x=1/15\) and \(b=4\). Using \(w_4\) would finish
+in one step, whereas we want infinitely many terms. Skip 4 and take
+the larger choice at 5. The remainder is
+\[
+ \frac1{15}-\frac1{28}=\frac{13}{420}.
+\]
+This is just below \(2^{-5}\), the sum of the dyadic weights after 5.
+We can take \(1/63,1/127,1/255\) in succession, leaving
+\(8933/2720340>1/511\). Taking \(1/511\) as well brings us to 10,
+where the doubling rule first allows another change.
+
+\paragraph{The rule.}
+For \(0<x\le R_3\), start at \(n=4\) with remainder \(r=x\). For the target
+\(1/2\) take \(w_2,w_3\) first, leaving \(1/2-1/3-1/7=1/42\).
+We keep \(0<r\le R_{n-1}\) just before position \(n\). If \(r\le R_n\)
+we may skip \(n\). If \(r>w_n\) we take \(w_n\). In the gap between
+these cases we skip \(n\) and change the term at \(n+1\).
+
+There is also a version using only rational comparisons when the target
+and \(b\) are rational. It replaces each \(R_n\) by the slightly smaller
+\(T_n\) in \eqref{eq:bounds}. This still covers \((0,1/8]\) since
+\(T_3>1/8\). In the table use \(U_n=R_n\) throughout, or \(U_n=T_n\)
+throughout if the starting remainder is at most \(T_3\).
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Current remainder & Action & Next index\\
+\midrule
+\(0<r\le U_n\) & Omit \(n\) & \(n+1\)\\
+\(w_n<r\le U_{n-1}\) & Subtract \(w_n\) & \(n+1\)\\
+\(U_n<r\le w_n\) & Omit \(n\), subtract \(v_{n+1}(b)\) & \(n+2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row includes equality at \(w_n\) so that the expansion never ends.
+
+\begin{lemma}\label{lem:residual}
+The rule maintains \(0<r\le U_{n-1}\) at each new index \(n\).
+\end{lemma}
+\begin{proof}
+The first row is immediate. The second uses \(U_{n-1}\le w_n+U_n\).
+For \(R_n\) this is equality. For \(T_n\) the coefficients of \(z\)
+and \(z^2\) agree on both sides and all later powers on the right
+are positive, with \(z=2^{-n}\).
+For the last row, \(v_{n+1}(b)\le z/(2(1-2z))<z<U_n\).
+Thus the new remainder is positive.
+
+For its upper bound it suffices to take the smallest \(b=11/3\).
+At this endpoint the second-order comparison is an equality, so we
+check the sign of every later coefficient.
+\[
+ r-v_{n+1}(b)
+ \le w_n-v_{n+1}(11/3)
+ =\frac z2+\frac{z^2}{12}
+   +\sum_{k\ge3}\left(1-\frac{(11/3)^{k-1}}{2^k}\right)z^k
+ <T_{n+1}\le U_{n+1}.
+\]
+The quantity subtracted from 1 is \(121/72>1\) at \(k=3\) and grows by
+a factor \(11/6\) at each step.
+\end{proof}
+
+\begin{lemma}\label{lem:separation}
+After a change at \(s=n+1\), the rule selects all the ordinary
+terms at \(s+1,\ldots,2s-2\). The next change can occur no earlier
+than \(2s\).
+\end{lemma}
+\begin{proof}
+We measure how little is missing from the full ordinary tail.
+If \(r\) is the remainder just before the last row of the rule,
+the shortfall after taking \(v_s(b)\) is
+\[
+ D=R_s-(r-v_s(b))=R_n-r+\delta_s(b).
+\]
+By Lemma~\ref{lem:residual} and \eqref{eq:bounds} this is positive.
+Since \(r>U_n\ge T_n\), \eqref{eq:bounds} and \eqref{eq:gain} give
+\begin{equation}\label{eq:deficit}
+ D<z^2\left(\frac{z}{7(1-z)}
+          +\frac{3}{4(1-2z)(1-z/2)}\right)<z^2.
+\end{equation}
+Both terms in parentheses increase with \(z\), and their sum is less
+than 1 at \(z=1/16\).
+
+Subtracting an ordinary term leaves the shortfall unchanged.
+Thus as long as we keep taking ordinary terms, the remainder before
+position \(j\) is \(w_j+R_j-D\). For \(s<j\le 2n\) we have
+\(R_j>2^{-j}\ge z^2>D\). The second row therefore applies throughout
+this range by induction. The first position where the last row can
+apply again is \(2n+1\), and that row changes the \emph{next} term,
+at \(2n+2=2s\).
+\end{proof}
+
+The remainder is positive at every finite step and tends to zero by
+Lemma~\ref{lem:residual}. The expansion is therefore infinite.
+Lemma~\ref{lem:separation} gives the doubling rule. Taking \(b=4\)
+and \(U_n=R_n\) proves Theorem~\ref{main}\ref{basic}. Taking \(b=11/3\)
+and applying Proposition~\ref{prop:necessary} proves
+Theorem~\ref{sizes}\ref{realshifts}.
+
+\section{What happens without a spacing restriction?}\label{sec:three}
+
+To see why the threshold drops from \(11/3\) to 3, we first ask
+what shift 3 can achieve if we use it as often as we like. Write \(u_j=1/(2^j-3)\) for \(j\ge4\).
+For \(n\ge3\) put \(z=2^{-n}\). The maximum available sum past \(n\) is
+\begin{equation}\label{eq:M}
+ L_n=\sum_{j>n}u_j
+ =\sum_{k\ge1}\frac{3^{k-1}z^k}{2^k-1}
+ =z+z^2+\frac97z^3+O(z^4).
+\end{equation}
+
+\paragraph{Coverage.}
+For \(n\ge4\), the largest gap among \(0,w_n,u_n\) is \(w_n\),
+since \(u_n-w_n<z\). Comparing coefficients in \eqref{eq:M} gives
+\(L_n>w_n\). The coefficients agree at \(k=1,2\), and
+\(3^{k-1}>2^k-1\) for \(k\ge3\). Hence the three translates of
+\((0,L_n]\) by \(0,w_n,u_n\) cover \((0,L_{n-1}]\).
+This is the argument of Crmari\'c and Kova\v{c}
+\cite[Lemma~4(a)]{CK}, with the left endpoint omitted to ensure
+infinite support. Starting at 4 with \(0<x\le L_3\), we keep the
+remainder in \((0,L_n]\) at step \(n\). Since \(L_n\to0\) and
+\(L_3>1/8\), this gives the required interval.
+With shifts at most 2 the largest sum after \(n\) is
+\(z+(2/3)z^2+O(z^3)\), too small to reach \(\xi_n=w_n-8^{-n}\)
+for large \(n\).
+
+\paragraph{Why 3 is too small for sparse changes.}
+For the targets \(\xi_n=w_n-8^{-n}\) of Proposition~\ref{prop:necessary},
+the largest possible tail has little to spare. By \eqref{eq:M},
+\[
+ L_n-\xi_n=\tfrac97 z^3+O(z^4)<2z^3
+\]
+for all sufficiently large \(n\). No exponent up to \(n\) can occur.
+Even with arbitrary real shifts in \([1,3]\), omitting a position \(j>n\)
+or taking the ordinary term there loses at least
+\[
+ u_j-w_j=\frac{2}{(2^j-3)(2^j-1)}>2\cdot4^{-j}
+\]
+from the maximum. For \(n<j\le X_n:=\lfloor 3n/2\rfloor-1\) this exceeds
+the entire surplus. Every one of these positions must therefore be
+changed. For integer shifts each must use 3, since even
+\(u_j-1/(2^j-2)>4^{-j}>2z^3\) there.
+
+Thus \(M(X_n)\ge X_n-n=X_n/3+O(1)\). The target varies with \(n\),
+but \(\xi_n\to0\), ruling out a uniform sublinear bound on every
+interval \((0,\epsilon]\).
+
+\paragraph{Why any larger shift works.}
+A single change at \(n+1\) may gain too little to cover the gap
+\(w_n-R_n\). Without a spacing rule we can pool the gains of several
+consecutive changes. Take \(b=\min(B,4)>3\) and fix a block length
+\(k\ge1\). By \eqref{eq:gain} the total gain is
+\[
+ G_n=\sum_{j=1}^k\delta_{n+j}(b)
+     =c_k4^{-n}+O_{b,k}(8^{-n}),\qquad
+ c_k=(b-1)\sum_{j=1}^k4^{-j}=\frac{b-1}{3}(1-4^{-k}).
+\]
+For example, at \(b=7/2\) one change gives \(c_1=5/8\), short of the
+gap coefficient \(2/3\), but two give \(c_2=25/32\).
+In general \(c_k\) increases to \((b-1)/3>2/3\) and is strictly less
+than 1 for every finite \(k\). Fix \(k\) with \(c_k>2/3\).
+By \eqref{eq:tail} we can choose \(n_0\ge\max(4,k)\) so that
+\[
+                     w_n-R_n<G_n<4^{-n}\qquad(n\ge n_0).
+\]
+
+Start at \(n_0\) with any target in \((0,R_{n_0-1}]\). Use the ordinary
+decisions of Section~\ref{sec:algorithm} with \(U_n=R_n\) until the
+remainder \(r\) satisfies \(R_n<r\le w_n\). Omit \(n\) and use shift \(b\)
+at all positions from \(n+1\) through \(n+k\). The new remainder is
+\(R_{n+k}-D\), where
+\[
+                  D=G_n-(r-R_n),\qquad 0<D<4^{-n}.
+\]
+As in Lemma~\ref{lem:separation}, this shortfall stays fixed while we
+take ordinary terms. Since \(n+k\le2n\) and \(R_j>2^{-j}\ge4^{-n}\)
+for \(n+k\le j\le2n\), the remainder stays positive all the way
+through \(2n\). Resume at \(2n+1\).
+
+Successive gaps requiring intervention thus occur at indices more
+than twice as large as their predecessors. Each costs only \(k\)
+changes, so \(M(X)=O_B(\log X)\) uniformly. The positive remainders
+tend to zero, giving an infinite expansion and completing the proof
+of Theorem~\ref{sizes}\ref{intshifts}.
+
+\section{When exact doubling is forced}\label{sec:forcing}
+
+We now work backwards. To force a change at \(s\), choose a target
+larger than anything obtainable with the ordinary term at \(s\), yet
+smaller than the preceding term. To force another change at \(2s\),
+we need a prescribed remainder there. Lemma~\ref{lem:separation}
+suggests taking the whole ordinary block through \(2s-2\). Skipping
+\(2s-1\) then puts us in a position to repeat the construction.
+
+From here on we use only shifts 1 and 4 and write
+\(\delta_j=\delta_j(4)=v_j-w_j\). For \(s\ge5\), define
+\[
+ \I_s=[2^{1-s},w_{s-1}],\qquad
+ B_s(y)=v_s+\sum_{j=s+1}^{2s-2} w_j+y .
+\]
+For example, \(B_6(y)\) starts with \(1/60\) and the four ordinary
+terms at \(7,8,9,10\). If the remainder \(y\) lies in
+\(\I_{12}=[1/2048,1/2047]\), then \(1/2047\) at 11 would use up
+at least the whole remainder. An infinite expansion must skip 11,
+leaving the choice at 12 available. We have to show that every admissible
+representation of \(B_6(y)\) reaches 11 with exactly this remainder.
+
+\begin{lemma}\label{lem:force}
+If \(s\ge5\) and \(y\in\I_{2s}\), then \(B_s(y)\in\I_s\).
+Every representation of \(B_s(y)\) with shifts in \(\{1,4\}\)
+satisfying \(a'\ge2a-1\) at consecutive changes starts with the displayed terms of \(B_s\),
+omits \(2s-1\), and leaves exactly \(y\) from position \(2s\) onwards.
+\end{lemma}
+
+\begin{proof}
+Put \(t=2^{-s}\le1/32\), so \(2t^2\le y\le w_{2s-1}\).
+We first prove
+\begin{equation}\label{eq:pin}
+ w_s+\sum_{j>s}v_j < B_s(y)< w_{s-1}.
+\end{equation}
+For the left inequality, the advantage of changing \(s\) must pay
+for every later change a competing representation could make, and
+for replacing the ordinary tail after \(2s-2\) by \(y\).
+The difference between the middle and left sides is exactly
+\[
+ \delta_s-\sum_{j>s}\delta_j-(R_{2s-2}-y).
+\]
+The first two terms together contribute \(2t^2\) to leading order,
+and \(R_{2s-2}-y\) can cost us that much. We therefore keep the cubic
+term. Put \(f(u)=1/((1-u)(1-4u))\). By \eqref{eq:gain},
+\(\delta_s=3t^2 f(t)\), while monotonicity of \(f\) gives
+\[
+ \sum_{j>s}\delta_j\le f(t)\sum_{j>s}3\cdot4^{-j}=t^2 f(t).
+\]
+Thus the net gain is at least \(2t^2f(t)>2t^2+10t^3\).
+On the other hand, \eqref{eq:tail} implies
+\[
+ 2^{-m}<R_m\le 2^{-m}+\frac{4^{-m}}{3(1-2^{-m})}.
+\]
+With \(m=2s-2\) this gives
+\(R_{2s-2}-y<2t^2+6t^4\), proving the strict lower bound.
+
+For the right inequality in \eqref{eq:pin}, observe that
+\(R_{2s-2}-y\ge R_{2s-1}>2t^2\). Also
+\(R_{s-1}<2t+2t^2\) and \(\delta_s<4t^2\). Consequently
+\[
+ B_s(y)=R_{s-1}+\delta_s-(R_{2s-2}-y)<2t+4t^2<w_{s-1}.
+\]
+The left side of \eqref{eq:pin} exceeds \(2t\). This proves membership
+in \(\I_s\).
+
+The upper bound in \eqref{eq:pin} excludes all exponents below \(s\), and the lower
+bound forces \(v_s\) even if all later shifts were free. The next change is
+forbidden through \(2s-2\), so every term selected from \(s+1\)
+through \(2s-2\) is ordinary.
+Omitting even one of \(w_{s+1},\ldots,w_{2s-2}\) would leave more
+than \(4t^2+y\ge6t^2\) to supply from \(2s-1\) onwards. But even
+with shift 4 everywhere, those positions can supply at most
+\[
+ \sum_{j\ge2s-1}v_j
+ \le \frac{1}{1-8t^2}\sum_{j\ge2s-1}2^{-j}
+ =\frac{4t^2}{1-8t^2}<5t^2.
+\]
+The whole ordinary block is forced. Since \(y\le w_{2s-1}<v_{2s-1}\), taking
+the next term in either form would leave no positive remainder. This excludes it
+even at the upper endpoint, since the representation must be infinite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}\ref{lower}]
+To force two changes, let the remainder after the first block
+range over \(B_{2s}(\I_{4s})\). It lies in \(\I_{2s}\), so the first
+block is forced, and its removal leaves the second block forced as well.
+For \(k\ge1\) put
+\[
+ J_k=(B_s\circ B_{2s}\circ\cdots\circ B_{2^{k-1}s})(\I_{2^k s}).
+\]
+By Lemma~\ref{lem:force} these are nested closed intervals in
+\(\I_s\subset(0,1/8]\). Indeed the extra innermost map in \(J_{k+1}\)
+carries \(\I_{2^{k+1}s}\) into \(\I_{2^ks}\). Each \(B_j\) is a
+translation, so with \(m=2^ks-1\) the length of \(J_k\) is
+\[
+ |\I_{2^ks}|=w_m-2^{-m}=\frac{1}{2^m(2^m-1)}>0.
+\]
+Both endpoints are rational. Section~\ref{sec:algorithm} supplies a
+representation for every target in \(J_k\). Removing the forced prefix
+from any expansion satisfying \(a'\ge2a-1\) leaves a tail satisfying the same rule.
+We may therefore apply the lemma repeatedly. This fixes every choice through \(2^ks-1\),
+including the omissions.
+
+The lengths tend to zero. Hence there is a unique point in all the
+\(J_k\), and for that target every position is fixed. Its unique
+representation has a change at \(2^is\) for every \(i\ge0\) and nowhere else.
+\end{proof}
+
+Thus for one fixed real target the number of changes through \(X\ge s\)
+is exactly \(1+\lfloor\log_2(X/s)\rfloor\). We have no rationality
+conclusion for that target. For any prescribed finite run we can use
+the rational left endpoint of \(J_k\). For instance, taking \(s=6\)
+and \(k=7\) starts the construction with \(2^{-767}\) and forces
+changes at \(6,12,24,48,96,192,384\).
+
+The locations must be allowed to depend on the target. Even without
+any spacing restriction, \eqref{eq:pin} forces a change at \(s\) for every
+target in \(J_1\) when the only shifts are 1 and 4. Thus any fixed set
+of permitted locations that works for all sufficiently small positive
+targets must contain every sufficiently large exponent.
+
+\section{Two ways past an ordinary failure}\label{two}
+
+The forced block ends with \(w_{2s-2}\), followed by an omission at
+\(2s-1\). This explains why permitting a change at \(2s-1\) did not help.
+From now on we allow the next change at \(2s-2\) and prove
+Theorem~\ref{main}\ref{upper}. At the end of each block we have a second
+choice. We must make it useful without exhausting the remainder.
+
+\subsection{The standard block}
+
+Use the exact tail \(U_n=R_n\) in Section~\ref{sec:algorithm}.
+We call the last row of the table a \emph{failure at \(n\)} because
+neither ordinary decision works. The amount \(u\) left at this point
+satisfies \(R_n<u\le w_n\). By \eqref{eq:tail} the gap has length
+\begin{equation}\label{gap}
+ \Delta_n=w_n-R_n=\sum_{h\ge2}
+ \left(1-\frac1{2^h-1}\right)2^{-hn},
+ \qquad \frac23<4^n\Delta_n<\frac23+\frac{2^{-n}}{1-2^{-n}}.
+\end{equation}
+At a failure set \(s=n+1\) and \(N=2n=2s-2\). By
+Lemma~\ref{lem:separation} the rule omits \(n\) and takes the
+\emph{standard block}
+\[
+                v_s,\ w_{s+1},\ \ldots,\ w_N .
+\]
+The shortfall calculated in Lemma~\ref{lem:separation} tells us how
+much room is left at \(N\). The remainder \(r\) satisfies
+\begin{equation}\label{room}
+  R_N-r=\delta_s-(u-R_n),\qquad
+                \tfrac1{10}2^{-N}<r<R_N .
+\end{equation}
+Indeed, \eqref{eq:gain} and \eqref{gap} give
+\(4^n\Delta_n<3/4<4^n\delta_s<9/10\) for \(n\ge4\), and
+\(R_N>2^{-N}=4^{-n}\).
+Repeating these steps defines continuation \(A\). Call the index of the changed term in a standard block its
+\emph{start}. The next failure is at least \(N+1\), so the next start is at least \(2s\).
+
+\subsection{A second choice of exponent}
+
+Changing \(w_N\) to \(v_N\) costs far less than the available remainder.
+The risk is that we meet a new gap before another change is allowed.
+If that happens, the gap itself tells us where to put the change instead.
+
+\begin{lemma}\label{backup}
+For all sufficiently large \(N\) there is a second continuation \(B\).
+It first differs from \(A\) by changing a selected \(w_j\) to \(v_j\),
+where \(N\le j\le2N-4\). It can then make ordinary decisions through
+\(2j-4\). Thereafter it follows the standard procedure, with its next
+standard start at least \(2j-2\).
+\end{lemma}
+
+\begin{proof}
+Try \(j=N\). By \eqref{room}, \(0<r-\delta_N<R_N\).
+If ordinary decisions succeed through \(2N-4\), we are done.
+Otherwise let \(t\) be the first failure, with \(N<t\le2N-4\).
+Include \(t\) in the selected prefix to form the upper endpoint of that gap. Thus
+\[
+ r-\delta_N=\sum_{i\in D}w_i-d,\qquad
+ t\in D\subseteq[N+1,t],\qquad 0\le d<\Delta_t .
+\]
+With \(w_N\) unchanged, the same selection \(D\) leaves
+\(\delta_N-d\in(0,R_t)\), since \(\delta_N<4\cdot4^{-N}\) for large
+\(N\) and \(2^{-t}\ge16\cdot4^{-N}\).
+Consequently \(A\) selects exactly \(D\) on these positions.
+Indeed, read an ordinary prefix backwards from a remainder in \((0,R_t]\).
+At a selected position \(i\) the previous remainder exceeds \(w_i\),
+and at an omission it is at most \(R_i\).
+
+Keep \(w_N\) and change \(w_t\) instead. The new remainder is
+\[
+ V=\delta_N-d-\delta_t,\qquad 0<V<4\cdot4^{-N}<R_t,
+\]
+since \(d+\delta_t<5\cdot4^{-t}\) and \(t\ge N+1\).
+
+Why does a calculation modulo 16 help here? If a second failure
+occurs by \(2t-4\), replacing each term of its upper endpoint by
+\(2^{-i}\) puts that endpoint on a grid of mesh
+\(2^{-(2t-4)}=16\cdot4^{-t}\). The change at \(t\) costs about
+\(3\cdot4^{-t}\). We will see that, in units of \(4^{-t}\), the
+first gain \(\delta_N\) cannot come close enough to 3 modulo 16.
+
+Suppose ordinary decisions now fail at \(z\le2t-4\).
+No position below \(2N-1\) can occur even in the upper endpoint of
+this gap, since \(V<2^{-(2N-2)}\) and \(R_i>2^{-i}\).
+Replace the terms of that endpoint by their first powers \(2^{-i}\).
+The resulting number \(P\) satisfies
+\[
+ 4^t P\in16\Z,\qquad |V-P|<6\cdot 2^{-4N}.
+\]
+For the error bound, the endpoint exceeds \(V\) by less than \(4^{-z}\), and exceeds
+\(P\) by at most \(\sum_{i\ge2N-1}4^{-i}/(1-2^{-i})<6\cdot2^{-4N}\).
+Both errors have the same sign.
+
+At this scale the first two terms of \(\delta_N\) suffice. Write
+\[
+ 4^t\delta_N=A_0+E,\qquad
+ A_0=3\cdot2^{2t-2N}+15\cdot2^{2t-3N},\qquad
+ 0<E<64\cdot2^{2t-4N}\le\tfrac14 .
+\]
+After extracting \(2^{2t-4N}\), the remaining series starts at 63
+and its later terms sum to at most \(256\cdot2^{-N}/(1-4\cdot2^{-N})\).
+Now
+\[
+ A_0-4^t P=4^t\delta_t+4^t d-E+4^t(V-P).
+\]
+For large \(N\), \eqref{eq:gain} and \eqref{gap} give
+\(3<4^t\delta_t<3.001\) and \(0\le4^t d<0.67\).
+The last error has magnitude below \(6/256\). Thus the residue of
+\(A_0\) in \([0,16)\) would have to lie in \((2.72,3.70)\).
+
+When \(t=N+1\) that residue is \(12+o(1)\).
+Otherwise the first term of \(A_0\) is divisible by 16. The residue of
+the second, a power of two times 15, is at most \(15/8\) or belongs to
+\[
+                  \{15/4,\ 15/2,\ 15,\ 14,\ 12,\ 8\}.
+\]
+Even \(15/4\) is too large. This contradiction proves the lemma.
+\end{proof}
+
+We count the change at \(j\) in \(B\) separately from the
+standard starts. When \(j=N\) it replaces the last ordinary term of the
+initial block. In either case the first possible failure after this
+change is at \(2j-3\), exactly late enough to permit the next standard block.
+
+\section{Advancing by a growing factor}\label{advance}
+
+For the rest of the upper bound let \(N=2n\) arise from a failure at \(n\),
+and put \(K=\lfloor\sqrt{\log N}\rfloor\).
+A prefix is \emph{ready} at \(m\) if its remainder lies in \((0,R_m]\)
+and a failure at \(m+1\) could legally start a standard block at \(m+2\).
+The next lemma is the main step.
+
+\begin{lemma}\label{advancelemma}
+Starting at a failure with the change at \(n+1\) allowed, we can reach
+a ready prefix at some \(m\ge KN\) using at most an absolute number of
+changes, for all sufficiently large \(N\).
+\end{lemma}
+
+Here is how the lemma saves a factor of \(\log\log X\). Doubling alone
+allows \(O(\log K)\) changes before we reach \(KN\). With a bounded cost
+for the whole stage, the next failure index \(n'\), if it exists, satisfies
+\[
+ n'>2n\lfloor\sqrt{\log(2n)}\rfloor,
+ \qquad \log n'-\log n\ge\tfrac12\log\log n-O(1).
+\]
+We pay a bounded number of changes for this entire gain in \(\log n\).
+Section~\ref{lastprime} sums these gains. We keep \(K\) small enough that
+both the number \(2^{O(K)}\) of possible binary records in
+Section~\ref{records} and the factorial \((5K+2)!\) used to align digits
+in Section~\ref{few} grow more slowly than every positive power of \(N\).
+
+Fix a large absolute integer \(R\), chosen in Section~\ref{lastprime}.
+Consider the continuations \(A,B\) of Section~\ref{two}.
+If either has fewer than \(R\) further standard starts through \(KN\),
+follow it through \(KN\) and finish any block in progress.
+A failure exactly at \(KN\) starts a block at \(KN+1\). Finish that
+block too. Even counting this last change, the initial change and
+the possible extra change in \(B\), the cost is at most
+\((R-1)+1+1+1=R+2\). The prefix is ready since \(KN>4N\) for large \(N\),
+so the wait after the extra change is over.
+
+Otherwise let \(T\) be the earlier of the two \(R\)-th further standard
+starts. The first further start is at least \(N+2\) in \(A\) and \(2j-2\)
+in \(B\). Thus
+\begin{equation}\label{range}
+                2^{R-1}N\le T\le KN .
+\end{equation}
+Each continuation has at most \(R+3\) further standard starts through
+\(5T\). One selects every position from \(T\) through \(2T-2\), by the
+definition of a standard block.
+We will compare them inside this full block.
+
+A selected ordinary term at \(i\ge N\) is \emph{eligible} if \(i\ge2a-2\)
+for the preceding change \(a\). This includes the last ordinary term
+of a standard block. At each eligible \(i\le5T\) try keeping the prefix
+before \(i\), using \(v_i\), then making only ordinary decisions through
+\(20KN\). Require a positive remainder at the switch. The old remainder after \(i\) was at most \(R_i\), even at a block
+end by \eqref{room}, and the switch only decreases it.
+Success gives a ready prefix, since \(2i\le10KN\). The prefix and switch
+together cost at most \(R+6\) changes.
+
+We suppose from now on that every trial fails. Section~\ref{records}
+bounds the number of eligible terms. Sections~\ref{few}--\ref{lastprime}
+then show that the two continuations cannot represent the same number.
+Throughout, a bound \(N^{o(1)}\) means at most \(N^\epsilon\) for every
+fixed \(\epsilon>0\) and sufficiently large \(N\), uniformly in the target
+and in all choices above.
+
+\section{How many choices can fail?}\label{records}
+
+\begin{lemma}\label{choices}
+If every trial of Section~\ref{advance} fails, each continuation has
+at most \(N^{o(1)}\) eligible terms in \([N,5T]\).
+\end{lemma}
+
+\begin{proof}
+Split each continuation at its changes. Within one intervening stretch
+the earlier changes are fixed. We will encode each unsuccessful choice
+of \(i\) in that stretch by \(O(K)\) bits.
+
+\subsection*{Restricting the possible positions}
+
+Put \(C=20K\). Divide \([N,5T]\) into \(O(K^2)\) integer intervals
+\([J,J+L]\) with \(L\le J/(100C)\), for example by using
+\(\lfloor N/(100C)\rfloor\) consecutive positions at a time.
+Keep to one stretch, one interval and one residue class modulo 3.
+This keeps trial positions at least three apart.
+
+Only the last candidate can lack enough remainder to pay \(\delta_i\).
+Indeed, any later candidate contributes at least \(2^{-(J+L)}>\delta_i\)
+to the old remainder after \(i\).
+
+For each remaining trial let \(t_i\) be its first failure after the switch.
+Write \(E_i\) for all the selected positions up to that failure,
+including the failure position itself. Subtract the increments \(\delta_a\)
+of the fixed earlier changes from the target, calling the result \(U\).
+The upper endpoint of the gap then gives
+\begin{equation}\label{endpt}
+         0\le\sum_{d\in E_i} w_d+\delta_i-U<4^{-t_i},
+                 \qquad i<t_i\le20KN\le CJ .
+\end{equation}
+
+At most one trial can fail at \(t_i\le8J/5\). Two distinct ordinary
+sums through \(q=\lfloor8J/5\rfloor\) differ by at least \(2^{-q}\).
+Indeed the first different term \(w_d\) outweighs all later ones through
+\(q\) by \(\Delta_d+R_q\). But \eqref{endpt} puts the ordinary sums of
+two such trials within \(O(4^{-J})\). If the sums coincide, then for
+\(i<k\) the difference \(\delta_i-\delta_k>2\cdot4^{-i}\)
+exceeds the combined errors in \eqref{endpt}, again impossible.
+
+\subsection*{What to record for a later failure}
+
+The increment \(\delta_i\) contributes at \(2i,3i,4i,\ldots\) when
+we expand it in powers of \(1/2\). At a multiple beyond \(t_i\)
+there are no new selected digits, yet before \(2t_i\) the endpoint
+error is still small. We choose a \emph{prime} multiplier \(p\) in
+this range and record one digit for each multiplier from 2 through \(p\).
+If two trials have the same record, we can follow the carries in
+their difference to rule out interference from smaller multipliers.
+
+For \(t_i>8J/5\), choose a prime \(p\le2C\) with
+\begin{equation}\label{pmargin}
+             t_i+J/4\le pJ\le2t_i-J/4 .
+\end{equation}
+Write \(t_i/J=m+\theta\), with \(m\) integral and \(0\le\theta<1\).
+If \(\theta\le3/4\), take \(m<p<2m\) by Bertrand's postulate
+\cite[p.~194]{Bertrand}, or take 2 when \(m=1\).
+Otherwise take \(m+1<p<2m+2\). Integrality gives both margins.
+
+Around each multiple \(rJ\) set aside a short interval \([a_r,b_r]\), where
+\[
+ H=16C,\qquad B_0=4H,\qquad
+ a_r=rJ-(r-1)H,\qquad b_r=r(J+L).
+\]
+We want two trials with the same record to agree in the gaps between
+these intervals.
+
+To see why, take \(p=5\). At positions near \(5i\), a contribution
+with multiplier 2, 3 or 4 would come from near \(5J/2,5J/3\) or
+\(5J/4\), respectively. All three locations lie in gaps.
+A multiplier greater than 5 reaches below \(J\), where the trials
+already agree. The first powers have ended by \eqref{pmargin}.
+So agreement in the gaps leaves only multiplier 5. At \(5i\) the
+change contributes \(4^4-1=255\), an odd coefficient that we can
+detect as a half-integer after rescaling. At \(6i\), a contribution
+with multiplier 2 could come from \(3i\), inside
+the third interval. This is why we choose a prime.
+
+Record \(p\) and the digit \(\ind_{E_i}(a_r-1)\) for each \(2\le r\le p\),
+taking absent digits as zero. The margin \((r-1)H\) on the left ensures
+that a proper multiple of an earlier interval leaves at least \(H\)
+additional positions free, as we verify below.
+
+\subsection*{Equal records force agreement in the gaps}
+
+Suppose \(i<k\) have the same record. Set
+\[
+ G=\ind_{E_i}-\ind_{E_k},\qquad
+ S=\delta_i-\delta_k+\sum_d G(d)w_d .
+\]
+The prefixes agree in selection through \(i\), including \(i\) itself.
+By \eqref{pmargin}, \(G\) vanishes beyond \(pJ-J/4\). Expanding the
+reciprocals gives
+\begin{equation}\label{trialseries}
+ S=\sum_{m\ge1} F_*(m)2^{-m},\qquad
+ F_*(m)=\sum_{d\mid m}G(d)+\sum_{h\ge2}(4^{h-1}-1)
+                 (\ind_{m=hi}-\ind_{m=hk}).
+\end{equation}
+Here \(\ind_{m=hi}\) denotes the indicator of the equality. The coefficient
+\(4^{h-1}-1\) comes from subtracting the series for \(w_i\) from
+\(v_i=\sum_{h\ge1}4^{h-1}2^{-hi}\).
+Every contributing multiplier is at most \(m/J\), so summing the
+geometric majorant gives \(|F_*(m)|\le3\cdot4^{m/J}\).
+
+Read the series from the left, doubling the partial sum at each step.
+The integer carry
+\[
+ c_y=\sum_{m\le y}2^{y-m}F_*(m)=2c_{y-1}+F_*(y),\qquad c_0=0,
+\]
+cannot grow very large. Indeed \(|S|<2^{-2\min(t_i,t_k)}\) by
+\eqref{endpt}. For \(y\le pJ+J/8\), \eqref{pmargin} gives
+\begin{equation}\label{carry}
+ |c_y|\le 2^y|S|+\sum_{v\ge1}2^{-v}|F_*(y+v)|
+ \le 2^{-J/8}+\frac{3\cdot4^{y/J}}{2^{1-2/J}-1}<2^{4C+4}.
+\end{equation}
+This bound holds for every allowed \(p\), even as \(C\) grows with \(N\).
+
+We prove in order that \(G(m)=0\) for \(b_{r-1}<m<a_r\),
+\(2\le r\le p\). Consider the slightly longer interval
+\[
+                         b_{r-1}<m<a_r+H .
+\]
+It contains no multiple of \(i\) or \(k\) with multiplier at least two,
+since \(a_r+H\le rJ\). Every proper divisor \(d\) of \(m\) is at most
+\(b_{r-1}\). By induction, one with \(G(d)\ne0\) would belong to
+some \([a_\ell,b_\ell]\) with \(\ell<r\). Write \(m=ud\), \(u\ge2\).
+If \(u\ell<r\), then \(m\le b_{r-1}\). Otherwise
+\[
+                m\ge u a_\ell=a_{u\ell}+(u-1)H\ge a_r+H .
+\]
+Both are impossible. Thus \(F_*=G\) throughout the longer interval.
+
+Digits of magnitude at most one cannot bring a nonzero integer carry
+back to zero. A carry of 1 could, however, persist through an arbitrarily
+long string of digits \(-1\). This is why we recorded a digit.
+At \(a_r-1\) the difference is zero, so any nonzero carry from \(b_{r-1}\)
+through \(a_r-2\) would have magnitude at least two there. After \(H\)
+more steps its magnitude would be at least \(1+2^H\), contradicting
+\eqref{carry}. Hence all those carries vanish, and so do the intervening
+digits and the recorded difference. This proves the induction.
+
+\subsection*{Reading the choice at the prime multiple}
+
+Inspect \(pi\le m\le pi+B_0\). Throughout this interval \(G(m)=0\).
+Every proper divisor is below \(a_p\). For a divisor \(d\) in
+\([a_\ell,b_\ell]\), \(\ell<p\), with \(m=ud\), we must have \(u\ell=p\).
+A smaller product gives \(m\le b_{p-1}<pi\), a larger one gives
+\(m\ge a_{p+1}>pi+B_0\). All these separations hold uniformly since
+\[
+        pL\le J/50,\qquad pH+B_0=O(K^2)=o(J),\qquad J\ge N .
+\]
+In particular \(pi+B_0\le pJ+J/8\). Primality forces \(u=p,\ell=1\).
+The extra terms of \eqref{trialseries} can likewise occur only with
+multiplier \(p\).
+
+Now multiply \(S\) by \(2^{pi-1}\). Earlier positions give an integer.
+At \(pi\), \(G(i)=0\) and \(4^{p-1}-1\) is odd, giving a half-integer.
+How far can later positions move it?
+The ordinary contributions in the inspected interval occur only every
+\(p\) steps and cost at most \(1/[2(2^p-1)]\le1/6\).
+The extra term at \(pk\), if present, costs less than
+\(2^{-p-3}\le1/32\) since \(k-i\ge3\).
+The remaining tail costs less than \(2^{4C+4-B_0}<1/32\) by the geometric
+estimate in \eqref{carry}. These errors cannot bring a half-integer
+within \(2^{-J/8}\) of zero, as \eqref{endpt} and \eqref{pmargin} require.
+
+Thus distinct late failures have distinct records. There are at most
+\(2C\,2^{2C}\) records. Including the two discarded candidates, the three
+residue classes, the \(O(K^2)\) intervals and the bounded number of
+stretches gives the claimed \(N^{o(1)}\) bound.
+\end{proof}
+
+\section{Few runs force agreement at almost all positions}\label{few}
+
+We have used pairs of failed finite trials to bound the number of
+eligible positions. We now compare the two full continuations \(A,B\).
+Their sums agree exactly, so we can bound the carry at every position.
+Both can still have long blocks of selected terms. We will show that
+one cannot select a long block that the other omits.
+
+Write \(e_A,e_B\) for the indicators of selection, including the changed
+terms, and \(b_A,b_B\) for the indicators of changes. Set
+\[
+                         g=e_B-e_A,\qquad b=b_B-b_A .
+\]
+Both differences vanish below \(j\), and \(g(j)=0,\ b(j)=1\).
+The continuations have equal sums, so
+\begin{equation}\label{difference}
+ 0=\sum_i\big(g(i)w_i+b(i)\delta_i\big)
+  =\sum_{m\ge1}F(m)2^{-m},\qquad
+ F(m)=\sum_{hi=m}\big(g(i)+(4^{h-1}-1)b(i)\big).
+\end{equation}
+Here we sum over \(i\ge j\) and positive multipliers \(h\). The series
+are absolutely convergent, with \(|F(m)|\le3\cdot4^{m/j}\) as in
+\eqref{trialseries}. A difference in selection first appears at its own
+index. A difference in changes appears only at multiples from the second
+onwards.
+
+\begin{lemma}\label{almost}
+Under the assumption that every trial fails, for sufficiently large \(N\)
+at most \(N^{1/6}\) positions through \(2T\) have \(g(i)\ne0\).
+\end{lemma}
+
+\begin{proof}
+A run is a maximal interval of constant digits. The selection word of
+\(A\) has at most \(N^{o(1)}\) runs from \(j\) through \(5T\).
+Indeed, it has boundedly many full blocks, and outside them every
+selected term in this range is eligible, so Lemma~\ref{choices} applies.
+
+For \(B\), only the wait after its extra change at \(j\) needs a
+separate argument. There the ordinary terms can be ineligible even
+outside a full block. To control this wait, compare the two binary words
+from \(j+1\) through \(2j\). Their values as integers differ by
+\[
+                  \left|\sum_{i=j+1}^{2j}g(i)2^{2j-i}\right|=O(1).
+\]
+In fact, in \eqref{difference} the terms with \(h\ge2\) cost in total
+\(O(4^{-j})\) before rescaling, as does the tail of the first powers
+past \(2j\). Adding one to a binary integer of fixed length changes its
+run count by at most two, since only a terminal string of ones and
+the preceding zero change. Subtraction works in reverse. Hence \(B\)
+also has \(N^{o(1)}\) runs, and so does \(g\).
+
+Suppose more than \(N^{1/6}\) positions through \(2T\) have \(g\ne0\).
+There is a run \([l,r]\subseteq[j,2T]\) of constant sign \(+1\) or
+\(-1\) with length at least \(N^{1/8}\). We will detect it at twice
+its index. The reason is the strict inequality
+\begin{equation}\label{third}
+        \frac1{2^2-1}=\frac13>
+        \sum_{h\ge3}\frac1{2^h-1},
+        \qquad
+        \sum_{h\ge3}\frac1{2^h-1}\le\frac87\sum_{h\ge3}2^{-h}=\frac27 .
+\end{equation}
+To obtain the weight \(1/3\) we want the next binary positions to
+receive this sign at every second step. To bound all competing weights
+by \(2/7\) we align their progressions at the same time.
+
+Put \(P=5K+2\) and \(W=\lfloor N^{1/24}\rfloor\).
+Choose \(y\in[2l,2r]\) divisible by \(P!\) and at distance more than
+\(2W\) from every \(hi\), \(1\le h\le P\), for which \(i\) is a run
+boundary of \(g\) or a change in either continuation in \([j,5T]\).
+Include the two endpoints of each run and \(j,5T\) in the boundary list.
+This is possible. There are \(N^{o(1)}\) forbidden centers, excluding
+at most \(N^{1/24+o(1)}\) integers, whereas the interval contains
+at least \(N^{1/8}/P!\) multiples of \(P!\) for large \(N\).
+
+For \(1\le v\le W\), a contribution to \(F(y+v)\) has
+\(h\le(y+W)/j\le P\), and \(h\mid y+v\) exactly when \(h\mid v\).
+No change contributes, and \(g((y+v)/h)=g(y/h)\) whenever \(h\mid v\).
+For \(y/h<j\) both digits are zero by our choice of boundaries.
+Consequently
+\[
+            F(y+v)=\sum_{\substack{h\le P\\ h\mid v}}g(y/h).
+\]
+After multiplying \eqref{difference} by \(2^y\), all earlier terms
+through \(y\) are integral. The tail past \(y+W\) has magnitude
+\(O(4^{4K}2^{-W(1-2/j)})=o(1)\). Extending the last displayed divisor
+sum to all \(v\ge1\) with weights \(2^{-v}\) costs at most \(P2^{-W}\).
+Since \(\sum_{v\ge1,\,h\mid v}2^{-v}=1/(2^h-1)\), we have proved
+\[
+          \dist\left(\sum_{h=1}^{P}\frac{g(y/h)}{2^h-1},\Z\right)=o(1).
+\]
+But the first term is integral and the second is \(\pm1/3\).
+By \eqref{third} the distance is at least \(1/21\). This contradiction
+proves the lemma.
+\end{proof}
+
+\section{Tracing a difference back to a change}\label{trace}
+
+Even one isolated difference in selection could cancel the contribution
+from the change at \(j\) at a prime multiple \(pj\). We now locate those
+differences. The key is
+that a short group of binary terms, separated from its neighbors by
+long gaps, must sum to zero on its own.
+
+In \eqref{difference} call \(hi\) a \emph{source} if \(g(i)\ne0\) and
+\(h\ge1\), or \(b(i)\ne0\) and \(h\ge2\). Keep the position even if
+its contributions cancel. Through \(2T\) there are at most \(N^{1/4}\)
+source positions for large \(N\). Indeed each index contributes at most
+\(2K\) multiples, Lemma~\ref{almost} bounds the indices with \(g\ne0\),
+and there are only boundedly many changes.
+Group the ordered source positions through \(2T\) into clusters, starting
+a new one when the gap exceeds \(N^{1/8}\). Each cluster has diameter
+at most \(N^{3/8}\).
+
+\begin{lemma}\label{locations}
+Every cluster meeting \([j,2T-N^{1/2}]\) contributes zero to
+\eqref{difference}. If \(g(m)\ne0\) and \(m\le2T-N^{1/2}\), then
+there are \(u\in[j,2T]\) with \(b(u)\ne0\) and an integer \(\ell\ge2\)
+such that
+\begin{equation}\label{near}
+                          |m-\ell u|<N^{2/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in \eqref{carry}, the integers
+\[
+ c_y=\sum_{m\le y}2^{y-m}F(m)=-\sum_{v\ge1}2^{-v}F(y+v)
+\]
+have magnitude \(O(4^{2K})=N^{o(1)}\) through \(2T\).
+At every empty position the carry doubles. Thus a gap of at least
+\(N^{1/8}-1\) empty positions forces a zero carry throughout the gap,
+including the position just before it. Each cluster under consideration
+has this much room on the right, since \(N^{1/2}-N^{3/8}>N^{1/8}\)
+for large \(N\). On the left we have a similar gap or no earlier sources.
+Hence the carries immediately before and at the end of the cluster
+are both zero. Subtracting the rescaled partial sums proves the first
+assertion.
+
+A cluster containing \(m\) with \(g(m)\ne0\) cannot consist of first
+powers alone. In a finite signed binary sum with coefficients \(0,\pm1\),
+the first nonzero term outweighs all later terms. Thus the cluster
+contains \(hi\) with \(h\ge2\) and either \(b(i)\ne0\) or \(g(i)\ne0\).
+If \(b(i)\ne0\) we have found a change. Otherwise repeat at \(i\).
+
+For clarity, write \(m_0=m\) and denote the successive indices by \(m_r\).
+Then
+\[
+       |m_{r-1}-h_r m_r|\le N^{3/8},\qquad h_r\ge2,\qquad m_r\ge j.
+\]
+Each step reduces the index by a factor of at least \(3/2\) for large
+\(N\), so the descent stays in range and ends at some \(m_q=u\)
+with \(b(u)\ne0\) in \(q=O(\log(2K))\) steps. The errors do not grow
+too much on reversing the descent. Indeed
+\[
+ \ell=\prod_{r=1}^q h_r
+ \le\prod_{r=1}^q\frac{m_{r-1}}{m_r}
+            \left(1+\frac{N^{3/8}}j\right)^q
+ =\frac{m}{u}\left(1+\frac{N^{3/8}}j\right)^q\le3K .
+\]
+Thus \(|m-\ell u|\le q\ell N^{3/8}<N^{2/3}\), as claimed.
+\end{proof}
+
+\section{A prime multiple inside a full block}\label{lastprime}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{advancelemma}]
+Recall that \(A\) and \(B\) first differ at \(j\), and one of them
+selects the whole block \([T,2T-2]\).
+We will examine \(pj\) for a prime \(p\) chosen well inside this block.
+Two kinds of interference are possible. A first power could occur at
+\(pj\) itself. A higher power could come from a difference in selection
+much earlier. The full block rules out the first possibility once we
+show the other continuation is full nearby. Primality will rule out
+the second, since Lemma~\ref{locations} would trace such a higher
+power to a \emph{composite} multiple of a change.
+
+Choose \(R\ge6\) so large that for every real \(\lambda\ge2^{R-2}\)
+the interval \((5\lambda/4,7\lambda/4)\) contains more than \(2R+12\)
+primes. This is possible by the prime number theorem \cite[p.~705]{PNT},
+since the count is asymptotic to \(\lambda/(2\log\lambda)\).
+Take \(\lambda=T/j\), which lies between \(2^{R-2}\) and \(K\)
+by \eqref{range} and \(N\le j<2N\).
+
+We can choose one of these primes so that, for each change \(u\) of
+either continuation in \([j,5T]\),
+\begin{equation}\label{avoid}
+      |pj-hu|>N^{3/4}\qquad(h\ge1\text{ an integer},\ h\ne p).
+\end{equation}
+Indeed, a violation requires \(h<p\) since \(u\ge j>N^{3/4}\).
+Two distinct primes excluded by the same \(u\) would give
+\[
+          |ph'-p'h|j\le(h+h')N^{3/4}<j
+\]
+because \(p,p'<2K\). The fractions \(p/h\) and \(p'/h'\) would be
+equal despite having distinct prime numerators in lowest terms.
+Thus each change excludes at most one prime, and the two continuations
+together have at most \(2(R+3)+1\) changes in range.
+
+Consider the interval of radius \(N^{1/2}\) around \(pj\).
+It is contained in \([T,2T-2]\) and lies beyond \(2j\).
+The other continuation has no standard block boundary in this interval.
+Indeed, a block starting at \(u\) ends at \(2u-2\), and \eqref{avoid}
+with \(h=1,2\) keeps both ends away. The initial block has already ended.
+If the other continuation were between blocks throughout the interval,
+it would select at most \(N^{o(1)}\) positions there by Lemma~\ref{choices},
+since all would be eligible. This would give more than \(N^{1/6}\)
+disagreements, contradicting Lemma~\ref{almost}. Thus both continuations
+are full there and \(g\) vanishes throughout the interval.
+
+The cluster containing \(pj\) exists because \(b(j)=1\).
+Its diameter is at most \(N^{3/8}\), so there are no first powers in it.
+If it contained \(hi\) with \(h\ge2\) and \(g(i)\ne0\), we could apply
+\eqref{near} to \(i\), obtaining
+\[
+             |pj-h\ell u|\le N^{3/8}+2K N^{2/3}<N^{3/4}.
+\]
+This violates \eqref{avoid} because \(h\ell\) is composite.
+Hence only changes contribute to the cluster, and \eqref{avoid} forces
+their multiplier to be \(p\). The entire contribution is
+\[
+          (4^{p-1}-1)\sum_{u:\,pu\ \text{in the cluster}} b(u)2^{-pu}.
+\]
+It is nonzero. The term at \(u=j\) dominates all later terms and
+\(b(u)=0\) for \(u<j\). This contradicts Lemma~\ref{locations}, since
+\(pj<7T/4<2T-N^{1/2}\). The assumption that all trials fail is therefore
+impossible. The bound \(R+6\) on the number of changes suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}\ref{upper}]
+Use ordinary steps and standard blocks until the failure index is large
+enough to apply Lemma~\ref{advancelemma}. At each subsequent failure use
+that lemma and resume ordinary decisions from the ready prefix.
+All changes obey the required spacing. At the end of each stage the
+remainder is positive and bounded by the ordinary tail, which tends to
+zero. This proves equality to the target and infinite support, including
+when the last stage continues ordinarily forever.
+
+If the lemma is used at successive failure indices \(n_k,n_{k+1}\), then
+\[
+ n_{k+1}>2n_k\left\lfloor\sqrt{\log(2n_k)}\right\rfloor .
+\]
+Thus \(\log n_k\) grows at least linearly in \(k\), and
+\(\log n_{k+1}-\log n_k\ge\tfrac12\log k-O(1)\).
+Summing gives \(\log n_k\ge\tfrac12 k\log k-O(k)\).
+There are \(O(\log X/\log\log X)\) stages starting through \(X\).
+Counting the full cost of a stage even if it ends past \(X\) gives
+the same bound for \(M(X)\). The initial cost, the cost per stage and
+every threshold are independent of the target.
+\end{proof}
+
+\section{Restoring the ordinary denominators}\label{restore}
+
+Suppose the target \(x\) is rational and the only shifts are 1 and 4.
+Keep the selected exponents and restore every denominator to \(2^n-1\).
+With finitely many changes this subtracts a rational number.
+With infinitely many changes, either bound in
+Theorem~\ref{main}\ref{upper} suffices to make the restored sum irrational.
+We write \(\delta_s=\delta_s(4)\) for the amount lost at each change.
+
+\subsection{Spacing alone}
+
+\begin{proposition}\label{prop:correction}
+Let \(3\le s_1<s_2<\cdots\) be integers with \(s_{k+1}\ge2s_k-2\).
+Then \(\sum_{k\ge1}\delta_{s_k}\) is irrational.
+\end{proposition}
+
+\begin{proof}
+The closer the changes, the larger the tail we have to control.
+At the closest permitted spacing, two successive denominators
+share a large factor. We exploit that saving by taking a least
+common multiple. Write
+\[
+ A(s)=(2^{s-2}-1)(2^s-1),\qquad
+ \delta_s=\frac{3}{4A(s)},\qquad
+ D_k=4\operatorname{lcm}\big(A(s_1),\ldots,A(s_k)\big).
+\]
+The positive tail after \(k\) terms is \(O(4^{-s_{k+1}})=O(4^{-2s_k})\)
+by the spacing. It suffices to show that \(Z_k=D_k4^{-2s_k}\) tends
+to zero. Indeed, if the sum had denominator \(q\), multiplying the tail by
+\(qD_k\) would give a positive integer tending to zero.
+
+Put \(s=s_k\), \(t=s_{k+1}\) and \(G=\gcd(A(t),D_k/4)\).
+Only the factor \(A(t)/G\) is new in the least common multiple.
+Since \(A(t)<4^{t-1}\),
+\[
+ \frac{Z_{k+1}}{Z_k}=\frac{A(t)}G\,4^{2s-2t}
+                   <\frac{4^{2s-1-t}}G.
+\]
+If \(t\ge2s\), the ratio is below \(1/4\). If \(t=2s-2\), then
+\(t-2=2(s-2)\), so \(2^{s-2}-1\) divides both \(A(s)\) and \(A(t)\).
+The ratio is then below \(4/(2^{s-2}-1)\), eventually less than \(1/2\).
+At \(t=2s-1\) the ratio is below \(1/G\le1\).
+Thus \(Z_k\to0\) unless every sufficiently late step has \(t=2s-1\).
+
+In that remaining case choose an odd term \(m=s_r\) after the rule
+has become permanent. For every positive multiple \(v\) of the
+multiplicative order of 2 modulo \(m\),
+\[
+                 s_{r+v}=1+2^v(m-1)\equiv0\pmod m .
+\]
+Hence \(2^m-1\) divides both \(A(m)\) and \(A(s_{r+v})\).
+At each of these infinitely many steps the ratio is below
+\(1/(2^m-1)\), which again gives \(Z_k\to0\).
+\end{proof}
+
+\subsection{A sublogarithmic count alone}
+
+\begin{corollary}\label{liouville}
+Suppose a rational target has an expansion with shifts 1 and 4 and
+\(M(X)=o(\log X)\). With no restriction on the spacing, the restored
+sum is rational if there are finitely many changes and is a Liouville
+number otherwise.
+\end{corollary}
+
+\begin{proof}
+Only the infinite case needs proof. List the changes as
+\(a_1<a_2<\cdots\) and put \(S_k=a_1+\cdots+a_k\).
+A large jump past \(a_k\) may follow a cluster of changes.
+To control the product of their denominators we compare \(a_{k+1}\) with \(S_k\).
+In fact
+\[
+                 \limsup_{k\to\infty}\frac{a_{k+1}}{S_k}=\infty.
+\]
+Otherwise \(S_{k+1}\le(1+C)S_k\) eventually for some constant \(C\),
+giving \(\log a_k\le\log S_k=O(k)\). This contradicts
+\(k=M(a_k)=o(\log a_k)\).
+
+Write \(L\) for the restored sum and \(D\) for the denominator of \(x\).
+The reduced fractions
+\[
+ \frac{p_k}{q_k}=x-\sum_{r\le k}\delta_{a_r}
+ \quad\text{satisfy}\quad
+ q_k\le D\,4^{S_k},\qquad
+ 0<\frac{p_k}{q_k}-L=O(4^{-a_{k+1}}).
+\]
+The first bound uses the product of the correction denominators.
+The second follows by summing \(O(4^{-j})\) over every \(j\ge a_{k+1}\).
+The denominators tend to infinity since the fractions strictly decrease
+and are bounded. Along a subsequence with \(a_{k+1}/S_k\to\infty\),
+the positive error is eventually less than \(q_k^{-d}\) for each fixed
+\(d>0\). This excludes a rational limit and proves the Liouville property.
+\end{proof}
+
+For \(1/2\), restoring the ordinary denominators in
+Theorem~\ref{main}\ref{upper} therefore gives a counterexample to
+problem~257 exactly when the changes stop. More generally, a counterexample
+exists if and only if some rational \(x\in(0,1/8]\) has an infinite
+expansion with shifts 1 and 4 and only finitely many changes.
+Indeed, finitely many changes preserve rationality, and any infinite
+ordinary subseries with rational sum has arbitrarily small positive
+rational tails. Whether such a target exists remains open.
+
+\section*{Verification}
+
+A separate AI reviewer checked the mathematics and exposition of the
+16-page draft of 14 December 2026 and proposed the extensions in
+Theorem~\ref{sizes}\ref{intshifts}, Proposition~\ref{prop:correction}
+and Corollary~\ref{liouville}. That audit covered the earlier statements and proofs.
+
+The proofs require no computation. To reproduce the finite checks,
+run both commands from the root of the extracted verification archive.
+\begin{verbatim}
+python3 -I checks/check_shifts.py
+python3 -I checks/check_spacing.py
+\end{verbatim}
+The first program checks the decision boundaries, shift costs and
+blocks in Sections~\ref{sec:algorithm}--\ref{sec:three}, both endpoints
+of the seven-block example in Section~\ref{sec:forcing} and the
+denominator estimates in Section~\ref{restore}. As a check on the
+implementation, it reproduces the first 256 decisions for \(1/2\)
+without a change.
+
+The second program checks the forcing inequalities for \(5\le s\le64\).
+For Lemma~\ref{backup} it checks 4,070 pairs \((N,t)\), certifying
+the ordinary decisions through \(2t-4\) on the entire interval of
+possible errors \(0\le d<\Delta_t\) for each pair. It also tests
+the prime comparisons, signed carries and aligned sums in
+Sections~\ref{records}--\ref{lastprime} by exact arithmetic.
+
+\begin{thebibliography}{8}
+\setlength{\itemsep}{3pt}
+\small
+\bibitem{Bloom} T.~F. Bloom,
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem \#257},
+\emph{Erd\H{o}s Problems}.
+\bibitem{CK} T.~Crmari\'c and V.~Kova\v{c},
+\href{https://doi.org/10.4064/cm9628-5-2025}{On the irrationality of certain super-polynomially decaying series},
+\emph{Colloq. Math.} \textbf{179} (2025), 55--68.
+Numbering follows \href{https://arxiv.org/abs/2504.18712v1}{arXiv:2504.18712v1}.
+\bibitem{Bertrand} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1932-01.pdf}{Beweis eines Satzes von Tschebyschef},
+\emph{Acta Sci. Math. (Szeged)} \textbf{5} (1932), 194--198.
+\bibitem{E} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{Kakeya} S.~Kakeya,
+\href{https://doi.org/10.11429/ptmps1907.7.14_250}{On the set of partial sums of an infinite series},
+\emph{Proc. Tokyo Math.-Phys. Soc.} (2) \textbf{7} (1914), 250--251.
+\bibitem{K} V.~Kova\v{c},
+\href{https://www.erdosproblems.com/forum/thread/257}{Comment on bounded shifts in Erd\H{o}s Problem \#257},
+\emph{Erd\H{o}s Problems}, 2025.
+\bibitem{KT} V.~Kova\v{c} and T.~Tao,
+\href{https://doi.org/10.1007/s10474-025-01528-0}{On several irrationality problems for Ahmes series},
+\emph{Acta Math. Hungar.} \textbf{175} (2025), 572--608.
+Numbering follows \href{https://arxiv.org/abs/2406.17593v4}{arXiv:2406.17593v4}.
+\bibitem{PNT} D.~Zagier,
+\href{https://doi.org/10.2307/2975232}{Newman's short proof of the prime number theorem},
+\emph{Amer. Math. Monthly} \textbf{104} (1997), 705--708.
+\end{thebibliography}
+\end{document}

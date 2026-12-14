@@ -1,0 +1,11 @@
+Forcing and the earlier switch: 60 pairs of interval endpoints.
+Nested forcing intervals: 5 starting exponents, 4 blocks each.
+Standard block bounds: every failure index from 4 to 250.
+Fallback and residues: 55 even N, 4070 entire bands.
+Ordinary decisions certified on those bands: 602305.
+Prime selection: 2000 intervals of real failure ratios.
+Separation of the multiplier intervals: 20692 checks.
+Truncated signed sums and integer carries: 6561 pairs of words.
+Growth after a zero digit: 13122 signed continuations.
+Aligned multiplier sums, second sign nonzero: 1458 patterns.
+Prime exclusion intervals: 2274646 reduced centers checked.

@@ -1,0 +1,20 @@
+{
+  "edition_date_utc": "2026-12-14",
+  "entry_point": "paper/sparse-mersenne-shifts.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 17,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check_shifts.py",
+    "check_spacing.py"
+  ],
+  "sha256": {
+    "paper/sparse-mersenne-shifts.tex": "0ce11a3fe379f0558b5eb9b7905b0ab9fa290dcba1ee905ece780ec3ac5040ca",
+    "output/pdf/sparse-mersenne-shifts.pdf": "17ca9311f71e7ec6c85f00ffa2bac289c73710873a6ff5f93f48dda5cd209744",
+    "output/pdf/sparse-mersenne-shifts-checks.zip": "a5407cc0c6f39623407e84ec1e10c6055d953f71483edf10ad66d4472d8e55fe"
+  }
+}

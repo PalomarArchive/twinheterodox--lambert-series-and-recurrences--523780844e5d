@@ -1,0 +1,16 @@
+Shift 4: 785 decision tests for n=4..160
+Shift 3: cost of the last forced change exceeds the surplus for n=7..160
+Step estimates at 11/3 and 4 and coverage bounds at 2 and 3 for n=4..256
+Forcing inequalities for s=5..256
+Shift 3073/1024: block length 6, shortfall bounds for n=32..96
+Shift 49/16: block length 3, shortfall bounds for n=32..96
+Shift 13/4: block length 2, shortfall bounds for n=32..96
+Shift 7/2: block length 2, shortfall bounds for n=32..96
+Shift 11/3: block length 2, shortfall bounds for n=32..96
+Shift 4: block length 1, shortfall bounds for n=32..96
+Correction denominators: 1792 paths of four steps each
+Recurring factors: two returns for each odd m=3..31
+Clustered changes: 64 denominator and tail comparisons
+Both endpoints of J_7: changes at [6, 12, 24, 48, 96, 192, 384] through 767
+1/15: first change at 5, ordinary terms at 6..9
+1/2: 109 terms through 256 including 2 and 3, no changes, positive remainder

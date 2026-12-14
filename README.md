@@ -4,6 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
+- [Sparse changes of denominator in reciprocal Mersenne sums](sparse-mersenne-shifts/output/pdf/sparse-mersenne-shifts.pdf) · [Source and checks](sparse-mersenne-shifts/README.md)
 - [Signed prime Lambert sums and independence in arithmetic progressions](prime-lambert-sums/output/pdf/prime-lambert-sums.pdf) · [Source and checks](prime-lambert-sums/) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/24329a38b5271205af69693528a6d8cd117258c0/prime-lambert-sums/lean/README.md)
 - [Prime Lambert sums at powers of one base](prime-lambert-sums-at-powers/output/pdf/prime-lambert-sums-at-powers.pdf) · [Source and checks](prime-lambert-sums-at-powers/) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/37d7a5eb5efff313b7a5a731a7501b49657a1217/prime-lambert-sums-at-powers/lean/README.md)
 - [Lambert sums over products of distinct primes](prime-product-lambert-sums/output/pdf/prime-product-lambert-sums.pdf) · [Source and checks](prime-product-lambert-sums/) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/277ec2cd5a8f2380d082a412e5ee84968f7e1231/prime-product-lambert-sums/lean/README.md)
