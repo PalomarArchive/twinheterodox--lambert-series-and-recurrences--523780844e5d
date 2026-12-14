@@ -29,15 +29,27 @@ sources:
   - Shawn Krisman
   id: https://hexagonmath.org/2611.00702v1
   type: paper
-  relationship: background
-  note: Mixed determinant, nonvanishing and decay.
+  relationship: adapts
+  note: The mixed independence result for real quadratic units motivates the integer-base analogue.
+    The proof adapts the mixed determinant, nonvanishing and decay, using primes dividing the
+    base in place of the second real embedding.
 - title: The series ∑ b³ⁿ/(b²ⁿ − 1)³ is irrational for every integer b ≥ 2
   authors:
   - Shawn Krisman
   id: https://hexagonmath.org/2612.00128v1
   type: paper
+  relationship: adapts
+  note: Theorem 1.1 is recovered at r = 1 because B − A equals eight times the reciprocal-cube
+    sum. The new theorem proves independence of 1, A and B, giving irrationality of B − rA for
+    every rational r. The proof retains the integer-base divisibility estimates.
+- title: On the irrationality of ∑ (1/(qⁿ+r))
+  authors:
+  - P. B. Borwein
+  id: https://doi.org/10.1016/S0022-314X(05)80041-1
+  type: paper
   relationship: background
-  note: Denominator estimates and divisibility at primes dividing the base.
+  note: The specialization q = b² and r = −b already proves irrationality of A alone. The present
+    theorem proves joint independence with B and 1.
 status:
   scope: Theorem 1 including the full range of bases and rational shifts. Six unconditional
     statements cover convergence for real coefficients, irrationality for nonzero integer or
