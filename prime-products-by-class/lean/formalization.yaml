@@ -30,19 +30,22 @@ sources:
   - twinheterodox
   id: https://hexagonmath.org/2612.01273v1
   type: paper
-  relationship: background
+  relationship: formalizes
   license: CC-BY-4.0
-  note: The later proof motivates retesting the prime supply and fixing counts in the classes
-    with too few primes. The formalization proves this strengthening as part of Theorem 1.
+  note: The strengthened finite-class target also formalizes Theorem 1 of this later paper.
+    The proof retests the supply of primes and fixes counts in deficient classes to remove the
+    original simultaneous growth assumption. The countable-family corollary belongs to the later
+    project.
 - title: Lambert sums over products of distinct primes
   authors: &id001
   - twinheterodox
   id: https://hexagonmath.org/2612.00132v1
   type: paper
-  relationship: background
+  relationship: adapts
   license: CC-BY-4.0
-  note: The previous single-variable proof provides the divisor estimate, denominator geometry,
-    error bounds and integer obstruction.
+  note: Using one class containing all primes recovers the earlier independence theorem for
+    products of distinct primes. The present paper allows a separate factor count in each class.
+    The proof reuses the divisor estimate, denominator geometry and error bounds.
 - title: Prime Lambert sums at powers of one base
   authors: *id001
   id: https://hexagonmath.org/2611.01468v1
@@ -61,7 +64,7 @@ sources:
 - title: Rationality and periodicity for additive arithmetic functions
   authors:
   - S. K. Jha
-  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+  id: https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/34ea52776b340c42090be084913a7a55ce1bb5e2/paper/main.pdf
   type: paper
   relationship: background
   note: Periodic kernel, conditioning at one prime and the earlier prime-power criterion.
@@ -96,6 +99,24 @@ sources:
   type: paper
   relationship: background
   note: Signed integer tails and moment comparisons for the base-two result.
+- title: Signed prime Lambert sums and independence in arithmetic progressions
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01221v1
+  type: paper
+  relationship: adapts
+  note: At base two, patterns selecting a single prime from one reduced residue class at a time
+    recover Theorem 1(ii). The extension allows products with prescribed counts across classes.
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  id: https://www.erdosproblems.com/257
+  type: book
+  relationship: other
+  note: Page 62, question (iii) asks about every infinite set of exponents at base two. The
+    prime-class results treat sets defined by a prescribed pattern of distinct factors. The
+    unrestricted question remains open in the paper.
 status:
   scope: Nine targets cover Theorem 1, its strengthening to arbitrary disjoint infinite prime
     sets, Corollary 2, the mixed pair example, differences between patterns and the divisor
@@ -113,7 +134,13 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Under human direction Codex developed the argument and wrote the manuscript
-      and verification code. Independent audits reviewed two drafts. See https://hexagonmath.org/2612.01085v1#provenance
+      and verification code. See https://hexagonmath.org/2612.01085v1
+  - method: other
+    models: []
+    tool_setup: Independent AI audits checked two drafts. The final auditor identified the finite
+      reciprocal-sum case for finitely many disjoint infinite classes using the sparse Lambert
+      theorem. The argument removing all growth conditions comes from Hexagon 2612.01273v1.
+      https://github.com/twinheterodox/lambert-series-and-recurrences/blob/a3980c54d90aa5ecbadd0b9b4ede93a7948caa50/prime-products-by-class/review/scope.txt
   - method: agent
     models: []
     framework: OpenAI Codex
@@ -121,8 +148,8 @@ automation:
       weights to separate count patterns and a divisor bound to select a shift. The finite checks
       were rerun separately.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries describe the original mathematics and manuscript review. The
+    final entry describes the later Lean formalization.
 fidelity:
   divergences: A count pattern is a function on a finite type. Unique prime factorization counts
     each squarefree product once. The growth condition is tested at integer arguments, which
