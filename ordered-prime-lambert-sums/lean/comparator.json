@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PrimeWordsChallenge",
+  "solution_module": "PrimeWordsSolution",
+  "theorem_names": [
+    "PrimeWords.combine",
+    "PrimeWords.six",
+    "PrimeWords.twelve",
+    "PrimeWords.compressed",
+    "PrimeWords.isolate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

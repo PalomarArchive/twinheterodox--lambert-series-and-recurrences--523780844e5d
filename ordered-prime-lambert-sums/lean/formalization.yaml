@@ -1,0 +1,114 @@
+version: v0.4
+project:
+  name: Signed rows and mark isolation for ordered prime colors
+  description: Lean constructs twelve signed rows per four depths and proves cancellation and separation
+    for any number of blocks. It isolates the top mark coefficient by inclusion and exclusion.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B75
+  - 11J72
+sources:
+- title: Linear independence of Lambert sums for ordered sequences of prime colors
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01396v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Algebraic aspects of discrete tomography
+  authors:
+  - L. Hajdu
+  - R. Tijdeman
+  id: https://doi.org/10.1515/crll.2001.037
+  type: paper
+  relationship: background
+  note: Background for configurations with zero line sums.
+- title: Prime Lambert sums at powers of one base
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01468v1
+  type: paper
+  relationship: background
+  note: Earlier prime-indexed construction.
+- title: Every infinite selection of prime pairs gives an irrational Lambert sum
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01288v1
+  type: paper
+  relationship: background
+  note: Predecessor for prime pairs and the comparison of tails.
+- title: Every infinite Lambert subseries with at most three prime factors per exponent is irrational
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01341v1
+  type: paper
+  relationship: background
+  note: Earlier bounded-factor construction for comparison.
+status:
+  scope: Selected results only. 5 targets. Lean constructs twelve signed rows per four depths and
+    proves cancellation and separation for any number of blocks. It isolates the top mark coefficient
+    by inclusion and exclusion. Proof placeholders occur only in the independent Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction, developed the mathematical argument and prepared the manuscript
+      and checks. OpenAI models via the API developed the ordering argument and checked special cases.
+      See https://hexagonmath.org/2612.01396v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
+      audited the axioms and replayed the proofs with Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
+fidelity:
+  divergences: The polynomial identity takes a finite monomial expansion in the binomial basis with
+    bounded total degree. The conversion from words to that expansion, the prime sampling and tail
+    estimates and the resulting independence theorems remain outside the proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
+    the proof library.
+alignment:
+  namespace: PrimeWords
+  statements:
+  - source: Section 4, combining signed configurations at separated scales
+    lean: PrimeWords.combine
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 4, six-row pattern for three projections
+    lean: PrimeWords.six
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 4, twelve-row pattern for four consecutive projections
+    lean: PrimeWords.twelve
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 4, compressed construction with 12^g rows up to any depth cap
+    lean: PrimeWords.compressed
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 3, inclusion and exclusion for a binomial expansion
+    lean: PrimeWords.isolate
+    module: PrimeWordsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
