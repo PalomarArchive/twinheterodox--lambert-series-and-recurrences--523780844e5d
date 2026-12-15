@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CoprimeSumsChallenge",
+  "solution_module": "CoprimeSumsSolution",
+  "theorem_names": [
+    "CoprimeSums.lucas_formula",
+    "CoprimeSums.binet",
+    "CoprimeSums.even_exception",
+    "CoprimeSums.weighted_criterion",
+    "CoprimeSums.independence",
+    "CoprimeSums.recover",
+    "CoprimeSums.record_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,116 @@
+version: v0.4
+project:
+  name: Coprime Fibonacci and Lucas sums from periodic coefficients
+  description: Lean derives the weighted criterion and joint independence over the quadratic field
+    from the period-four case of Theorem 3. It also verifies recovery from triangular divisor records.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B39
+  - 11J72
+sources:
+- title: Linear independence of reciprocal Fibonacci and Lucas sums over pairwise coprime indices
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01343v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Linear independence results for sums of reciprocals of Fibonacci and Lucas numbers
+  authors:
+  - D. Duverney
+  - Y. Suzuki
+  - Y. Tachiya
+  id: https://arxiv.org/abs/1908.07290v1
+  type: paper
+  relationship: background
+  note: Earlier reciprocal identities and the divisor method.
+- title: The Erdős–Borwein constant and the digits of Lambert series
+  authors:
+  - S. Ringer
+  id: https://hexagonmath.org/2612.01141v1
+  type: paper
+  relationship: background
+  note: Background for Lambert series and prime indices.
+- title: Prime Lambert sums at powers of one base
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01468v1
+  type: paper
+  relationship: background
+  note: Earlier prime-indexed construction.
+status:
+  scope: Selected results only. 7 targets. Lean derives the weighted criterion and joint independence
+    over the quadratic field from the period-four case of Theorem 3. It also verifies recovery from
+    triangular divisor records. Proof placeholders occur only in the independent Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction, developed the mathematical argument and prepared the manuscript
+      and checks. Earlier OpenAI API responses supplied and reviewed special cases of the periodic
+      argument. See https://hexagonmath.org/2612.01343v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
+      audited the axioms and replayed the proofs with Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
+fidelity:
+  divergences: The input periodicInput includes convergence and the finite-support criterion on the
+    odd indices at the golden ratio. The sampling, growth and counting estimates establishing Theorem
+    3 and the construction of the divisor records remain outside the proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
+    the proof library.
+alignment:
+  namespace: CoprimeSums
+  statements:
+  - source: Section 2, Lucas recurrence and closed formula
+    lean: CoprimeSums.lucas_formula
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Section 2, period-four expansion at odd indices
+    lean: CoprimeSums.binet
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Section 2, at most one even index
+    lean: CoprimeSums.even_exception
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Theorem 2 from the period-four input
+    lean: CoprimeSums.weighted_criterion
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Theorem 1 from the period-four input
+    lean: CoprimeSums.independence
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Section 3, uniqueness from divisor rows with nonzero diagonal
+    lean: CoprimeSums.recover
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Sections 3 and 4, cardinality comparison from separating counts and records
+    lean: CoprimeSums.record_bound
+    module: CoprimeSumsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
