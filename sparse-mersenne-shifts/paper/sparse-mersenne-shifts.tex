@@ -1283,12 +1283,12 @@ the prime comparisons, signed carries and aligned sums in
 Sections~\ref{records}--\ref{lastprime} by exact arithmetic.
 
 \section*{Lean}
-The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/7e4fd79013e218093afe0a58bb638663346cea91/sparse-mersenne-shifts/lean/README.md}{Lean formalization} proves
-Theorem~\ref{main}(i)--(ii), both parts of Theorem~\ref{sizes} and
-Proposition~\ref{prop:necessary}. For the logarithmic bound in
-Theorem~\ref{sizes}(i), it counts consecutive changes directly.
-The sharper bound in Theorem~\ref{main}(iii) and the results of
-Section~\ref{restore} remain outside the formalization.
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8325e9fe93c86865a27f9044797193641685acb6/sparse-mersenne-shifts/lean/README.md}{Lean formalization} proves all parts of
+Theorems~\ref{main} and~\ref{sizes}, Propositions~\ref{prop:necessary}
+and~\ref{prop:correction}, and Corollary~\ref{liouville}.
+For Theorem~\ref{main}(iii), it traces differences between the two
+continuations by induction on the exponent and finds the required
+primes using a bound on the central binomial coefficient.
 
 \begin{thebibliography}{8}
 \setlength{\itemsep}{3pt}

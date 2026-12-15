@@ -3,7 +3,7 @@
 **twinheterodox**<br>
 Prepared with Codex
 
-[Hexagon](https://hexagonmath.org/2612.02147v1) · [Read the paper](output/pdf/sparse-mersenne-shifts.pdf) · [LaTeX source](paper/sparse-mersenne-shifts.tex) · [Verification archive](output/pdf/sparse-mersenne-shifts-checks.zip) · [Exact checks](checks/README.md) · [Sources](sources/README.md) · [Review](review/README.md) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/7e4fd79013e218093afe0a58bb638663346cea91/sparse-mersenne-shifts/lean/README.md)
+[Hexagon](https://hexagonmath.org/2612.02147v1) · [Read the paper](output/pdf/sparse-mersenne-shifts.pdf) · [LaTeX source](paper/sparse-mersenne-shifts.tex) · [Verification archive](output/pdf/sparse-mersenne-shifts-checks.zip) · [Exact checks](checks/README.md) · [Sources](sources/README.md) · [Review](review/README.md) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8325e9fe93c86865a27f9044797193641685acb6/sparse-mersenne-shifts/lean/README.md)
 
 Can we write $1/2$ as an infinite sum of terms $1/(2^n-1)$ with no repeated exponent? This remains open. We ask how rarely we need to use $1/(2^n-4)$ instead to represent $1/2$ and every sufficiently small positive real number.
 
@@ -45,9 +45,9 @@ Whether the changes can stop for some rational target remains the obstacle to re
 
 ## Lean
 
-The [eight verified statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/7e4fd79013e218093afe0a58bb638663346cea91/sparse-mersenne-shifts/lean/README.md) cover Theorem 1(i–ii), both parts of Theorem 2, Proposition 3 and selected results of Section 4. These include the expansion of $1/2$ under doubling, the unique expansions that force exact doubling, and the two sharp shift thresholds. Theorem 1(iii) and the results on restoring denominators remain outside the formalization.
+The [19 verified statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8325e9fe93c86865a27f9044797193641685acb6/sparse-mersenne-shifts/lean/README.md) cover all parts of Theorems 1 and 2, Propositions 3 and 12, Corollary 13 and their consequences. In particular, when the next change after $a$ may occur at $2a-2$, the same constant and cutoff in the bound $O(\log X / \log\log X)$ work for every target, including $1/2$.
 
-The [proof guide](lean/README.md) gives the build commands and explains the explicit bound on the number of changes.
+The [proof guide](lean/README.md) explains how the Lean argument compares two continuations, gives the build commands and links each statement to its proof.
 
 ## Reproduction
 

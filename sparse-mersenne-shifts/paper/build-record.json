@@ -13,8 +13,8 @@
     "check_spacing.py"
   ],
   "sha256": {
-    "paper/sparse-mersenne-shifts.tex": "28a6f3bdcb1a3d6977b717ec54e45a1252a83c85daac8de8e4692cb2f09be85c",
-    "output/pdf/sparse-mersenne-shifts.pdf": "ee3b1d4fa23573945b56a377d07edea32ae5dfec8f592ba36dc483e9dd566a92",
+    "paper/sparse-mersenne-shifts.tex": "23fc6d9d84d3cbe282766493f91f8ff638d1188b9ee2bf9f405c6c1937006f06",
+    "output/pdf/sparse-mersenne-shifts.pdf": "595e67a24c213f40cf27b87e50a7596c207ad2fe9f1532cc9791915a7b2ab0e0",
     "output/pdf/sparse-mersenne-shifts-checks.zip": "a5407cc0c6f39623407e84ec1e10c6055d953f71483edf10ad66d4472d8e55fe"
   }
 }
