@@ -1,9 +1,14 @@
 version: v0.4
 project:
   name: Frequencies of digit blocks in sparse Lambert sums
-  description: The digit laws of signed sparse Lambert sums are singular. Pairwise coprime
-    exponents give positive limiting frequency for every finite word. For binary prime squares
-    four explicit finite estimates imply the numerical bounds for ones.
+  description: In any integer base at least two, the Lambert sum over an infinite
+    set of pairwise coprime exponents at least two with summable reciprocals
+    has positive limiting frequency for every finite digit block. Signed sparse
+    Lambert sums have singular digit laws. If such a sum is irrational, the
+    limiting frequency of digit disagreements tends to zero along any sequence
+    of shifts eventually divisible by each positive exponent with nonzero
+    coefficient. For binary prime squares, four explicit finite estimates imply
+    the numerical bounds for the frequency of ones.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -80,15 +85,22 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Under human direction Codex developed the proof and drafted the manuscript.
-      An independent audit examined the three theorems and the shift limit and reproduced the
-      four frequency certificate integers. See https://hexagonmath.org/2611.01509v1#provenance
+      https://hexagonmath.org/2611.01509v1#provenance
+  - method: other
+    models: []
+    tool_setup: A separate AI reviewer audited the November 30, 2026 reader draft
+      before the clarifications on carries and rounding order. It checked
+      Theorems 1–3, the order of limits in the digit-disagreement formula and
+      the exposition. It independently reproduced all four certificate integers
+      using arbitrary-precision arithmetic.
+      https://github.com/twinheterodox/lambert-series-and-recurrences/blob/529e949b5678f768c842f99e5d6d0c7071282673/prime-square-lambert-digits/review/scope.txt
   - method: agent
     models: []
     framework: OpenAI Codex
     tool_setup: Local proof development with Lean, Mathlib and Comparator.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries concern the manuscript. The final entry covers the
+    subsequent Lean formalization.
 fidelity:
   divergences: A closed subgroup of the product of all residue groups carries normalized Haar
     measure. The statement of weak convergence uses N+1 samples. Frequencies use the first
