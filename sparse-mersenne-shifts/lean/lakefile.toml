@@ -1,0 +1,24 @@
+name = "sparse-mersenne-shifts"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["MersenneShifts"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "MersenneShifts"
+
+[[lean_lib]]
+name = "MersenneShiftsSolution"
+
+[[lean_lib]]
+name = "MersenneShiftsChallenge"

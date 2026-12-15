@@ -1,0 +1,137 @@
+version: v0.4
+project:
+  name: Shift thresholds and forced doubling for reciprocal Mersenne sums
+  description: For infinite expansions in reciprocals of shifted powers of two, the least shift bound
+    for doubling is 11/3. Without spacing, a uniform sublinear count of changes is possible exactly
+    for bounds above 3. For shifts 1 and 4, the proofs include doubling for the target 1/2 and unique
+    expansions that force exact doubling even with one position of extra freedom.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11D68
+  - 11J72
+  - 11A63
+sources:
+- title: Sparse changes of denominator in reciprocal Mersenne sums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.02147v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Theorem 1(i–ii), Theorem 2, Proposition 3 and selected conclusions of Section 4.
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  type: paper
+  relationship: background
+  note: Page 105 poses the ordinary subseries question and a bounded shift variant. The unshifted
+    question remains open.
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  type: paper
+  relationship: background
+  note: The interval criterion on page 251 motivates the comparison with the full ordinary tail.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  id: https://arxiv.org/abs/2406.17593v4
+  type: paper
+  relationship: adapts
+  note: Remark 4.1 concerns ordinary gaps. The construction adapts the interval invariant of Lemma
+    5.1 to keep the remainder positive and control spacing.
+- title: On the irrationality of certain super-polynomially decaying series
+  authors:
+  - T. Crmarić
+  - V. Kovač
+  id: https://arxiv.org/abs/2504.18712v1
+  type: paper
+  relationship: background
+  note: Lemma 4(a) gives the finite-choice interval method used in Section 4. The Lean proof establishes
+    coverage directly by the residual recursion.
+status:
+  scope: Eight unconditional targets for the indicated parts of the paper. The formalization includes
+    existence, uniqueness, both sharp shift thresholds and an explicit logarithmic bound. Only the
+    independent Challenge has proof placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: Under human direction, developed the mathematics, manuscript and checks. A separate
+      AI reviewer checked the 16-page draft and proposed extensions including Theorem 2(i). The revised
+      arguments received local checks. See https://hexagonmath.org/2612.02147v1#provenance
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Formalized the indicated results in Lean 4.36.0 with Mathlib, including a direct argument
+      for the logarithmic count. Compiled the modules independently, audited the axioms and ran Comparator
+      with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
+fidelity:
+  divergences: Theorem 1(iii), its sublogarithmic construction, Proposition 12 and Corollary 13 on
+    restoration are outside this project. Section 4 is proved with a direct bound on runs of changes
+    and a forced block at n = 3k, X = 4k. This suffices for the uniform threshold. The finer asymptotics
+    for forced positions are not claimed here.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
+    the proof library.
+alignment:
+  namespace: MersenneShifts
+  statements:
+  - source: Theorem 1(i) and the construction in Section 3 for 11/3 ≤ b ≤ 4
+    lean: MersenneShifts.doubling
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Theorem 1(ii), including uniqueness under the relaxed spacing rule
+    lean: MersenneShifts.unique_doubling
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Section 4, coverage at B = 3 without a bound on the number of changes
+    lean: MersenneShifts.endpoint
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Section 4, a forced positive proportion for n = 3k and X = 4k
+    lean: MersenneShifts.force_block
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Theorem 2(i), explicit uniform count for the shifts 1 and min(B,4)
+    lean: MersenneShifts.logarithmic
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Theorem 2(i), necessary and sufficient condition for a uniform sublinear count
+    lean: MersenneShifts.sparse_threshold
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Proposition 3, excluded rational targets below the doubling threshold
+    lean: MersenneShifts.forbidden
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Theorem 2(ii), least bound on the allowed shifts under doubling
+    lean: MersenneShifts.doubling_threshold
+    module: MersenneShiftsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

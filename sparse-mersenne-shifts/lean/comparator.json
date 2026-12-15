@@ -1,0 +1,20 @@
+{
+  "challenge_module": "MersenneShiftsChallenge",
+  "solution_module": "MersenneShiftsSolution",
+  "theorem_names": [
+    "MersenneShifts.doubling",
+    "MersenneShifts.unique_doubling",
+    "MersenneShifts.endpoint",
+    "MersenneShifts.force_block",
+    "MersenneShifts.logarithmic",
+    "MersenneShifts.sparse_threshold",
+    "MersenneShifts.forbidden",
+    "MersenneShifts.doubling_threshold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
