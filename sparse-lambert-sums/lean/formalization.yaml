@@ -34,13 +34,19 @@ sources:
 - title: Irrationality criteria for Lambert subseries
   authors:
   - W. Cook
-  id: https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+  id: https://github.com/wcook04/plectis-erdos/blob/f3433226f69af08f145ee18dba1a1b9facf8ade0/paper/257/erdos-257-mersenne-support-subseries.pdf
   type: paper
   relationship: adapts
-  note: Appendix A proves the indicator criterion for each integer base at least two. Its progression
-    mean at zero also handles nonnegative weights. Theorem 1 allows signed integer weights with
-    summable absolute weight divided by the exponent and characterizes rationality by finite
-    support.
+  note: In the manuscript dated 30 September 2026 (3 November snapshot), Cook's
+    Theorem A.1 states that for every infinite set A of positive integers with
+    ∑_{d∈A} 1/d < ∞ and every integer b ≥ 2, the sum ∑_{d∈A} 1/(b^d − 1) is
+    irrational. These are indicator coefficients. Section 2 of our paper explains
+    how the positive displacement argument extends to nonnegative integer weights.
+    Theorem 1 of Rational relations among sparse Lambert sums (Hexagon 2611.01392v1),
+    formalized as SparseLambert.rational_iff, allows signed integer weights with
+    ∑_{d≥1} |a_d|/d < ∞. For each integer b ≥ 2, the weighted sum is rational
+    exactly when the weights have finite support. Section 3 uses mixed differences
+    to isolate a coefficient when signs allow cancellation.
 - title: Reciprocal Mersenne subseries
   authors:
   - W. Cook
