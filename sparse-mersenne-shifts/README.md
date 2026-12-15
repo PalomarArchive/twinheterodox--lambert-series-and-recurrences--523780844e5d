@@ -3,7 +3,7 @@
 **twinheterodox**<br>
 Prepared with Codex
 
-[Read the paper](output/pdf/sparse-mersenne-shifts.pdf) · [LaTeX source](paper/sparse-mersenne-shifts.tex) · [Verification archive](output/pdf/sparse-mersenne-shifts-checks.zip) · [Exact checks](checks/README.md) · [Sources](sources/README.md) · [Review](review/README.md)
+[Hexagon](https://hexagonmath.org/2612.02147v1) · [Read the paper](output/pdf/sparse-mersenne-shifts.pdf) · [LaTeX source](paper/sparse-mersenne-shifts.tex) · [Verification archive](output/pdf/sparse-mersenne-shifts-checks.zip) · [Exact checks](checks/README.md) · [Sources](sources/README.md) · [Review](review/README.md) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/7e4fd79013e218093afe0a58bb638663346cea91/sparse-mersenne-shifts/lean/README.md)
 
 Can we write $1/2$ as an infinite sum of terms $1/(2^n-1)$ with no repeated exponent? This remains open. We ask how rarely we need to use $1/(2^n-4)$ instead to represent $1/2$ and every sufficiently small positive real number.
 
@@ -42,6 +42,12 @@ Start with a rational target and an expansion using shifts 1 and 4. Keep the sel
 - The count $M(X)=o(\log X)$ alone makes it a Liouville number, even if changes occur in clusters.
 
 Whether the changes can stop for some rational target remains the obstacle to resolving [Erdős problem 257](https://www.erdosproblems.com/257) by this construction.
+
+## Lean
+
+The [eight verified statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/7e4fd79013e218093afe0a58bb638663346cea91/sparse-mersenne-shifts/lean/README.md) cover Theorem 1(i–ii), both parts of Theorem 2, Proposition 3 and selected results of Section 4. These include the expansion of $1/2$ under doubling, the unique expansions that force exact doubling, and the two sharp shift thresholds. Theorem 1(iii) and the results on restoring denominators remain outside the formalization.
+
+The [proof guide](lean/README.md) gives the build commands and explains the explicit bound on the number of changes.
 
 ## Reproduction
 
