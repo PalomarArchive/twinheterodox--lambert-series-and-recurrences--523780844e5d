@@ -1,0 +1,18 @@
+{
+  "challenge_module": "SignedPairsChallenge",
+  "solution_module": "SignedPairsSolution",
+  "theorem_names": [
+    "SignedPairs.mass",
+    "SignedPairs.common_bits",
+    "SignedPairs.half_separation",
+    "SignedPairs.universal_shift",
+    "SignedPairs.difference",
+    "SignedPairs.independent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
