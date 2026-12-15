@@ -24,6 +24,14 @@ $$
 
 with bounded nonzero integer weights. Here $E$ is any infinite set of composite integers with a uniform bound on the number of prime factors counted with multiplicity, and each prime divides only finitely many members of $E$. For example, color successive primes alternately red and blue. We may adjoin the sum over $(2,3),(5,7),(11,13),\ldots$ even though those pairs are already part of the red–blue sum.
 
+## Lean
+
+[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/e55fc6afba19da174595af851ea7f69f2c30e57e/ordered-prime-lambert-sums/lean/README.md) · [Current project](lean/README.md)
+
+Lean constructs twelve signed rows per four depths and proves cancellation and separation for any number of blocks. It isolates the top mark coefficient by inclusion and exclusion.
+
+The polynomial identity takes a finite monomial expansion in the binomial basis with bounded total degree. The conversion from words to that expansion, the prime sampling and tail estimates and the resulting independence theorems remain outside the proof.
+
 ## Reproduce the paper
 
 Run `python3 tools/build_paper.py` from this directory with Python 3.9 or later and pdfLaTeX. The script checks agreement between two clean PDF builds, creates the verification ZIP and runs its contents after extraction. See the [verification guide](checks/README.md) and [build record](paper/build-record.json).

@@ -1,17 +1,17 @@
 {
-  "date_utc": "2026-12-12",
+  "date_utc": "2026-12-15",
   "entry_point": "paper/ordered-prime-lambert-sums.tex",
   "build": "python3 tools/build_paper.py",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "pages": 11,
+  "pages": 12,
   "clean_builds_byte_identical": true,
   "clean_archive_reproduced": true,
   "archived_checks_replayed": true,
   "resolved_internal_links": 56,
-  "distinct_https_targets": 14,
+  "distinct_https_targets": 15,
   "sha256": {
-    "paper/ordered-prime-lambert-sums.tex": "08515b6b57b3b3925ecb67a32f0d5c599a58fa76177d796689f3e0095e592f0e",
-    "output/pdf/ordered-prime-lambert-sums.pdf": "ee3f513fdf1fa3dcc1764c30b904289073374f01c8d08fcb5531d4045962fdf1",
+    "paper/ordered-prime-lambert-sums.tex": "90349b87ca4f69b331677968289c579c845701598bd885b9dcbaeec0f4e7f42e",
+    "output/pdf/ordered-prime-lambert-sums.pdf": "7dddd93e7363ee6bd9009145f250de6cee90251fd901c0d1811a7ea6c6cfb2c1",
     "output/pdf/ordered-prime-lambert-sums-checks.zip": "e509627f30083b549948a3dd7ab2625ccfdf754b736458c2919dd1009ab272cd"
   }
 }
