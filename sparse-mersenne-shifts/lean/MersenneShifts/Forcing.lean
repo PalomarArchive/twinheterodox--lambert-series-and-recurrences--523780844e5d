@@ -70,12 +70,13 @@ theorem competitor (h : Admissible x u) (hs : 5 ≤ s) {n : ℕ} (hn : s ≤ n) 
   · rw [hu,(four (s := j) (by omega)).2]
     linarith [mul_le_mul_of_nonneg_right hg (sq_nonneg (z j))]
 
-theorem first_forced (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = forced s) :
+theorem block_first (h : Admissible x u) (hs : 5 ≤ s)
+    {y : ℝ} (hy : 2*z (2*s) ≤ y) (ht : remaining u s = piece s + y) :
     u s = 4 := by
   have hp := pinned hs
-  have hf := (chain_sum (s := 2*s) (by omega)).2.1
+  have hf := hy
   have he := unfold_sum h s
-  rw [ht,forced_step hs] at he
+  rw [ht] at he
   have hb := competitor h hs le_rfl
   rcases h.2.1 s with hu|hu|hu
   · rw [hu,show value s 0 = 0 by simp [value]] at he
@@ -84,16 +85,17 @@ theorem first_forced (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = f
     linarith
   · exact hu
 
-theorem middle (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = forced s) :
+theorem block_middle (h : Admissible x u) (hs : 5 ≤ s)
+    {y : ℝ} (hy : 2*z (2*s) ≤ y) (ht : remaining u s = piece s + y) :
     ∀ j ≥ s, j ≤ 2*s-2 →
-    remaining u (j+1) = tail j - tail (2*s-2) + forced (2*s) ∧ (s < j → u j = 1) := by
-  have h4 := first_forced h hs ht
+    remaining u (j+1) = tail j - tail (2*s-2) + y ∧ (s < j → u j = 1) := by
+  have h4 := block_first h hs hy ht
   intro j hj
   induction j,hj using Nat.le_induction with
   | base =>
     intro _
     have he := unfold_sum h s
-    rw [ht,forced_step hs,piece,h4] at he
+    rw [ht,piece,h4] at he
     exact ⟨by linarith,by simp⟩
   | succ j hj ih =>
     intro hcut
@@ -107,7 +109,7 @@ theorem middle (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = forced 
         have htail := finer (2*s-2)
         have hz := za hcut
         rw [cutoff_z hs] at htail hz
-        have hmin := (chain_sum (s := 2*s) (by omega)).2.1
+        have hmin := hy
         rw [double_z] at hmin
         have hsmall := tiny_z hs
         have hcost := mul_le_mul_of_nonneg_right (factor_bounds hs).2 (sq_nonneg (z (j+1)))
@@ -122,6 +124,15 @@ theorem middle (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = forced 
     have hh := unfold_sum h (j+1)
     rw [hu,show value (j+1) 1 = ordinary (j+1) by simp [value,ordinary]] at hh
     exact ⟨by linarith,fun _ => hu⟩
+
+theorem first_forced (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = forced s) :
+    u s = 4 :=
+  block_first h hs (chain_sum (s := 2*s) (by omega)).2.1 (ht.trans (forced_step hs))
+
+theorem middle (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = forced s) :
+    ∀ j ≥ s, j ≤ 2*s-2 →
+    remaining u (j+1) = tail j - tail (2*s-2) + forced (2*s) ∧ (s < j → u j = 1) :=
+  block_middle h hs (chain_sum (s := 2*s) (by omega)).2.1 (ht.trans (forced_step hs))
 
 theorem next_forced (h : Admissible x u) (hs : 5 ≤ s) (ht : remaining u s = forced s) :
     u (2*s-1) = 0 ∧ remaining u (2*s) = forced (2*s) := by

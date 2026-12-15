@@ -8,8 +8,8 @@ namespace MersenneShifts
 
 variable {s : ℕ} {u : ℕ → ℝ}
 
-theorem initial (hs : 5 ≤ s) (h : Admissible (forced s) u) :
-    ∀ j ≤ s, remaining u j = forced s ∧ (j < s → u j = 0) := by
+theorem initial_below (hs : 5 ≤ s) {x : ℝ} (hx : x ≤ ordinary (s-1)) (h : Admissible x u) :
+    ∀ j ≤ s, remaining u j = x ∧ (j < s → u j = 0) := by
   intro j
   induction j with
   | zero =>
@@ -26,10 +26,14 @@ theorem initial (hs : 5 ≤ s) (h : Admissible (forced s) u) :
     rw [hr,hj0 hj,show value j 0 = 0 by simp [value], zero_add] at he
     refine ⟨he.symm, fun hj' => (must_skip h ?_).1⟩
     rw [← he]
-    apply le_trans (chain_sum hs).2.2
+    apply le_trans hx
     unfold ordinary
     exact one_div_le_one_div_of_le (sub_pos.mpr (one_lt_pow₀ (by norm_num) (by omega)))
       (sub_le_sub (pow_le_pow_right₀ (by norm_num) (by omega)) le_rfl)
+
+theorem initial (hs : 5 ≤ s) (h : Admissible (forced s) u) :
+    ∀ j ≤ s, remaining u j = forced s ∧ (j < s → u j = 0) :=
+  initial_below hs (chain_sum hs).2.2 h
 
 theorem scale_ge (hs : 5 ≤ s) (k : ℕ) : 5 ≤ 2^k*s :=
   hs.trans (Nat.le_mul_of_pos_left s (by positivity))

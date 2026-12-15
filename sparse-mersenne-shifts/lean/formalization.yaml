@@ -1,10 +1,10 @@
 version: v0.4
 project:
-  name: Shift thresholds and forced doubling for reciprocal Mersenne sums
-  description: For infinite expansions in reciprocals of shifted powers of two, the least shift bound
-    for doubling is 11/3. Without spacing, a uniform sublinear count of changes is possible exactly
-    for bounds above 3. For shifts 1 and 4, the proofs include doubling for the target 1/2 and unique
-    expansions that force exact doubling even with one position of extra freedom.
+  name: Sparse changes of denominator in reciprocal Mersenne sums
+  description: Every positive target up to the ordinary tail after 3, and also 1/2, has an infinite
+    expansion with shifts 1 and 4. Allowing the next change at 2a−2 after a change at a gives
+    a uniform O(log X / log log X) count. Waiting until 2a−1 can force exact doubling. The proofs
+    also establish both sharp shift thresholds and classify the sums after restoration.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -27,7 +27,7 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: Theorem 1(i–ii), Theorem 2, Proposition 3 and selected conclusions of Section 4.
+  note: Theorems 1 and 2, Propositions 3 and 12, Corollary 13 and accompanying consequences.
 - title: 'On the irrationality of certain series: problems and results'
   authors:
   - P. Erdős
@@ -61,10 +61,23 @@ sources:
   relationship: background
   note: Lemma 4(a) gives the finite-choice interval method used in Section 4. The Lean proof establishes
     coverage directly by the residual recursion.
+- title: Beweis eines Satzes von Tschebyschef
+  authors:
+  - P. Erdős
+  id: https://users.renyi.hu/~p_erdos/1932-01.pdf
+  type: paper
+  relationship: background
+  note: Bertrand’s postulate supplies the prime multiplier for the records in Section 8.
+related_formalizations:
+- id: https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/Bertrand.lean
+  relationship: adapts
+  note: Uses Mathlib’s Bertrand theorem for Section 8. Extends the central binomial coefficient
+    argument to allow 600 exceptional primes in the proof of Theorem 1(iii).
 status:
-  scope: Eight unconditional targets for the indicated parts of the paper. The formalization includes
-    existence, uniqueness, both sharp shift thresholds and an explicit logarithmic bound. Only the
-    independent Challenge has proof placeholders.
+  scope: Nineteen unconditional statements cover all parts of Theorems 1 and 2, Propositions 3
+    and 12, Corollary 13, Lemmas 4–6, the forced interval and endpoint of Section 4, the counting consequences
+    and the rational subseries equivalence. The ordinary subseries question itself remains open.
+    Only the independent Challenge contains statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -91,10 +104,10 @@ automation:
   notes: The first entry covers the mathematical work reported in the paper. The second covers the
     subsequent Lean formalization.
 fidelity:
-  divergences: Theorem 1(iii), its sublogarithmic construction, Proposition 12 and Corollary 13 on
-    restoration are outside this project. Section 4 is proved with a direct bound on runs of changes
-    and a forced block at n = 3k, X = 4k. This suffices for the uniform threshold. The finer asymptotics
-    for forced positions are not claimed here.
+  divergences: The conclusions agree with the paper. For Theorem 1(iii), finite integer carries
+    and induction on the position replace factorial alignment and clustering in Sections 9–10.
+    A central binomial estimate supplies enough primes in Section 11 without the prime number theorem.
+    The proof of Theorem 2(i) counts runs directly, and Section 4 uses an explicit cubic estimate.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
@@ -132,6 +145,50 @@ alignment:
     status: proved
   - source: Theorem 2(ii), least bound on the allowed shifts under doubling
     lean: MersenneShifts.doubling_threshold
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Proposition 12, irrationality of the correction sum under spacing
+    lean: MersenneShifts.spaced_correction
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Section 12, irrational restored sum for an infinite spaced change set
+    lean: MersenneShifts.restore_spaced
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Corollary 13, rational or Liouville according to finiteness of the change set
+    lean: MersenneShifts.restore_sparse
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Section 4, every shift exceeds two throughout the forced interval
+    lean: MersenneShifts.forced_interval
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Section 12, equivalence with existence of a rational ordinary subseries
+    lean: MersenneShifts.rational_subseries_iff
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Theorem 1(iii), spacing 2a−2 and a uniform O(log X / log log X) count
+    lean: MersenneShifts.sparse_changes
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Theorem 1(i), explicit dyadic count under doubling
+    lean: MersenneShifts.doubling_count
+    module: MersenneShiftsSolution
+    status: proved
+  - source: The sublogarithmic consequence of Theorem 1(iii)
+    lean: MersenneShifts.below_log
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Section 12, rationality of the restored sum for 1/2 exactly when changes stop
+    lean: MersenneShifts.restore_half
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Lemmas 4 and 5, the residual bounds and ordinary run for both comparison tables
+    lean: MersenneShifts.comparison_table
+    module: MersenneShiftsSolution
+    status: proved
+  - source: Lemma 6, the forced prefix for every continuation in the indicated interval
+    lean: MersenneShifts.forced_prefix
     module: MersenneShiftsSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.

@@ -9,7 +9,18 @@
     "MersenneShifts.logarithmic",
     "MersenneShifts.sparse_threshold",
     "MersenneShifts.forbidden",
-    "MersenneShifts.doubling_threshold"
+    "MersenneShifts.doubling_threshold",
+    "MersenneShifts.spaced_correction",
+    "MersenneShifts.restore_spaced",
+    "MersenneShifts.restore_sparse",
+    "MersenneShifts.forced_interval",
+    "MersenneShifts.rational_subseries_iff",
+    "MersenneShifts.sparse_changes",
+    "MersenneShifts.doubling_count",
+    "MersenneShifts.below_log",
+    "MersenneShifts.restore_half",
+    "MersenneShifts.comparison_table",
+    "MersenneShifts.forced_prefix"
   ],
   "definition_names": [],
   "permitted_axioms": [
