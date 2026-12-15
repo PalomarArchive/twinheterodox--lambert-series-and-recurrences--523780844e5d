@@ -28,10 +28,14 @@ sources:
   authors: *id001
   id: https://hexagonmath.org/2611.01392v1
   type: paper
-  relationship: background
+  relationship: adapts
   license: CC-BY-4.0
-  note: Finite residue sampling and the case of convergent reciprocal sum at powers of one
-    base.
+  note: In the reciprocal-summable case, PrimePowersLambert.summable_case reindexes
+    each prime p at power j by the exponent j × p and combines equal exponents. Theorem 1
+    of this source (SparseLambert.rational_iff) makes rationality equivalent to
+    finite support of the combined weights. The lemma support_iff then gives
+    eventual vanishing of every original weight on the primes. The divergent
+    case uses a separate argument.
 - title: On the irrationality of certain series
   authors:
   - P. Erdős
@@ -114,17 +118,25 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Under human direction Codex developed the mathematical proof and drafted the
-      paper. Two AI collaborators reviewed the mathematics and exposition. An independent audit
-      examined both branches and reproduced the finite checks. The independent auditor identified
-      the need to choose g sufficiently large for H ≥ D at the variance cutoff. https://github.com/twinheterodox/lambert-series-and-recurrences/blob/37d7a5eb5efff313b7a5a731a7501b49657a1217/prime-lambert-sums-at-powers/review/scope.txt
+    tool_setup: Under human direction Codex developed the proof and drafted the paper.
+      Two AI collaborators reviewed the mathematics and exposition.
+      https://hexagonmath.org/2611.01468v1#provenance
+  - method: other
+    models: []
+    tool_setup: A separate AI reviewer audited the November 29, 2026 reader draft.
+      It checked both branches of the rationality criterion, the applications to
+      powers and cyclotomic denominators, and the exposition. It identified the
+      need to choose g large enough for H ≥ D at the variance cutoff. Its program
+      checked the early cancellations, retained projections, variance cutoffs
+      and signed cyclotomic cases for that draft.
+      https://github.com/twinheterodox/lambert-series-and-recurrences/blob/a7b21564eee335148568168ec91853a3c5b4aaf6/prime-lambert-sums-at-powers/review/scope.txt
   - method: agent
     models: []
     framework: OpenAI Codex
     tool_setup: Local proof development with Lean, Mathlib and Comparator.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first two entries concern the manuscript. The final entry covers the
+    subsequent Lean formalization.
 fidelity:
   divergences: Each independence statement quantifies over arbitrary finite sets of positive
     indices and rational coefficients, including a separate constant term. Periodic functions
@@ -137,8 +149,11 @@ fidelity:
     are not separate Lean targets. Proof placeholders occur only in the independent Challenge.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: The manuscript audit preceded the Lean project. The Lean self-assessment
+    compares the 17 statements in the independent Challenge with the results
+    listed in the alignment below. Lean and Mathlib 4.36.0 built the proofs.
+    Comparator checked the Solution against the Challenge, and con-ron and
+    nanoda replayed the proofs with the three axioms listed above.
 alignment:
   namespace: PrimePowersLambert
   statements:
