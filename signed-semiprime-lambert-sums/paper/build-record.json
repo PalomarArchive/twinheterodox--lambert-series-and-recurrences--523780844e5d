@@ -1,17 +1,17 @@
 {
-  "date_utc": "2026-12-12",
+  "date_utc": "2026-12-15",
   "entry_point": "paper/signed-semiprime-lambert-sums.tex",
   "build": "python3 tools/build_paper.py",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "pages": 10,
+  "pages": 11,
   "clean_builds_byte_identical": true,
   "clean_archive_reproduced": true,
   "archived_checks_replayed": true,
   "resolved_internal_links": 46,
-  "distinct_https_targets": 14,
+  "distinct_https_targets": 15,
   "sha256": {
-    "paper/signed-semiprime-lambert-sums.tex": "54b769d36d98bbe81d2c2a084824ec624594890319bd77c8e5d5a38775d3a62b",
-    "output/pdf/signed-semiprime-lambert-sums.pdf": "d7dbd2e24f7b958acf426964eac73ea96cbd84f45276ee5d0d73bee1d0a3f8d5",
+    "paper/signed-semiprime-lambert-sums.tex": "beb70f467d9b72f5053dcbfa39cbc5bc62cb5b7ca1dc23b811ad78aac547cbb5",
+    "output/pdf/signed-semiprime-lambert-sums.pdf": "39b8a3e9f8cffae90a49763bedc1888742038203bce39554ac7bd202743d1bd5",
     "output/pdf/signed-semiprime-lambert-sums-checks.zip": "db1a5b6b73f29d5268ad91c515a47dfa9d0c12216d24962c39ef924d1975082d"
   }
 }
