@@ -62,13 +62,24 @@ automation:
       supplied the uniform closed-disk argument used in Section 4 to control the
       remaining conjugates. The audit does not name the model.
       https://github.com/twinheterodox/lambert-series-and-recurrences/blob/61a092b137d73afcfd83ae8ae8d463e883af3366/algebraic-base-lambert-values/review/audit-scope.json
+  - method: other
+    models: []
+    tool_setup: A collaborating AI model contributed to the exterior decay and complex
+      nonvanishing arguments. It reviewed the proof and exposition of the revised
+      seven-page manuscript. For K = 6 and t = 7i/6 it checked eleven moments by
+      comparing the partial-fraction recurrence with polynomial division using
+      exact arithmetic over the Gaussian rationals.
+      https://github.com/twinheterodox/lambert-series-and-recurrences/blob/78ef4b2bb2d54d80e907e46f83c59d5a6a60609d/algebraic-base-lambert-values/review/final-manuscript-review.txt
   - method: agent
     models: []
     framework: OpenAI Codex
     tool_setup: Local proof development with Lean, Mathlib and Comparator.
   spend_usd: not tracked
-  notes: The first two entries describe the manuscript and its proof, including
-    the separate reviewer's contribution. The last covers the later Lean formalization.
+  notes: The initial Codex entry covers the lead work on the argument and manuscript.
+    The collaborator’s contributions to the proof, review and checks were separate
+    from that work and from the independent review of the nine-page draft. The
+    records do not specify model versions for these two reviewers. The final entry
+    covers the later Lean formalization.
 fidelity:
   divergences: The proof uses the sufficient cyclotomic cost coefficient 107/192 and applies
     the maximum modulus principle at fixed radii above one. It does not claim the sharper
