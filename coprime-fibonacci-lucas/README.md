@@ -24,6 +24,14 @@ Choose either $1/F_n$ or $1/L_n$ at every index. We prove that two such sums dif
 
 Theorem 2 allows arbitrary pairs of coefficients from a fixed finite list. Theorem 3 treats any fixed period in the geometric expansions. Its applications include the two Lucas sequences, the four divisor series of Duverney, Suzuki and Tachiya, and Lambert sums at all positive integer powers of one base.
 
+## Lean
+
+[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/1e019c3381b1f054b9c7ae6f252a5a23f32f6b24/coprime-fibonacci-lucas/lean/README.md) · [Current project](lean/README.md)
+
+Lean derives the weighted criterion and joint independence over the quadratic field from the period-four case of Theorem 3. It also verifies recovery from triangular divisor records.
+
+The input periodicInput includes convergence and the finite-support criterion on the odd indices at the golden ratio. The sampling, growth and counting estimates establishing Theorem 3 and the construction of the divisor records remain outside the proof.
+
 ## Reproduction
 
 From this directory, run the following command with Python 3.9 or later and a TeX installation including pdfLaTeX, the AMS packages, geometry, microtype, xcolor and hyperref.
