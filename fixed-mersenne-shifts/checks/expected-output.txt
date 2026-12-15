@@ -1,0 +1,9 @@
+Largest-slot cases checked: 8
+Binary words checked: 4096
+Exact single-term binary tails checked: 5576
+First-failure tests through index 9: 10922
+Block U = 2681078400 changes = 66 protected = 50 shared changes = 4
+Exact index-set comparisons: 15
+Shared-selection coefficient comparisons: 30720
+Consecutive-divisor CRT classes: 26384
+Pairs of selections through index 6: 104976

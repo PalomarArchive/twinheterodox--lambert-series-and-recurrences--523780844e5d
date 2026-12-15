@@ -1,0 +1,1288 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.94in,top=1.02in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,booktabs,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Rational subsums with fixed sparse Mersenne shifts},
+ pdfsubject={A single sequence for all positive rationals after sufficiently many halvings}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{16.5}{20}\selectfont\bfseries Rational subsums with fixed sparse Mersenne shifts\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+Erd\H{o}s problem~257 asks whether every infinite subsum of the Lambert
+series \(\sum_{d\ge1}1/(2^d-1)\) is irrational. We show that for almost every
+positive real \(x\), all sufficiently late halvings \(x/2^m\) are infinite
+subsums of this series. We prove that changing \(2^d-1\) to \(2^d-2\) at a single
+sparse set of exponents makes this true for \emph{every positive rational}
+\(x\). Each representation is unique. The number of halvings needed is unbounded even
+for \(1<x<2\). Given any \(g(X)\to\infty\), we can achieve this with
+\(O(g(X)\log X)\) changes through exponent \(X\). For a prescribed
+finite list of rationals, \(O(\log X)\) changes suffice. We also prove
+that restoring the original denominators in such a representation gives
+a rational sum exactly when it uses only finitely many changed terms.
+For the original
+series, fix a positive rational \(x\). We prove that for some \(\delta>0\)
+and all sufficiently large \(m\), the greedy approximation to \(x/2^m\)
+falls short by at most the sum of the remaining terms at every step
+\(n\le m^{1+\delta}\).
+\end{abstract}
+
+\section{One choice of denominators}\label{sec:intro}
+
+Write down the numbers
+\[
+            1,\quad \frac13,\quad \frac17,\quad \frac1{15},
+            \quad \frac1{31},\quad\ldots,\quad \frac1{2^d-1},\quad\ldots
+\]
+and decrease the denominators at a sparse set of indices by one. Now hand the list to
+someone else, who names a positive rational number. Can we arrange
+that, after sufficiently many halvings, their number is a sum of
+infinitely many distinct terms on our list?
+
+We can, and every further halving works too. Yet the other person can
+delay success for as many halvings as they please, even if we require
+them to choose a rational between 1 and 2. Both assertions concern
+the very same list.
+
+Put \(w_d=1/(2^d-1)\). Denote the set of changed indices by \(E\subseteq\{3,4,\ldots\}\) and write
+\[
+ v_d=\frac1{2^d-1-\ind_E(d)},\qquad
+ K_E=\biggl\{\sum_{d\in D}v_d:D\subseteq\N\biggr\},
+ \qquad \N=\{1,2,\ldots\}.
+\]
+We include finite sums and zero in \(K_E\). We count a change at every
+\(d\in E\), whether or not the term is used. The set \(E\) fixes the
+list. The set \(D\) selects terms from it and may vary with \(x\) and \(m\).
+
+\begin{theorem}\label{thm:fixed}
+For any function \(g(X)\to\infty\), however slowly, there is a set \(E\) with
+\(\#(E\cap[1,X])=O(g(X)\log X)\) such that for each \(x\in\Q_{>0}\)
+there is an \(m_0(x)\) for which
+\begin{equation}\label{eq:goal}
+               \frac{x}{2^m}=\sum_{d\in D}v_d
+          \qquad\text{for every integer }m\ge m_0(x),
+\end{equation}
+with a unique set \(D=D(x,m)\), necessarily infinite.
+We may leave any prescribed initial segment unchanged.
+For \(x\) restricted to a prescribed finite list, we can take
+\(\#(E\cap[1,X])=O(\log X)\).
+\end{theorem}
+
+How much must \(D\) change when we halve the target again?
+For any two distinct sufficiently late halvings of the same \(x\),
+the indices at which the selections differ have \emph{divergent}
+reciprocal sum (Corollary~\ref{cor:halves}), even though
+\(\sum_{d\in E}1/d<\infty\) for the list we construct.
+
+\subsection{Where the binary analogy breaks down}
+
+In a binary expansion we can replace \(2^{-d}\) by the sum of all the
+later terms. This is why the two choices at a given digit leave no gap.
+For instance, \(0.0111\ldots\) and \(0.1000\ldots\) both give \(1/2\).
+With our reciprocals the two choices leave a gap at \emph{every} step,
+whatever the set \(E\).
+
+Indeed, put \(R_d=\sum_{k>d}v_k\). Even the largest possible term at
+\(d+1\) is at most \(w_d/2\). Since \(w_{d+j}<2^{-j}w_d\) for \(j\ge1\),
+\begin{equation}\label{eq:gap}
+              R_d\le\frac12\sum_{k\ge d} w_k < w_d\le v_d .
+\end{equation}
+After the choices up to \(d-1\), a remainder in \((R_d,v_d)\) is too
+large to make up by skipping \(v_d\) and too small to take it.
+The first difference between two selections therefore outweighs
+everything that follows. This proves uniqueness. For ordinary Mersenne
+terms see Kova\v{c} and Tao \cite[Remark~4.1]{KT}.
+
+The gaps also explain why the wait in Theorem~\ref{thm:fixed} can
+be arbitrarily long. The set \(K_E\) is closed and nowhere dense
+\cite[p.~251]{Kakeya}. Indeed, summation maps the compact space
+\(\{0,1\}^{\N}\) continuously and injectively onto \(K_E\), hence
+homeomorphically. For any \(N\), the finite union
+\(\bigcup_{m=1}^{N}2^m K_E\) is still closed and nowhere dense.
+Every open interval in \((0,\infty)\) therefore contains a rational
+\(x\) with \(x/2^m\notin K_E\) for all \(1\le m\le N\). We can make
+the first million halvings miss, even if we insist that \(0<x<1\).
+
+\subsection{Almost every real and every rational}
+
+How much do the gaps cost us? Fix \emph{any} \(E\), even
+\(E=\varnothing\). For almost every positive real \(x\), all sufficiently
+late halvings \(x/2^m\) are infinite subsums of this one list.
+
+To see this, let \(K_E^{(m)}\) consist of the subsums using only
+indices \(d>m\). Its Lebesgue measure is exactly \(2^{-m}\), the
+length of the interval filled by the corresponding binary tail.
+For ordinary Mersenne terms see Cook \cite[Theorems~1.8 and~1.9]{Cook}.
+We give the short argument for both shifts, following Nitecki
+\cite[Theorem~4(1)]{Nitecki}, who attributes the formula to
+Hornich \cite{Hornich}.
+
+Each choice at \(m+1,\ldots,n\) gives a partial sum \(s\) and an
+interval \([s,s+R_n]\) containing all its completions. By \eqref{eq:gap}
+these \(2^{n-m}\) intervals are disjoint. Their unions decrease to
+\(K_E^{(m)}\), since a point that survives every stage determines
+consistent choices and \(R_n\to0\). For \(d\ge3\) we have
+\[
+ 0<v_d-2^{-d}\le \frac{2\cdot4^{-d}}{1-2^{1-d}}<3\cdot4^{-d},
+\]
+and the outer bounds hold also at \(d=1,2\). Summing gives
+\(0<R_n-2^{-n}<4^{-n}\). Thus
+\[
+                    |K_E^{(m)}|=\lim_{n\to\infty}2^{n-m}R_n=2^{-m}.
+\]
+Rescale by \(2^m\). The set \(2^mK_E^{(m)}\) has measure one inside
+\([0,2^mR_m]\), which extends less than \(2^{-m}\) beyond \([0,1]\).
+If \(x/2^m\notin K_E\), then \(x\) misses this rescaled set.
+Adding the bounds for the missing portions of \([0,1]\) gives
+\[
+ \bigl|\{x\in[0,1]: x/2^m\notin K_E \text{ for some } m\ge M\}\bigr|
+        \le \sum_{m\ge M}2^{-m}=2^{1-M}.
+\]
+For \(M=21\) this is less than one millionth. Letting \(M\to\infty\)
+proves the assertion on \([0,1]\), since finite sums account for only
+countably many targets over all \(m\). Multiplying \(x\) by a power
+of two only shifts the halving index, so the assertion extends to
+all positive reals up to a set of measure zero.
+
+A set of measure zero can contain every rational. Erd\H{o}s
+\cite[p.~105]{E} asked whether every infinite subsum of the \(w_d\)
+is irrational (problem~257 in Bloom's list \cite{Bloom}). If so, for
+\(E=\varnothing\) \emph{every} positive rational is exceptional.
+Theorem~\ref{thm:fixed} gives one sparse \(E\) for which \emph{none} is.
+
+\newpage
+\subsection{What happens without changes?}
+
+Erd\H{o}s \cite[p.~105]{E} also asked about bounded changes to
+\(2^d\). Kova\v{c} and Tao \cite[Section~5, p.~17]{KT} obtained
+\(3/4\) by summing over \emph{all} exponents with denominators
+\(2^d+b_d\), \(1\le b_d\le5\). In our earlier work
+\cite[Theorems~1 and~2]{Earlier} we used \(2^d-b_d\) with
+\(b_d\in\{1,4\}\) to represent every sufficiently small positive
+real with \(O(\log X/\log\log X)\) changes through \(X\). Even with
+real shifts in \([1,3]\), a uniform sublinear count was impossible
+for those targets. There the changes could depend on the target.
+Here we fix them in advance and use only shifts 1 and 2.
+
+In binary, once we have represented a number, we can halve it by
+moving each chosen digit one place to the right. For the original
+Mersenne terms this always gives too little. Moving from \(1/3\)
+to \(1/7\) falls short of \(1/6\), and in general
+\[
+                 w_{d+1}=\frac1{2^{d+1}-1}
+                   <\frac1{2^{d+1}-2}=\frac{w_d}{2}.
+\]
+For \(d\ge2\) a change at \(d+1\) repairs this one step. We can
+choose a fresh selection at each halving, but all the permitted
+repairs must be fixed before we know the target.
+
+For the original sequence we can bound how long the search for a
+representation must run before it can fail. Starting with a target \(q\), take each
+term in order if it fits in the remainder. The search \emph{survives
+through \(N\)} if after every step \(d\le N\) the remainder is at most
+the sum of all the terms still to come.
+
+\begin{theorem}\label{thm:ordinary}
+For each positive rational \(x\) there is a \(\delta=\delta(x)>0\)
+such that, for all sufficiently large integers \(m\), the greedy
+search for \(x/2^m\) using \(w_d\) survives through
+\(\lfloor m^{1+\delta}\rfloor\).
+\end{theorem}
+
+For \(0<x\le1\) the first \(m\) terms are all too large.
+Theorem~\ref{thm:ordinary} goes beyond any fixed multiple of
+this wait. The target varies with \(m\), so this gives no single
+rational that survives forever. The original question remains open.
+
+\subsection{How the two results fit together}
+
+Since \(w_d=2^{-d}+2^{-2d}+2^{-3d}+\cdots\), choosing \(w_d\)
+writes a 1 at \(d,2d,3d,\ldots\) before carrying. A first failure at \(n\) forces the choices through
+\(n\) to supply almost another \(n\) places of the target from
+repetitions alone.
+
+Here is where rationality helps. In binary, \(1/(3\cdot 2^m)\)
+and \(65/(127\cdot 2^m)\) start with \(m\) zeros followed by
+repetitions of \(01\) and \(1000001\), respectively. These are
+digits of the targets. In the first case, once past those \(m\)
+zeros, moving the binary point two places to the right leaves the
+fractional part unchanged. The repetitions of our chosen terms must therefore
+produce almost the same fractional part at many different positions.
+For a general rational the same comparison works at spacings divisible
+by its eventual binary period. Section~\ref{sec:overlap} shows how these
+demands constrain the \emph{same} earlier choices.
+
+A repetition at \(l\) can come from any divisor of \(l\).
+We adapt a sieve idea of Tao and Ter\"av\"ainen \cite[Section~1.2]{TT}
+to make the troublesome divisors small enough that in
+Theorem~\ref{thm:ordinary} none could have been selected. In
+Theorem~\ref{thm:fixed} we move their repetitions using
+\[
+           \frac1{2^d-2}=\frac12 w_{d-1}
+                       =\sum_{a\ge1}2^{-[a(d-1)+1]} .
+\]
+The first digit stays at \(d\). Section~\ref{sec:placement} places
+the changes so that the other digits, now one place after multiples
+of \(d-1\), do not spoil the comparisons at any scale.
+
+\newpage
+\section{What a first failure would force}\label{sec:first}
+
+We use the greedy rule for the \(v_d\), allowing \(E=\varnothing\).
+By \eqref{eq:gap}, whenever a representation exists, the rule must
+find it. Conversely, if the search never fails, the remainder tends
+to zero with the tail, giving a representation. For the ordinary
+weights see Cook \cite[Theorem~1.11]{Cook}.
+
+We may assume \(0<x\le1\). Replacing \(x\) by \(2^{-b}x\le1\)
+for fixed \(b\ge0\) replaces \(m\) by \(m-b\). We can halve the
+exponent \(\delta\) in Theorem~\ref{thm:ordinary} since eventually
+\((m-b)^{1+\delta}>m^{1+\delta/2}\).
+For fixed \(x\) and large \(m\) the reduced denominator of
+\(q=2^{-m}x\) is divisible by four. Every finite sum of the \(v_d\)
+has denominator odd or twice odd and so cannot equal \(q\).
+
+\subsection{Why appending the skipped term gives a close approximation}
+
+Suppose the first failure is at \(n\). We have \(n>m\), since through
+step \(m\) the terms exceed \(q\) and the unused tail exceeds \(2^{-m}\).
+Taking a term reduces the remainder and the available tail by the
+same amount. Hence failure follows a skip. Append that skipped term
+to the terms already taken, write \(f(d)\) for the indicator of the
+resulting selection and let \(S=\sum_d f(d)v_d\). Thus \(f(n)=1\)
+and \(f\) vanishes outside \(m<d\le n\). The remainder just before
+step \(n\) lies strictly between the following tail and \(v_n\), so
+\begin{equation}\label{eq:error}
+ 0<S-q<v_n-\sum_{d>n}v_d<v_n-2^{-n}
+       \le \frac{2\cdot4^{-n}}{1-2^{1-n}}<3\cdot4^{-n}
+\end{equation}
+for large \(n\). Thus \(S\) agrees with \(q\) to within three units
+at binary place \(2n\), although we made choices only through \(n\).
+
+For \(l\ge2\) the number of contributions at place \(l\) before carrying is
+\begin{equation}\label{eq:F}
+ F(l)=\sum_{\substack{d\mid l\\d\notin E}} f(d)
+      +\sum_{\substack{d\in E\\d-1\mid l-1}} f(d).
+\end{equation}
+If we move the binary point to just after position \(y\), the terms
+to its left contribute an integer. The sum to its right, including
+any carries it will generate, is
+\begin{equation}\label{eq:T}
+ T(y)=\sum_{j\ge1}2^{-j}F(y+j)
+       \equiv 2^{y-m}x+e_y\pmod1,\qquad
+ e_y=2^y(S-q)<3\cdot 2^{y-2n}.
+\end{equation}
+We call \(T(y)\) the reading at the positive integer \(y\).
+A reading can exceed one. Its integer part counts carries to the
+left, as in Hong's analysis of truncated weights \cite[Section~3]{Hong}.
+
+For \(n\le y\le2n-2\), every contribution of \(v_n\) after its first
+is still to the right of the point. Together they give
+\begin{equation}\label{eq:strict}
+                  T(y)\ge 2^y(v_n-2^{-n})>e_y .
+\end{equation}
+Thus if \(2^{y-m}x\) is an integer, the reading must be at least one.
+Later we will subtract some contributions common to several readings.
+The same strict bound holds as long as we leave the copies of \(v_n\)
+untouched.
+
+\smallskip
+\noindent\emph{The same fractional part at several positions.}
+Let \(P\) be an eventual binary period of \(x\), using a zero
+tail for dyadic rationals.
+For \(P\mid y\) and \(y-m\) past the initial nonperiodic part,
+the fractional part \(\{2^{y-m}x\}\) has a common value \(c_m\).
+There are at most \(P\) such values as \(m\) varies, zero for
+dyadic \(x\) and non-dyadic rationals otherwise. We will compare
+\eqref{eq:T} at several such positions well below \(2n\).
+
+\section{Reading the same choices at different spacings}\label{sec:overlap}
+
+Consider an integer \(Y\) divisible by 3 with \(Y\) near \(1.4n\).
+For the moment use ordinary weights. Selecting \(Y/3+1\) writes one
+digit at each of the following places, among others.
+\[
+\begin{array}{c|cccc}
+ \text{position of the point}&Y/3&2Y/3&Y&4Y/3\\
+ \text{place of the digit}&Y/3+1&2Y/3+2&Y+3&4Y/3+4\\
+ \text{value after moving the point}&1/2&1/4&1/8&1/16
+\end{array}
+\]
+At \(Y\) and \(4Y/3\) we are past \(n\), so only repetitions can
+contribute. Doubling \(Y/3\) twice gives an extra test at \(4Y/3\)
+that division of \(Y\) alone would miss.
+
+Which copies in \(T(y)\) can we trace back this way? For integral
+\(y\), a copy at \(y+j=ad\) comes from \(d\). If \(a\mid y\), then \(a\mid j\)
+and the same choice occurs \(j/a\) places after \(y/a\). We keep
+exactly these copies in a sum \(B_y\). Doubling \(y\) and \(a\)
+doubles the offset \(j\), squaring the contribution \(2^{-j}\).
+We first find which fractional parts these \(B_y\) can have in
+common. We then choose positions where the omitted copies have
+little effect.
+
+\subsection{The comparison for binary words}
+
+We give the choices more freedom by allowing independent binary
+words \(X_y=(b_{y,j})_{j\ge1}\) at rational positions \(0<y<2n\).
+We require only that \(X_y=0\) for \(y\ge n\). For \(X=(b_j)_{j\ge1}\) put
+\[
+ D_a(X)=\sum_{j\ge1}b_j2^{-aj},\qquad
+ B_y=\sum_{a\ge1}D_a(X_{y/a}),\qquad
+ \beta=\sum_{a\ge2}w_a .
+\]
+Thus \(D_a\) reads the digits with a spacing of \(a\) places. Since
+\(D_a\le w_a\),
+\begin{equation}\label{eq:cap}
+   0\le B_y\le
+   \begin{cases}
+    1+\beta & (0<y<n),\\
+    \beta & (n\le y<2n).
+   \end{cases}
+\end{equation}
+Summing through \(a=12\) and bounding the rest by
+\(2^{-12}/(1-2^{-13})\) gives \(0.606<\beta<0.607\).
+By Erd\H{o}s's theorem on Lambert series \cite[p.~63]{Lambert},
+\(1+\beta=\sum_{d\ge1}w_d\) is irrational.
+
+For comparison, Hong \cite[Lemma~4.1]{Hong} uses the partial sum
+\(\sum_{a=2}^r w_a<1\) to force a zero carry at certain positions
+when only the first \(r\) copies of each weight are kept. Here we
+also need to exclude nonzero rational fractional parts.
+
+The zero words give a common fractional part of zero. At the other
+extreme, filling every word below \(n\) with ones gives the upper
+bounds in \eqref{eq:cap}, with common fractional part \(\beta\).
+We will exclude even approximate agreement at any fixed distance
+from these two possibilities. Write \(\norm{z}\) for distance to
+the nearest integer.
+
+\begin{lemma}\label{lem:test}
+Let \(0<c<1\), \(c\ne\beta\), and set
+\[
+ \sigma=\min(\norm c,\norm{c-\beta}),\qquad
+ \eps=\min(1/128,\sigma/4),\qquad
+ J=\lceil\log_2(16/\sigma)\rceil .
+\]
+Start with \(n<Y<2n\) rational. For every \(2\le a\le J\) include
+\(Y/a\) and double it repeatedly, including each position up to and
+including the first one at least \(n\). Among these positions and \(Y\)
+there is a \(y\) with
+\[
+                            \norm{B_y-c}>\eps .
+\]
+\end{lemma}
+
+\newpage
+\begin{proof}
+If \(c>\beta\), the bound at \(Y\) suffices. Otherwise we can
+reduce to a target \(b=\min(c,\beta-c)=\sigma\le\beta/2\).
+Indeed, complementing all the bits at positions below \(n\) replaces
+\(B_y\) by \(1+\beta-B_y\) below \(n\) and by \(\beta-B_y\) above
+or at \(n\). This works because \(y/a<n\) for every \(a\ge2\).
+Apply the complementation if \(c>\beta/2\).
+
+Suppose all the distances are at most \(\eps\). By \eqref{eq:cap}
+each tested reading is within \(\eps\) of \(b\) or of \(1+b\).
+Call these readings low and high, respectively. Every tested
+position at least \(n\) has a low reading.
+
+\smallskip
+\noindent\emph{A low reading forces a low reading at half the position.}
+Suppose \(B_y\) is low and \(B_{y/2}\) high. A contribution
+\(2^{-aj}\) at \(y/2\) reappears at \(y\) as its square
+\(2^{-2aj}\), from exactly the same bit at multiplier \(2a\).
+Distinct pairs \((a,j)\) stay distinct. In particular, at \(y/2\)
+there is space for one half and two quarters, corresponding to
+\((1,1),(1,2),(2,1)\).
+
+The unused part of the bound \(1+\beta\) at \(y/2\) is at most
+\(\beta-b+\eps\). If \(b\le\beta-1/2+\eps\), the half must be
+present or both quarters must be present, since omitting a half
+and a quarter costs \(3/4\). Squaring gives
+\[
+                  B_y\ge 1/8>\beta-1/2+2\eps\ge b+\eps .
+\]
+If \(b>\beta-1/2+\eps\), less than a half is unused. The half
+and at least one quarter must be present. Now
+\[
+                  B_y\ge 1/4+1/16>\beta/2+\eps\ge b+\eps .
+\]
+Both conclusions contradict the low reading. Following each chain
+backwards, we deduce that every tested reading is low.
+
+\smallskip
+\noindent\emph{The repetitions can no longer supply the target.}
+Put \(u=b+\eps<0.312\). For \(2\le a\le J\) we have
+\(D_1(X_{Y/a})\le B_{Y/a}\le u\).
+Since the sum of the \(a\)-th powers of nonnegative summands is at
+most the \(a\)-th power of their sum, \(D_a(X_{Y/a})\le u^a\).
+There is no \(D_1\) contribution at \(Y\). Hence
+\[
+ b-\eps\le B_Y\le\frac{u^2}{1-u}+\sum_{a>J}w_a
+        <0.46u+b/8\le0.70b .
+\]
+Here \(w_a<2^{1-a}\), \(2^{-J}\le b/16\) and \(u\le5b/4\).
+But \(b-\eps\ge3b/4\).
+\end{proof}
+
+\subsection{Which divisors give these readings?}\label{sec:divisors}
+
+Return to the selection \(f\) from Section~\ref{sec:first}. Take
+\(b_{y,j}=f(y+j)\) at integral \(y\) and take the zero word at
+nonintegral \(y\). These words vanish for \(y\ge n\).
+Collecting the terms of \(B_y\) by place gives
+\begin{equation}\label{eq:G}
+ B_y=\sum_{j\ge1}2^{-j}G_y(j),\qquad
+ G_y(j)=\sum_{\substack{a\mid j\\a\mid y}} f((y+j)/a)
+            \quad(y\text{ integral}).
+\end{equation}
+Indeed the bit with multiplier \(a\) at place \(j\) has index
+\(y/a+j/a\). Write \(\tau(j)\) for the number of positive divisors
+of \(j\). Since \(G_y(j)\le\tau(j)\le j\), the part of \(B_y\)
+after \(L\) places is at most \((L+2)2^{-L}\).
+For ordinary weights, the difference between \(T(y)\) and \(B_y\)
+comes entirely from multipliers \(a\) dividing \(y+j\) but not \(j\).
+
+For example, if \(6\mid y\), the third place counts just the
+choices at \(y+3\) and \(y/3+1\). Suppose \(y+3=3pp'\) for distinct
+large primes \(p,p'\). The ordinary reading \(T(y)\) can also count
+\(1,3,p,3p,p',3p'\). The first two are too small to be selected once
+\(m\ge3\). The four others are the difficulty. They use part of
+the large factor \(pp'\), whereas \eqref{eq:G} uses it all.
+
+We will handle all the partial products at once without prescribing
+the number of large prime factors.
+First we dispose of the range where the multipliers are bounded
+and no factorization is needed.
+
+\newpage
+\section{The first failure must be far beyond the initial wait}
+\label{sec:bounded}
+
+If \(n\) is only a bounded multiple of \(m\), some divided positions
+\(Y/t\) may still lie among the first \(m\) zeros. We cannot use
+periodicity there. Instead, their limiting words are zero, giving
+a starting point for an induction.
+
+\begin{lemma}\label{lem:bounded}
+Suppose \(\#(E\cap[1,X])=o(X)\). For fixed rational \(0<x\le1\),
+along any sequence of first failures with \(m\to\infty\) we have
+\(m/n\to0\).
+\end{lemma}
+
+\begin{proof}
+Suppose on a subsequence that \(m/n\to\rho>0\) and \(c_m=c\)
+is fixed. Put \(A=\lceil6/\rho\rceil\). Choose \(1<\lambda<2\)
+so that \(\lambda/t\ne\rho\) for \(1\le t\le A\).
+We will read at \(Y/t\) for these \(t\), taking \(Y/n\to\lambda\)
+and \(P(A!)^2\mid Y\). In particular every \(y=Y/t\) is divisible
+by \(P\) and by all integers through \(A\).
+
+Fix a number of places \(L\). For \(j\le L\), any selected term
+contributing at \(y+j\) has multiplier \(a\le A\) in either expansion,
+since \(d>m\) and \(y+j\le2n+L\). Exclude choices of \(Y\) for which
+\[
+           Y/t+j=ad\quad\text{or}\quad Y/t+j=a(d-1)+1
+\]
+for any \(d\in E\), \(a,t\le A\), \(1\le j\le L\).
+This excludes \(o(n)\) integers for fixed \(L\), since \(d\le 3n\)
+and each tuple fixes \(Y\). In any fixed neighbourhood of \(\lambda\)
+there are \(\gg n\) possible ratios \(Y/n\) satisfying the divisibility
+condition. We can thus take \(Y/n\to\lambda\) and \(L\to\infty\)
+together, using successively smaller neighbourhoods and increasing
+\(L\) only once \(n\) is large enough.
+
+For these places all contributions are ordinary and their multipliers
+divide \(y\), hence also \(j\). Thus \(F(y+j)=G_y(j)\).
+For every \(j\) we have \(F(y+j)\le2(2n+j)/m\) by counting possible
+multipliers. The two weighted tails after \(L\) tend uniformly to
+zero, so \(T(Y/t)-B_{Y/t}\to0\) for \(t\le A\).
+
+Pass to a further subsequence on which the bits of \(X_{Y/t}\)
+converge one at a time for every positive integer \(t\). Denote their
+limits by \(Z_t\). If \(\lambda/t<\rho\), every fixed bit eventually
+precedes the first possible selection, so \(Z_t=0\). This includes
+all \(t>A\). Also \(Z_1=0\), since \(Y>n\).
+Absolute summability of the bounds \(2^{-aj}\) gives
+\[
+                B_{Y/t}\longrightarrow
+                M_t=\sum_{a\ge1}D_a(Z_{ta}).
+\]
+For \(\lambda/t>\rho\) equation~\eqref{eq:T} gives
+\(M_t\equiv c\pmod1\), since \(Y/t-m\to\infty\) and \(e_{Y/t}\to0\).
+If \(c=0\), \eqref{eq:strict} forces \(M_1\ge1\), contradicting
+\(M_1\le\beta\).
+
+For \(c\ne0\) we start with the zero words and work downwards in
+\(t\). Write \(C=(\xi_j)_{j\ge1}\) for the binary digits of \(c\).
+This rational is non-dyadic, so any word of value at most \(c\) is
+lexicographically at most \(C\). Spacing out the digits preserves
+this order. Moreover,
+\begin{equation}\label{eq:repeat}
+            \sum_{a\ge2}D_a(C)
+             =\sum_{j\ge1}\frac{\xi_j2^{-j}}{2^j-1}<c ,
+\end{equation}
+since some digit after the first is one. Suppose \(D_1(Z_s)\le c\)
+for every \(s>t\). If \(\lambda/t>\rho\), \eqref{eq:repeat} bounds
+the repeated part of \(M_t\) strictly below \(c\). Its primary part
+is at most one, so congruence forces \(M_t=c\) and \(D_1(Z_t)\le c\).
+For \(\lambda/t<\rho\) the word is zero anyway. At \(t=1\) this
+is impossible, since the repeated part alone would have to equal \(c\).
+\end{proof}
+
+\section{One set of test positions for a whole range of failures}
+\label{sec:block}
+
+To choose the denominators before we know the target, we need test
+positions before we know \(n\). We group potential failures by
+\(X\le n<2X\), with \(X\) a power of two. A single integer \(U\)
+will supply all the positions for this range. A parameter \(k\)
+controls how many positions and how many places we inspect. For a
+fixed list of targets one sufficiently large \(k\) will suffice.
+
+\subsection{Choosing the positions}
+
+For an integer \(k\ge10\) put \(Q=k!\), \(H=k^2\), and let
+\[
+ \T=\{Q/r: 0<r\le4,\ r\in\Q,
+         \ \text{the reduced numerator and denominator of }r
+         \text{ are at most } k\}.
+\]
+These are at most \(H\) positive integers. Take
+\begin{equation}\label{eq:U}
+ QX\le U\le(1+1/k)QX,\qquad t\,k!\mid U\quad(t\in\T).
+\end{equation}
+For \(k\ge P\) each position \(y=U/t=rU/Q\) is a multiple of \(P\).
+
+We record why these positions suffice for Lemma~\ref{lem:test}.
+Fix \(J\). If \(Y/n=\sqrt2\), none of the finitely many ratios
+\(2^iY/(an)\) used in the lemma equals 1 or 2. Hence throughout
+a small open interval \(I\) about \(\sqrt2\), the same doublings
+work and all tested positions lie in
+\begin{equation}\label{eq:range}
+                     [\eta n,(2-\eta)n]
+\end{equation}
+for some \(\eta>0\). We may take \(I\subset(1,2)\).
+Now \(\alpha=U/(Qn)\) belongs to \([1/2,1.1]\). For each such
+\(\alpha\) there is a positive rational \(r<4\) with \(r\alpha\in I\).
+By compactness a finite list of \(r\)'s suffices, since each works
+on an open interval of \(\alpha\)'s. For \(Y=rU/Q\) the ensuing
+divisions and doublings use rational multipliers of \(U/Q\) no
+larger than 4, again from a finite list. Once \(k\) is large enough
+all these positions occur among the \(U/t\). This choice of \(k\)
+works for the entire range \(X\le n<2X\).
+
+\subsection{How accurately must we match the readings?}
+
+Suppose we changed and selected the term at 17. Its copies occur
+at \(16a+1\), so every positive test position divisible by 16 gets
+a contribution of \(1/2\) at the first place. In general the same
+happens when \(d-1\) divides every test position for a selected
+change at \(d\). To remove \(M\) such contributions put
+\[
+          A_y(j)=F(y+j)-M\ind_{\{1\}}(j),
+          \qquad \widetilde T(y)=T(y)-M/2 .
+\]
+Only the parity of \(M\) affects the common fractional part. When
+that part is zero, a congruence alone cannot distinguish a carry of
+one from a carry of zero. Condition~\eqref{eq:abovestrict} below uses
+the appended term to rule out zero.
+
+\begin{lemma}\label{lem:match}
+Fix a finite nonempty list of rationals \(0<x\le1\). There are
+\(L,k_0\) and \(0<\eta<1\) with the following property.
+Along a sequence of first failures for these targets with
+\(m\to\infty\) and \(m/n\to0\), take any \(k\ge k_0\) and \(U\)
+as in \eqref{eq:U} for each failure. For all sufficiently late failures
+it is impossible to have a common integer \(M\ge0\) such that
+at every \(y=U/t\) in \eqref{eq:range}
+\begin{align}
+       A_y(j)&=G_y(j) && (1\le j\le L),\label{eq:match}\\
+       0\le A_y(j)&\le 3j && (L<j\le H),\label{eq:between}\\
+       \sum_{j>H}2^{-j}F(y+j)&\le 1/k ,\label{eq:late}\\
+       \widetilde T(y)&>e_y && (y\ge n).\label{eq:abovestrict}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Take a common period \(P\). The possible \(c=\{c_m-M/2\}\)
+form a finite set of rationals, using both parities. Each nonzero
+value differs from \(\beta\). Take the largest \(J\) and smallest
+\(\eps\) in Lemma~\ref{lem:test} over those values. The longer test
+contains each shorter one. Choose \(\eta\) as above and \(k_0\ge P\)
+large enough to include all test positions.
+
+By \eqref{eq:match}--\eqref{eq:late} and \(G_y(j)\le j\),
+\[
+              |\widetilde T(y)-B_y|
+                   \le 4(L+2)2^{-L}+1/k .
+\]
+First take \(L\) large and then increase \(k_0\) so that \(H\ge L\)
+and the right side is below \(\eps/2\). All the positions in
+\eqref{eq:range} satisfy \(y-m\to\infty\) uniformly and
+\(e_y\le3\cdot2^{-\eta n}\). Thus \eqref{eq:T} gives
+\(\norm{B_y-c}\le\eps\) eventually. This contradicts
+Lemma~\ref{lem:test} if \(c\ne0\). For \(c=0\) use \(y=Y\).
+By \eqref{eq:abovestrict}, \(\widetilde T(Y)-e_Y\) is a positive
+integer, impossible since \(B_Y\le\beta\).
+\end{proof}
+
+\subsection{The integers we need from the sieve}
+
+Since \(t(y+j)=U+tj\) and \(t(y+j-1)=U+t(j-1)\), use the offsets
+\[
+ \cK=\{tj:t\in\T,\ 1\le j\le H\},\qquad
+ \cK'=\{t(j-1):t\in\T,\ 1\le j\le H\}\subseteq\cK\cup\{0\}.
+\]
+Set \(\gamma=1/(2^{22}H^4)\). We use this small exponent in the
+sieve to control the errors from inclusion--exclusion.
+
+\begin{lemma}\label{lem:sieve}
+For each sufficiently large fixed \(k\), choose an integer
+\(B>\max((4H)^4,\max\cK)\).
+Take a fixed positive integer \(W\) supported on primes through \(B\)
+such that for all \(t\in\T\), \(\kappa\in\cK\), and primes \(p\le B\),
+\[
+         t\,k!\mid W,\qquad p\mid W/t,\qquad
+         \operatorname{ord}_p(W)>\operatorname{ord}_p(\kappa),
+\]
+where \(\operatorname{ord}_p\) denotes the exponent of \(p\). As \(X\to\infty\)
+there are \(X^{1-o(1)}\) multiples \(U\) of \(W\) in \eqref{eq:U}
+with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{itm:factors} For every \(\kappa\in\cK\),
+\(U+\kappa=\kappa u_\kappa\) with all prime factors of \(u_\kappa\)
+greater than \(X^\gamma\). Also no prime \(B<p\le X^\gamma\)
+divides \(U\).
+\item\label{itm:tails} The following sum over all positions is small.
+\begin{equation}\label{eq:tails}
+ \sum_{t\in\T}\sum_{j>H}2^{-j}
+       \bigl(\tau(U/t+j)+\tau(U/t+j-1)\bigr)<1/k .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+In part~\ref{itm:factors} we prescribe the small prime factors of
+the translates, leaving the number of large factors free. For
+\(\kappa=tj\) this gives the simple identity
+\begin{equation}\label{eq:factor}
+                         U/t+j=j u_{tj}.
+\end{equation}
+The first divisor count in \eqref{eq:tails} bounds the contribution
+of all ordinary terms, the second that of all changed terms.
+We will also enlarge \(W\) to handle earlier changes. Its size
+affects the threshold on \(X\) only. We defer the proof to
+Section~\ref{sec:sieve}.
+
+\section{The ordinary weights}\label{sec:ordinary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary}]
+Choose \(L,k_0\) for the single normalized target \(x\) as in
+Lemma~\ref{lem:match}. Fix \(k\ge k_0\) large enough for
+Lemma~\ref{lem:sieve}, and set \(\delta=\gamma/2\). Suppose there
+are first failures \(n\le m^{1+\delta}\) for arbitrarily large \(m\).
+By Lemma~\ref{lem:bounded}, \(m/n\to0\). Take \(X\le n<2X\) dyadic
+and choose \(U\) by Lemma~\ref{lem:sieve}.
+
+At \(y=U/t<2n\), take \(1\le j\le H\) and use \eqref{eq:factor}.
+For any selected divisor \(d\) of \(y+j\) its multiplier satisfies
+\[
+         a=\frac{y+j}{d}\le\frac{2n+H}{m}
+           \ll X^{\delta/(1+\delta)}<X^\gamma
+\]
+for large \(X\). Thus \(a\) has no prime from \(u_{tj}\), so
+\(a\mid j\) and \(a\mid y\). This gives \(F(y+j)=G_y(j)\) through
+\(H\) places.
+
+With \(M=0\) we now have \eqref{eq:match} and \eqref{eq:between}.
+Since \(F(l)\le\tau(l)\), \eqref{eq:tails} gives \eqref{eq:late}.
+Finally \eqref{eq:strict} gives \eqref{eq:abovestrict}. This
+contradicts Lemma~\ref{lem:match}.
+\end{proof}
+
+\newpage
+\section{Placing the changes before the target is known}\label{sec:placement}
+
+\subsection{Which indices to change}
+
+When \(n\) is much larger, the multiplier can contain a prime from
+\(u_{tj}\). We must now deal with partial products. At scale \(X=2^i\)
+take the positions and offsets of Section~\ref{sec:block} with \(U\)
+from Lemma~\ref{lem:sieve}. Call this collection a block. Its \(k\) can
+stay fixed or increase with \(i\). Take \(X\) sufficiently large for
+the current \(k\), in particular \(X^\gamma>B\).
+
+Return to the example \(y+3=3pp'\) of Section~\ref{sec:divisors}.
+We want to keep the indices \(pp',3pp'\) ordinary and to change the
+denominators at \(p,3p,p',3p'\). There is a small complication.
+Another position in this block can use the same factorization,
+since the same \(\kappa=tj\) can arise in several ways.
+For example \(4\cdot3=6\cdot2\).
+To illustrate the arithmetic without the size requirements in
+\eqref{eq:U}, take \(U=2\,681\,078\,400\). Then
+\[
+ U/4+3=3pp',\qquad U/6+2=2pp',\qquad
+                u_{12}=pp'=811\cdot275\,491 .
+\]
+The change at 811 removes an ordinary contribution at both places.
+The second place also calls for changes at \(2p,2p'\). We cover
+all such requests by allowing every divisor of \(\kappa\) as the
+small factor. The accompanying check tests this example with the
+moved digits included.
+
+For each distinct \(\kappa\in\cK\), make two lists.
+\begin{align}
+  \text{Change}\quad &d=hv,\quad h\mid\kappa,\quad
+          v\mid u_\kappa,\quad 1<v<u_\kappa .\label{eq:change}\\
+  \text{Keep ordinary}\quad &d=h u_\kappa,\quad h\mid\kappa .
+                                                    \label{eq:protect}
+\end{align}
+Every listed \(d\) exceeds \(X^\gamma\) and divides \(U+\kappa\).
+It cannot occur for different offsets because it would divide their
+nonzero difference, of size less than \(X^\gamma\). At one offset,
+\((\kappa,u_\kappa)=1\) separates the two lists. For a changed \(d\)
+the complementary divisor \((U+\kappa)/d\) also exceeds \(X^\gamma\).
+
+Both lists together have size at most a constant \(C_k\) depending
+only on \(k\). In fact \(u_\kappa\le2QX\), and each of its prime
+factors exceeds \(X^\gamma\), so it has at most \(2/\gamma\) prime
+factors with multiplicity for \(X\) large. This bounds its divisor
+count by \(2^{2/\gamma}\). We take \(C_k\) nondecreasing and large
+enough to bound the number of offsets in the block too.
+
+\subsection{Where may the moved digits go?}\label{sec:alternatives}
+
+Let \(E\) be the union of the change lists. We will arrange that no
+index listed in one block is listed again. This keeps every index in
+\eqref{eq:protect} ordinary forever. We also require the following
+rule for \emph{each} block and \emph{every} \(d\in E\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{item:common}
+Either \(d\) was changed at an earlier scale, \(d<X\), and \(d-1\)
+divides every \(U/t\) in the block,
+\item\label{item:none}
+or \(d-1\) divides none of the \(U+\kappa'\), \(\kappa'\in\cK'\).
+\end{enumerate}
+Indeed, a moved digit at \(y+j\) requires \(d-1\mid y+j-1\),
+hence \(d-1\mid U+t(j-1)\). In case~\ref{item:none} it is excluded
+through \(H\) places. In case~\ref{item:common} it occurs at the
+first place of every reading if \(d\) is selected. We can subtract
+that common half. At any later place it requires \(d-1\mid j-1\).
+Allowing the common half is what makes it possible to impose more
+small-prime divisibilities as \(k\) increases.
+
+\begin{lemma}\label{lem:placement}
+For each sufficiently large \(k\) there is a threshold on \(X\)
+depending only on \(k\) such that blocks can be chosen successively
+with the disjointness and the rule above, whenever \(k\) is
+nondecreasing and each scale exceeds its threshold.
+\end{lemma}
+
+\begin{proof}
+Choose \(B=1+\max((4H)^4,\max\cK)\) at each \(k\).
+We impose one more requirement when making a change at scale \(X\).
+The integer \(d-1\) must have a prime factor greater than \(\log X\),
+where \(\log\) denotes the natural logarithm. This will bound the
+size of the old changes that can enter case~\ref{item:common}.
+
+Fix the current \(k\) and its \(B\).
+An earlier change made at scale \(Z\) for which all prime factors
+of \(d-1\) are at most \(B\) must have \(Z\le\exp B\). Thus
+\(d\le2Q\exp B\), since the earlier value of \(Q\) was no larger
+than the present one. Enlarge \(W\) so that
+\[
+ t\ell\mid W\qquad\bigl(t\in\T,\ \ell\le2Q\exp B,\
+                     p\mid\ell\ \Longrightarrow\ p\le B
+                     \text{ for primes }p\bigr).
+\]
+This still uses only primes through \(B\), and \(W\) depends on
+\(k\) alone. Take \(X>4Q\exp B\). Every such earlier change now
+satisfies case~\ref{item:common} for every candidate \(U\).
+
+By Lemma~\ref{lem:sieve} we have \(X^{1-o(1)}\) candidates.
+All remaining exclusions will cost \(O_k(X^{1-\gamma/2})\) choices
+in total for large \(X\). We can count them among \emph{all}
+integers in the interval for \(U\), even before imposing the sieve.
+There are \(O_k(\log X)\) earlier listed indices and offsets, since
+each earlier block used parameter at most \(k\).
+
+\smallskip
+\noindent\emph{Old indices in the new block.}
+A previously listed \(d\) can recur only if \(d>X^\gamma\)
+and \(d\mid U+\kappa\). Per index and offset this excludes
+\(O_k(X^{1-\gamma}+1)\) choices. For each earlier change outside
+case~\ref{item:common} choose a prime \(p>B\) dividing \(d-1\).
+If \(p\le X^\gamma\), the sieve already excludes \(p\mid U+\kappa'\)
+for all \(\kappa'\in\cK'\), including zero. For a larger \(p\)
+we exclude these divisibilities ourselves at the same cost per
+index and offset. This gives case~\ref{item:none}.
+
+\smallskip
+\noindent\emph{New indices in old blocks.}
+We must reject any candidate that would introduce a changed \(d\)
+with \(d-1\) dividing some earlier \(U_{\rm old}+\kappa'_{\rm old}\).
+There are only \(X^{o(1)}\) possible offending indices, since
+these \(O_k(\log X)\) positive integers are \(O_k(X)\) and
+\(\tau(l)=l^{o(1)}\). For the latter elementary bound, given
+\(\xi>0\), use \(a+1\le p^{\xi a}\) for every \(a\ge1\)
+once \(p^\xi\ge2\), absorbing a constant for each smaller prime.
+
+The same count \(X^{o(1)}\) applies to \(d\) failing our extra
+requirement. Indeed, for fixed \(0<\xi<1\) the number of integers
+through \(2QX\) having every prime factor at most \(\log X\) is at most
+\[
+            (2QX)^\xi\prod_{p\le\log X}(1-p^{-\xi})^{-1}
+            \le X^{\xi+o(1)} .
+\]
+The logarithm of the product is \(O_\xi((\log X)^{1-\xi})\),
+by summing over all integers in place of primes. Let \(\xi\) tend
+to zero. Each offending \(d\) that could enter \eqref{eq:change}
+exceeds \(X^\gamma\) and divides some \(U+\kappa\), again costing
+\(O_k(X^{1-\gamma}+1)\) candidates per offset.
+
+\smallskip
+\noindent\emph{New indices in their own block.}
+The two conditions for interference are
+\[
+ U+\kappa=ad,\qquad d-1\mid U+\kappa',\qquad a,d>X^\gamma .
+\]
+For each \(d\le3\sqrt{QX}\) these congruences specify a single class
+modulo \(d(d-1)\), since consecutive integers are coprime.
+For each pair of offsets the count is therefore
+\[
+       \ll_k\sum_{X^\gamma<d\le3\sqrt{QX}}
+                  \left(\frac{X}{d(d-1)}+1\right)
+             \ll_k X^{1-\gamma}+\sqrt X .
+\]
+For larger \(d\), reducing \(ad-\kappa+\kappa'\) modulo \(d-1\)
+gives \(d-1\mid a+\kappa'-\kappa\). But \(a>X^\gamma\) and
+\(a\le2QX/d<2d/9\). The offsets are bounded in terms of \(k\),
+so the proposed multiple is strictly between zero and \(d-1\).
+
+This proves the asserted exclusion bound. A candidate remains,
+uniformly in all earlier choices subject to our requirements.
+The induction starts with empty earlier lists.
+\end{proof}
+
+\subsection{Counting all changes through a given exponent}
+
+The scale at which we specify a change can be much larger than its
+index. To count correctly we use the lower bound \(d>X^\gamma\)
+at the \emph{last} scale that contributes.
+
+Replace \(g\), if necessary, by a nondecreasing minorant tending to
+infinity and bounded above by \(\log(2X)\) for large \(X\). We can
+use the minimum of this logarithm and \(\inf_{u\ge X}g(u)\). At
+\(X=2^i\) let \(k=k(i)\) tend to infinity so slowly that it never
+decreases, all preceding thresholds hold, and
+\begin{equation}\label{eq:slow}
+             X^\gamma\ge k,\qquad C_k/\gamma\le g(X^\gamma).
+\end{equation}
+Here \(\gamma=\gamma(k)\). For each fixed \(k\) all requirements
+hold above a fixed threshold, so we may pass to the next integer
+\(k\) as late as necessary. We may also start with \(k\) larger
+than any initial segment to be left unchanged.
+
+If any change has index at most \(Z\), let \(i\) be the last scale
+index producing such a change. This exists by \eqref{eq:slow}.
+For its \(k\) we have \(2^{i\gamma}<Z\). Thus
+\begin{equation}\label{eq:count}
+          \#(E\cap[1,Z])\le i C_k
+              \le (C_k/\gamma)\log_2 Z\le g(Z)\log_2 Z .
+\end{equation}
+For fixed \(k\) the first two inequalities give \(O_k(\log Z)\)
+directly. In both cases \(E\) has density zero.
+
+\subsection{The same sequence works at every later halving}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Take the increasing-parameter construction and fix any normalized
+rational target \(x\). For a prescribed finite list we instead fix
+\(k\) large enough for Lemmas~\ref{lem:match}, \ref{lem:sieve}
+and~\ref{lem:placement} for the entire list, starting sufficiently late
+to leave the requested initial segment unchanged.
+
+Suppose there are first failures for arbitrarily large \(m\).
+By Lemma~\ref{lem:bounded}, \(m/n\to0\). Take the block with
+\(X\le n<2X\). Eventually \(k\ge k_0\) from Lemma~\ref{lem:match}.
+Let \(M\) be the number of \emph{selected} changes satisfying
+case~\ref{item:common} of Section~\ref{sec:alternatives} for this
+block. At every position \(y=U/t\) subtract their \(M\) copies at
+the first place. This leaves nonnegative coefficients \(A_y(j)\).
+Since all those changes have \(d<X\le n\), we have left every
+copy of \(v_n\) intact. Thus \eqref{eq:strict} gives
+\eqref{eq:abovestrict} in the tested range for large \(n\).
+
+In \eqref{eq:factor}, for \(j\le H\), an ordinary divisor can only
+be \(h\) or \(h u_{tj}\) with \(h\mid j\). Indeed, every partial
+product was changed by \eqref{eq:change}. Every index of the
+second kind was kept ordinary by \eqref{eq:protect}. At \(j\le L\)
+the first kind cannot be selected once \(m>L\), and the second kind
+gives exactly \eqref{eq:G}, by taking \(a=j/h\).
+At \(2\le j\le L\) no moved digit can contribute, because that
+would require \(d-1\mid j-1\) with \(d-1\ge m\). This proves
+\eqref{eq:match}, including \(j=1\) after the subtraction.
+
+For \(L<j\le H\) both kinds of ordinary divisors together give at
+most \(2\tau(j)\) contributions, and changed terms at most
+\(\tau(j-1)\). This proves \eqref{eq:between} even if \(H>m\).
+For \(j>H\), \eqref{eq:F} and \eqref{eq:tails} give \eqref{eq:late}.
+Lemma~\ref{lem:match} now rules out these failures.
+
+Thus for every sufficiently large \(m\) the remainder tends to zero.
+The representation is infinite by the denominator argument in
+Section~\ref{sec:first}, and unique by \eqref{eq:gap}.
+\end{proof}
+
+\section{Finding the positions by a sieve}\label{sec:sieve}
+
+It remains to prove Lemma~\ref{lem:sieve}. There are two demands.
+For the first \(H\) places we want no small primes beyond the
+prescribed factors. For later places a large divisor count could
+still spoil the reading, but its cost is discounted by \(2^{-j}\).
+A polynomial bound in \(H\) and \(j\) for the \emph{average} divisor
+count is therefore enough. A bound with an unspecified constant
+depending on \(W\) would be useless, since \(W\) is chosen after \(H\).
+
+We use the idea of weakening the sieve as the shift grows, as in
+Tao and Ter\"av\"ainen \cite[Section~1.2]{TT}. Here elementary
+inclusion--exclusion in separate ranges of primes gives the estimates
+we need for all the \(U/t\) at once.
+
+\subsection{What to exclude at each prime}
+
+Write \(U=Wz\) with \(z\) in the interval given by \eqref{eq:U},
+of length \(N=QX/(kW)\). The conditions on \(W\) give
+\(\operatorname{ord}_p(U+\kappa)=\operatorname{ord}_p(\kappa)\) for \(p\le B\). For larger primes put
+\[
+ K=2H^2,\qquad z_i=X^{\gamma/i^3}\quad(i\ge1).
+\]
+In the range \(z_{i+1}<p\le z_i\), \(p>B\), forbid
+\begin{equation}\label{eq:sieveres}
+ U\equiv0\quad\text{or}\quad U\equiv-tj\pmod p,\qquad
+ t\in\T,\quad 1\le j\le\min(Hi,\lfloor p/(4H)\rfloor).
+\end{equation}
+As \(p\nmid W\), these exclude the same number \(\nu_p\) of distinct
+classes of \(z\), with \(\nu_p\le\min(Ki,p/2)\). Every \(j\le H\)
+is included at every such prime, giving part~\ref{itm:factors} of
+the lemma. Later shifts are sieved only up to a smaller power of \(X\).
+We explain below why \(z_i\) uses the third power of \(i\).
+
+\subsection{Counting survivors and their residue classes}
+
+First model the residues of \(z\) at the different primes as
+independent and uniform. Write
+\[
+       V_i=\prod_{\substack{z_{i+1}<p\le z_i\\p>B}}
+                   (1-\nu_p/p),\qquad V=\prod_i V_i .
+\]
+Counting the prime factors in \(\lfloor u\rfloor!\) gives
+\(\sum_{p\le u}(\log p)/p\le2\log u\), since
+\(\lfloor u/p\rfloor\ge u/(2p)\) for \(p\le u\).
+The sum of \(1/p\) in range \(i\) is therefore at most
+\(2\log z_i/\log z_{i+1}\le16\). The expected number of hits on
+forbidden classes in the range is at most \(16Ki\), and
+\(V_i\ge\exp(-32Ki)\). Only \(O((\log X)^{1/3})\) ranges are
+nonempty. Thus \(V=X^{-o(1)}\) for fixed \(k\).
+
+Since we expect at most \(16Ki\) hits, we retain terms involving
+\(O(Ki)\) primes in this range. Each prime is at most
+\(z_i=X^{\gamma/i^3}\), so their product costs only
+\(O(K\gamma/i^2)\) in the exponent of \(X\), summable over \(i\).
+
+Let \(R_i\) count the primes hit in range \(i\). Truncate
+\(\sum_{a\ge0}(-1)^a\binom{R_i}{a}\) at the even order
+\(L_i=1000Ki\) and at \(L_i-1\). The two sums bound the indicator
+of \(R_i=0\) from above and below, by the alternating binomial
+identity. Write \(P_i\) for the upper sum and
+\(\Delta_i=\binom{R_i}{L_i}\) for the difference. In the model,
+\[
+            {\bf E}\Delta_i
+            \le \frac{(16Ki)^{L_i}}{L_i!}
+            \le 2^{-i-5}V_i ,
+\]
+by \(L_i!\ge(L_i/e)^{L_i}\) and the lower bound for \(V_i\).
+For all ranges together we use the bounds
+\[
+ \prod_i P_i-\sum_i\Delta_i\prod_{h\ne i}P_h
+       \ \le\ \ind_{\{\text{no hits}\}}\ \le\ \prod_i P_i .
+\]
+Indeed each upper sum is nonnegative, so replacing the true
+indicators by upper sums one at a time costs at most the displayed
+sum of differences. By independence across ranges the upper
+expectation is at most \(V\prod_i(1+2^{-i-5})<2V\), and the
+lower expectation is at least \(V-2V\sum_i2^{-i-5}>V/2\).
+
+To transfer these estimates to the interval, expand each product.
+Each term specifies one residue at each of a set of distinct primes.
+By the Chinese remainder theorem the interval count differs from
+\(N\) times its model probability by at most one. The number of
+terms, counting repetitions and using only nonempty ranges, is at most
+\begin{align*}
+ \bigl(1+O((\log X)^{1/3})\bigr)\prod_i(1+Ki z_i)^{L_i}
+ &\le X^{1000K\gamma\sum_{i\ge1}i^{-2}+o(1)}
+ \le X^{1/16}.
+\end{align*}
+In fact the contribution of the factors \(1+Ki\) to the logarithm
+is \(O_k((\log X)^{2/3}\log\log X)\). Thus the error is negligible
+compared to \(NV=X^{1-o(1)}\), and the number of survivors is
+between \(NV/3\) and \(3NV\) for large \(X\).
+
+We need one further consequence. Choose \(z\) uniformly among
+these survivors. For any modulus \(d\ge1\) and residue \(b\),
+\begin{equation}\label{eq:res}
+          \Pr(z\equiv b\bmod d)
+             \ll \frac{2^{\omega(d)}}d+X^{-3/4},
+\end{equation}
+where \(\omega(d)\) counts the distinct prime factors.
+To bound the numerator, drop the sieving conditions for \(p\mid d\).
+This increases \(V\) by a factor at most \(2^{\omega(d)}\).
+The remaining specifications combine with \(z\equiv b\bmod d\)
+by the same Chinese remainder theorem. The model main term gains
+a factor \(1/d\), and the absolute error is still at most \(X^{1/16}\).
+Dividing by the lower bound for the survivor count proves
+\eqref{eq:res} with an absolute implied constant once \(X\) is large
+in terms of the fixed data.
+
+\subsection{The two tails}
+
+Fix \(t\in\T\), \(y=U/t\) and \(H\le l\le\sqrt X\). To estimate
+\(\tau(y+l)\), remove \(g_0=(l,W/t)\le l\). The integer
+\[
+                   R=\frac{y+l}{g_0}
+                     =\frac{W}{t g_0}z+\frac{l}{g_0}
+\]
+is a linear form with coprime coefficients. Thus \(d\mid R\)
+either is impossible or imposes a single class on \(z\bmod d\).
+
+Put \(s=\lceil l/H\rceil\). Every prime divisor of \(R\) is
+at most \(4Hl\) or greater than \(z_s\). Indeed, a prime through
+\(B\) would have to divide \(l\), since it divides \(W/t\).
+If \(p>B\) and \(4Hl<p\le z_s\), then \(p\) is in a range
+\(i\ge s\) and \eqref{eq:sieveres} forbids \(p\mid U+tl\).
+This is where the sieve for later places enters.
+
+The sum of reciprocals of the allowed primes through \(6X\) is
+\(O(1+\log(Hl))\) with an absolute constant. To see this directly,
+split a range \(A<p\le D\), \(2\le A<D\), at \(A,A^2,A^4,\ldots\).
+The factorial bound above gives at most 4 per piece, so the sum is
+\(O(1+\log(\log D/\log A))\). Apply this up to \(4Hl\) and from
+\(\max(2,z_s)\) to \(6X\), adding the prime 2 if needed.
+For the second range the ratio of logarithms is at most
+\(2s^3/\gamma\), a polynomial in \(H,l\).
+
+Since \(R\le6X\), pair divisors of \(R\) with their complements and
+use \eqref{eq:res} up to \(\sqrt{6X}\). Denoting the allowed primes
+through \(6X\) by \(\mathcal P\), we get
+\[
+ {\bf E}\,\tau(R)\ll
+       \prod_{p\in\mathcal P}\left(1+\frac2{p-1}\right)+X^{-1/4}.
+\]
+The product sums the main terms \(2^{\omega(d)}/d\) over integers
+supported on \(\mathcal P\). The reciprocal sum bound and
+\(\tau(g_0)\le l\) now give
+\[
+                  {\bf E}\,\tau(y+l)\ll(Hl)^C
+\]
+with an absolute constant and exponent \(C\).
+
+Use this for \(l=j\) and \(l=j-1\) when \(H<j\le\sqrt X\).
+For larger \(j\), the trivial bound \(5X+j\) suffices. The expected
+left side of \eqref{eq:tails} is consequently
+\[
+       \ll H\sum_{j>H}2^{-j}(Hj)^C
+          +H\sum_{j>\sqrt X}2^{-j}(5X+j).
+\]
+The first term is \(o(1/k)\) as \(k\to\infty\) because \(H=k^2\).
+For each sufficiently large \(k\) we can then take \(X\) so large
+that the expectation is below \(1/(4k)\). At least three quarters
+of the survivors satisfy \eqref{eq:tails}, completing the proof
+of Lemma~\ref{lem:sieve}.
+
+\section{How the selections differ}\label{sec:end}
+
+How much must the selection change at each halving? What happens
+if we keep the selection and restore the original denominators?
+We can answer both questions by comparing two sums.
+
+At index \(d\) we may omit the term, take \(w_d\), or, for \(d\ge3\),
+take \(1/(2^d-2)=w_{d-1}/2\). Compare two sums \(S,S'\) made this way.
+Let \(J\) consist of the indices where the choices differ, counting
+a change of denominator at a selected index as a difference.
+
+\begin{lemma}\label{lem:diff}
+If \(\sum_{d\in J}1/d<\infty\), then \(S-S'\) is rational if and only
+if \(J\) is finite.
+\end{lemma}
+
+\begin{proof}
+Doubling gives two copies of \(w_d\) for an ordinary term and
+one copy of \(w_{d-1}\) for a changed term. Parity will therefore
+detect each disagreement about a changed term.
+
+Let \(a_d\) be the indicator of taking the ordinary term in \(S\)
+minus the corresponding indicator in \(S'\), and define \(b_d\)
+likewise for the changed term. Then
+\[
+ 2(S-S')=\sum_{r\ge1}\frac{2a_r+b_{r+1}}{2^r-1},\qquad
+ \sum_{r\ge1}\frac{|2a_r+b_{r+1}|}{r}
+ \le 4\sum_{d\in J}\frac1d ,
+\]
+since \(1/(d-1)\le2/d\) for \(d\ge3\). By our earlier theorem on
+sparse Lambert sums \cite[Theorem~1]{Sparse}, rationality is equivalent
+to \(2a_r+b_{r+1}=0\) for all sufficiently large \(r\).
+As \(b_{r+1}\in\{-1,0,1\}\), this forces both \(b_{r+1}=0\) and
+\(a_r=0\). Thus the two choices agree eventually. The converse is
+immediate.
+\end{proof}
+
+\begin{corollary}\label{cor:halves}
+Fix a positive rational \(x\) and write \(D_m=D(x,m)\) in
+Theorem~\ref{thm:fixed}. For any two distinct sufficiently large
+\(m,m'\),
+\[
+                         \sum_{d\in D_m\mathbin{\triangle}D_{m'}}\frac1d
+                         =\infty .
+\]
+\end{corollary}
+
+\begin{proof}
+Here \(J=D_m\mathbin{\triangle}D_{m'}\). If its reciprocal sum
+converged, \(J\) would be finite by Lemma~\ref{lem:diff}, since both
+sums are rational. A finite signed sum of the \(v_d\) has reduced
+denominator odd or twice odd. Yet for \(m'>m\) the difference
+\(x(2^{m'-m}-1)/2^{m'}\) has reduced denominator divisible by four
+for all large \(m'\), since \(2^{m'-m}-1\) is odd.
+\end{proof}
+
+\subsection{Restoring the original denominators}
+
+The cap \(g(X)\le\log(2X)\) imposed before \eqref{eq:slow}
+matters here. By \eqref{eq:count}, our \(E\) has only \(O((i+1)^2)\)
+indices in \([2^i,2^{i+1})\), however fast the original \(g\) grows.
+Thus \(\sum_{d\in E}1/d\ll\sum_{i\ge0}(i+1)^2\,2^{-i}<\infty\).
+
+\begin{corollary}\label{cor:restore}
+For this \(E\) and any representation \eqref{eq:goal},
+\[
+            \sum_{d\in D}\frac1{2^d-1}\in\Q
+            \quad\Longleftrightarrow\quad
+            D\cap E\ \text{is finite}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:diff} to \(x/2^m\) and the restored sum.
+They disagree exactly on \(A=D\cap E\). Explicitly,
+\[
+  2\biggl(\frac{x}{2^m}-\sum_{d\in D}w_d\biggr)
+   =2\sum_{d\in A}\frac{1}{(2^d-2)(2^d-1)}
+   =\sum_{r\ge1}\frac{\ind_A(r+1)-2\ind_A(r)}{2^r-1}.
+\]
+The odd coefficients record precisely the indices \(r+1\in A\).
+\end{proof}
+
+Could we restore the denominators and also adjust the selection,
+say at the square indices? More generally, suppose the new selection
+\(D'\) satisfies \(\sum_{d\in D\mathbin{\triangle}D'}1/d<\infty\).
+Comparing \(x/2^m\) with the ordinary sum on \(D'\) gives
+\[
+             J=(D\mathbin{\triangle}D')\cup(D\cap E).
+\]
+By Lemma~\ref{lem:diff} the ordinary sum is rational precisely when
+both sets in this union are finite. In particular, changing the
+selection at infinitely many squares and nowhere else always gives
+an irrational ordinary sum.
+
+A single representation in Theorem~\ref{thm:fixed} using only finitely
+many changed terms would give an infinite rational subsum of the
+original series. Whether any of our representations does so remains
+open, as does Erd\H{o}s problem~257.
+
+\section*{Verification}
+
+Extract \texttt{fixed-mersenne-shifts-checks.zip} and run
+\texttt{python3 checks/check.py}. The checks cover all 4,096 binary
+words of length 12, 10,922 first failures, the block in
+Section~\ref{sec:placement} and the coefficient identity in
+Lemma~\ref{lem:diff} for all 104,976 pairs of selections through
+index 6. The proofs are independent of these checks.
+
+An independent AI audit of the 15-page draft of 15 December 2026
+checked the proofs of both theorems and Lemmas~3--7, the exposition
+and the examples. We added Lemma~\ref{lem:diff} and
+Corollaries~\ref{cor:halves} and~\ref{cor:restore} afterwards,
+following observations in that audit.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem{Bloom} T.~F. Bloom,
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem \#257},
+\emph{Erd\H{o}s Problems}.
+\bibitem{Cook} W. Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf}{Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems},
+preprint, 30 September 2026.
+\bibitem{Lambert} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+\bibitem{E} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{Hong} C.~M. Hong,
+\href{https://doi.org/10.5281/zenodo.23287959}{On the rationality of reciprocal Mersenne subsums: carry pinning, quasi-polynomial certificates, and exact computation},
+Zenodo, 10 October 2026.
+\bibitem{Hornich} H.~Hornich,
+\href{https://doi.org/10.1007/BF01707309}{\"Uber beliebige Teilsummen absolut konvergenter Reihen},
+\emph{Monatsh. Math. Phys.} \textbf{49} (1941), 316--320.
+\bibitem{Kakeya} S.~Kakeya,
+\href{https://doi.org/10.11429/ptmps1907.7.14_250}{On the set of partial sums of an infinite series},
+\emph{Proc. Tokyo Math.-Phys. Soc.} (2) \textbf{7} (1914), 250--251.
+\bibitem{KT} V.~Kova\v{c} and T.~Tao,
+\href{https://doi.org/10.1007/s10474-025-01528-0}{On several irrationality problems for Ahmes series},
+\emph{Acta Math. Hungar.} \textbf{175} (2025), 572--608.
+Numbering follows \href{https://arxiv.org/abs/2406.17593v4}{arXiv:2406.17593v4}.
+\bibitem{Nitecki} Z.~Nitecki,
+\href{https://arxiv.org/abs/1106.3779v2}{Subsum sets: intervals, Cantor sets, and Cantorvals},
+arXiv:1106.3779v2 (2013).
+\bibitem{TT} T. Tao and J. Ter\"av\"ainen,
+\href{https://arxiv.org/abs/2512.01739v2}{Quantitative correlations and some problems on prime factors of consecutive integers},
+arXiv:2512.01739v2.
+\bibitem{Sparse} twinheterodox,
+\href{https://hexagonmath.org/2611.01392v1}{Rational relations among sparse Lambert sums},
+Hexagon 2611.01392v1 (2026).
+\bibitem{Earlier} twinheterodox,
+\href{https://hexagonmath.org/2612.02147v1}{Sparse changes of denominator in reciprocal Mersenne sums},
+Hexagon 2612.02147v1 (2026).
+\end{thebibliography}
+\end{document}
