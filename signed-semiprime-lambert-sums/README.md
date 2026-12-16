@@ -17,11 +17,9 @@ More generally, the sum with bounded integer coefficients on these exponents is 
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/4655d2dc1a0f61168bd2d9f5da94ec4a9834ff4c/signed-semiprime-lambert-sums/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/61d36dd1491523b8a20cf933b7319f2776a273c5/signed-semiprime-lambert-sums/lean/README.md) · [Current project](lean/README.md)
 
-Lean proves a simultaneous half-integer shift bound for finite families of real vectors. It derives the difference criterion and the integer relation test for almost disjoint subseries from Theorem 1.
-
-The shift argument uses the explicit inequality card(I) times 3^d less than 2^d times 2^(d−t) and gives distance at least t/4. Theorem 1 for bounded integer weights, including convergence, is an input to the subseries results. Its graph construction, sieve and error estimates remain outside the proof.
+Lean proves the bounded integer criterion for primes and semiprimes, including prime squares. It proves both corollaries and checks why the quadratic-residue example falls outside the earlier criteria discussed in Section 1.
 
 ## Reproduction
 
