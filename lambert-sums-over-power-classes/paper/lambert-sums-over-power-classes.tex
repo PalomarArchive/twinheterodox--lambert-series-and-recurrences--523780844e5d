@@ -1,0 +1,1990 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,booktabs,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Linear independence of Lambert sums over power classes},
+ pdfsubject={Signed Lambert series and approximate invariance under prime powers}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\pr}{\mathcal P}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{16}{20}\selectfont\bfseries Linear independence of Lambert sums over power classes\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+\begin{abstract}
+Color the squarefree positive integers in any way and give \(uk^2\)
+the color of \(u\) when \(u\) is squarefree. For each color in use,
+sum \(1/(b^n-1)\) over the integers of that color. We prove that these
+sums, together with \(1\), are linearly independent over \(\Q\) for
+every integer \(b\ge2\). We extend this result to
+\(r\)-th powers for every integer \(r\ge1\), allowing changes to each
+original color set at \(X^{o(1)}\) positions through \(X\).
+For a nonempty union of whole classes we prove independence at
+the positive powers of \(b\) and determine when it persists upon
+including the powers of \(-b\). We also show how sparse changes
+can break every relation. If powers of two are deleted from the
+positive integers, the sums for the remaining set at all distinct
+powers of both bases, together with \(1\), are independent exactly
+when infinitely many powers of two are deleted and infinitely many
+are retained.
+Finally, suppose a bounded integer sequence \(a\) of infinite support
+gives a rational Lambert sum. We prove that, outside an arbitrarily
+small proportion of the primes \(p\in[Z,2Z]\), the equality
+\(a(p^r n)=a(n)\) fails at least \(Z^\delta\) times through
+\(n\le Z^C\) for suitable \(C,\delta>0\) and all large \(Z\).
+A longer search reduces the exceptional set to \(O(Z^{1-c})\)
+for some \(c>0\).
+\end{abstract}
+
+\section{Coloring the exponents}\label{sec:intro}
+
+Color \(2\) red and \(3\) blue. Color every other squarefree positive
+integer red or blue as you please. Extend the coloring by giving
+\(uk^2\) the color of its squarefree part \(u\). The two rows below show
+some of the forced colors. Sum over \emph{all} exponents of each color.
+\[
+ \begin{array}{c|rrrrr}
+ \text{red}&2&8&18&32&50\\
+ \text{blue}&3&12&27&48&75
+ \end{array}
+ \qquad
+ R=\sum_{n\ {\rm red}}\frac1{2^n-1},\qquad
+ B=\sum_{n\ {\rm blue}}\frac1{2^n-1}.
+\]
+Could \(R-B\) be rational? The choices at the other squarefree
+integers let us arrange cancellation in many ways. Knowing that \(R\), \(B\) and \(R+B\) are irrational would leave
+the question open. We prove that \(1,R,B\) are linearly independent
+over \(\Q\) for \emph{every} such coloring.
+Independence survives even if we recolor the powers of two
+afterwards (Corollary~\ref{cor:edits}).
+
+Throughout, \(b\ge2\) and \(r\ge1\) are integers and \(\N=\{1,2,\ldots\}\).
+For a bounded sequence \(a\) or a set \(A\), write
+\[
+       L_b(a)=\sum_{n\ge1}\frac{a(n)}{b^n-1},\qquad
+       L_b(A)=L_b(\ind_A)\quad(A\subseteq\N).
+\]
+An \(r\)-th power class consists of all \(uk^r\), \(k\ge1\), for one
+\(u\) divisible by no \(r\)-th power of a prime. Unique factorization
+partitions \(\N\) into these classes. For squares, \(12=3\cdot 2^2\)
+and \(18=2\cdot 3^2\) belong to different classes despite having the
+same prime divisors.
+
+\begin{theorem}\label{th:colors}
+If the sets \(A_i\) are nonempty, pairwise disjoint unions of
+\(r\)-th power classes, then \(1\) and all the \(L_b(A_i)\) are
+linearly independent over \(\Q\). One may leave any classes unused.
+\end{theorem}
+
+For overlapping unions, a finite rational combination of the sums is
+rational exactly when the corresponding combination of the indicators
+vanishes on every class. Indeed, partition the classes by their
+membership in the finitely many unions. We will prove both assertions
+using the following signed result.
+
+\begin{theorem}\label{th:exact}
+Let \(a\) be a bounded integer sequence, nonzero somewhere. Suppose
+that outside a finite set of primes, every prime \(p\) satisfies
+\begin{equation}\label{eq:period}
+                     a(p^r n)=a(n)\qquad(n\ge1).
+\end{equation}
+Then \(L_b(a)\) is irrational.
+\end{theorem}
+
+To deduce Theorem~\ref{th:colors}, clear denominators in a proposed
+relation. Each indicator satisfies~\eqref{eq:period} at every prime.
+Disjointness makes the resulting sequence nonzero as soon as any sum
+has nonzero coefficient.
+
+\subsection{How many failures of the identity?}
+
+For signs of either kind some restriction is essential. The M\"obius
+function gives
+\[
+              L_b(\mu)=\sum_{n\ge1} b^{-n}\sum_{d\mid n}\mu(d)=1/b .
+\]
+Our quantitative result describes a feature that \emph{every} rational
+example with infinite support must share. Put
+\[
+ E_a(p;Y)=\#\{n\le Y:a(p^r n)\ne a(n)\}.
+\]
+The cutoff applies to \(n\), so the larger argument can reach \(p^rY\).
+All logarithms are natural unless a base is indicated.
+
+\begin{theorem}\label{th:quant}
+Let \(a\) be a bounded integer sequence of infinite support with
+\(L_b(a)\in\Q\). In both bounds below \(p\) runs through primes in
+\([Z,2Z]\), and the bound holds for every sufficiently large \(Z\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=5pt]
+\item For every \(\eps>0\) there are \(C<\infty\) and \(\delta>0\)
+such that
+\begin{equation}\label{eq:poly}
+        \#\{p:E_a(p;Z^C)\le Z^\delta\}<\eps Z/\log Z .
+\end{equation}
+\item With \(c=1/(10^7rb)\),
+\begin{equation}\label{eq:few}
+        \#\{p:E_a(p;\exp((\log Z)^{126}))\le Z^c\}< Z^{1-c}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In (i) the search stops at a fixed power of the prime scale. We can
+make the exceptional proportion arbitrarily small by adjusting that
+power and the exponent \(\delta\). In (ii) a longer search gives a
+power saving in the number of exceptions. In particular the primes
+satisfying~\eqref{eq:period} have convergent reciprocal sum, by
+summing \(2^{-kc}\) over the intervals starting at \(Z=2^k\).
+Section~\ref{sec:apps} gives examples that use the two bounds in
+different ways.
+
+\subsection{Earlier results and the two proofs}
+
+Erd\H{o}s asked whether \(L_2(A)\) is irrational for every infinite
+\(A\subseteq\N\) \cite[p.~62, (iii)]{EG}, \cite{Bloom}. A single
+square class has finite reciprocal sum. For finitely many such classes
+the signed conclusion already follows from our earlier sparse theorem
+\cite[Theorem~1]{Sparse}. Arbitrary unions can have positive density.
+Luca and Tachiya
+\cite[Theorem~1.1]{LT}, \cite[Theorem~A]{LTR} treat nonzero periodic
+integer coefficients, including signs. Theorem~\ref{th:exact}
+recovers their conclusion for positive bases. For a period \(h\)
+take \(r=\varphi(h)\) and use Euler's theorem at \(p\nmid h\).
+Our colorings can be aperiodic.
+
+For \emph{nonnegative} coefficients our earlier variation theorem
+\cite[Theorem~1(ii)]{Variation} gives a stronger bound in a polynomial
+range. At each sufficiently large scale only a bounded number of
+primes are exceptional. This treats each color separately. Theorem~\ref{th:quant} allows cancellation
+between colors. Our reciprocal mass bound \cite[Theorem~1]{Mass} applies to signs
+but gives no obstruction when the support is all of \(\N\).
+For the opening difference even the absolute value of every
+coefficient is fixed.
+
+Section~\ref{sec:short} gives a self-contained proof of
+Theorem~\ref{th:exact} using elementary prime estimates. It explains
+how to keep one divisor sum nonzero through all possible choices of
+signs. Section~\ref{sec:apps} applies Theorems~\ref{th:exact}
+and~\ref{th:quant} to powers of the base. In particular, sparse changes can destroy a relation involving
+both signs, but cannot create one between previously independent
+sums (Corollary~\ref{cor:deletions}).
+
+For the quantitative theorem two difficulties arise. We may have to
+build an integer using primes from a restricted list, and even those
+primes may fail~\eqref{eq:period} on different inputs. We compare two
+integers chosen to make the errors agree, while the divisor sums we
+want to detect remain different. Sections~\ref{sec:reading}--\ref{sec:choice}
+explain the comparison. The estimates for choosing the integers use
+Dirichlet characters, the multiplicative large sieve and Jacobi sums.
+
+\section{One surviving divisor sum}\label{sec:short}
+
+For any bounded integer sequence \(a\) put \(F_a(y)=\sum_{d\mid y}a(d)\).
+Expanding each summand in a geometric series gives
+\[
+          L_b(a)=\sum_{y\ge1} b^{-y}F_a(y).
+\]
+Absolute convergence follows by comparison with the same expansion
+for the constant sequence \(\|a\|_\infty\). If \(L_b(a)\in\Q\), remove
+from its denominator all prime factors dividing \(b\), leaving \(q\).
+Then \((q,b)=1\), and for every sufficiently large integer \(w\)
+\begin{equation}\label{eq:read}
+               q\sum_{i\ge1} b^{-i} F_a(w+i)\in\Z .
+\end{equation}
+Indeed, multiply by \(qb^w\) and subtract the first \(w\) terms.
+We call the integer in~\eqref{eq:read} the \emph{reading} at \(w\).
+Following Erd\H{o}s \cite[pp.~63--64]{E48}, we will make a long stretch
+of terms in~\eqref{eq:read} integral and bound the rest. We need one
+exceptional term that we can recognize even when the signs are unknown.
+
+\subsection{One more choice of exponent}
+
+For squares in base two, fix every exponent of a divisor except that
+of a prime \(p\) satisfying~\eqref{eq:period}. As the remaining exponent
+increases, the coefficients repeat in pairs
+\[
+                         A,\ B,\ A,\ B,\ A,\ B,\ldots .
+\]
+If \(p^3\) exactly divides the argument, the four choices contribute
+an even sum. If \(p^4\) exactly divides it, the five choices contribute
+\(A\) modulo two. This extra copy lets us preserve a known value at
+one argument while making the terms at its neighbors integral.
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+Fix a prime \(\ell\mid b\). Divide \(a\) by the largest power of
+\(\ell\) dividing all its entries, and take the first \(t\) with
+\(\ell\nmid a(t)\). Then \(\ell\nmid F_a(t)\). Suppose the sum is
+rational and take \(q\) from~\eqref{eq:read} for the normalized sequence.
+Let \(D=r\ell\) in this section. Choose \(u\) coprime to \(t\) and
+to all exceptional primes in Theorem~\ref{th:exact}. At each \(p^k\)
+exactly dividing \(u\), the \(Dk+1\) choices of exponent in a divisor
+of \(n=tu^D\) give \(\ell k\) periods and one extra copy. Consequently
+\[
+             F_a(n)\equiv F_a(t)\pmod\ell,\qquad
+             \dist(qF_a(n)/b,\Z)\ge1/b .
+\]
+For \(2\le i\le J\) we want \(i\) fresh primes satisfying
+\eqref{eq:period}, each to exact exponent \(rb-1\) in \(n+i-1\).
+Each coordinate then gives \(b\) copies of a whole period. Grouping
+the divisors in all \(i\) coordinates gives \(b^i\mid F_a(n+i-1)\).
+
+\subsection*{Primes at the neighboring positions}
+We show that for each \(1\le h<J\) we have more than \(J^3\) choices
+of prime \(p>J^5\), of size \(J^{O_{t,D}(1)}\), with a simple nonzero
+root of \(tU^D+h\) modulo \(p\). The size bound will keep the final
+tail short. Put \(Y=J^{12}\) and
+\[
+                         G(y)=1+tD^D h^{D-1}y^D .
+\]
+Since \(t(Dhy)^D+h=hG(y)\), every prime dividing \(G(y)\)
+avoids \(tDh\) and gives the required root \(U=Dhy\). The log of \(\prod_{y=1}^Y G(y)\) is at least
+\(D\log(Y!)=(12D-o(1))Y\log J\). There are at most \(D\) roots of
+\(G\) modulo each prime power, by simple lifting. Summing over those
+powers, a prime contributes at most
+\[
+                DY\frac{\log p}{p-1}+O_{t,D}(\log J).
+\]
+By Mertens' estimate \cite[Theorem~2.15]{Petrow} the primes up to
+\(J^5\) account for at most \((5D+o(1))Y\log J\). Each larger prime
+contributes \(O_{t,D}(Y J^{-5}\log J)\), proving the claim.
+
+Choose the primes successively. For large \(J\) all avoid \(t\) and the
+fixed exceptions. Lift the root to \(p^{rb-1}\) and choose any lift
+other than the root modulo \(p^{rb}\). Also take \(u\equiv1\) modulo
+the primes of \(t\) and the exceptional primes. The Chinese remainder
+theorem gives one unit class modulo a product \(Q\) with
+\(\log Q\asymp J^2\log J\), with the fixed data understood.
+
+\subsection*{Bounding the tail}
+Choose \(u\) uniformly in this class in \((Q^2,2Q^2]\).
+Write \(\omega(y)\) for the number of distinct prime factors of \(y\)
+and \(\tau(y)\) for its number of divisors. With probability tending
+to one,
+\[
+                    \omega(n+i-1)\le\sqrt J
+                    \qquad(J<i\le J^4).
+\]
+Indeed, none of the primes just used for neighbors divides any of
+these integers, since the shifts differ by less than \(J^5\).
+The other primes dividing \(Q\) form a fixed set. If a bound fails,
+take the \(k=\lfloor\sqrt J/(20D)\rfloor\) smallest prime factors
+outside \(Q\), without repetition. There are at least \(\sqrt J/2\)
+available. By the geometric mean bound, their product \(s\) is at
+most \((Q^{3D})^{2k/\sqrt J}\le Q^{1/2}\). Each of at most \(D^k\)
+classes modulo \(s\) has probability at most \(2/s\). The probability
+of any failure is therefore at most
+\[
+           \frac{2J^4}{k!}
+              \left(D\sum_{p\le Q^{1/2}}\frac1p\right)^k=o(1),
+\]
+since \(\log\log Q=O(\log J)\).
+
+For a successful \(u\) the divisor counts in this range are at most
+\((1+3D\log_2 Q)^{\sqrt J}=b^{o(J)}\), even allowing repeated factors.
+Beyond \(J^4\) use \(\tau(n+i-1)\le n+i\) and \(\log n=O(J^2\log J)\).
+Thus in~\eqref{eq:read} with \(w=n-1\) the tail after \(J\) tends
+to zero. The first term stays at distance at least \(1/b\) from
+\(\Z\) and the next \(J-1\) terms are integers. This is impossible.
+\end{proof}
+
+\section{Changes of color and powers of the base}\label{sec:apps}
+
+\subsection{Two ways to relax the coloring rule}
+
+\begin{corollary}\label{cor:edits}
+Start with the sets in Theorem~\ref{th:colors}. For each \(i\) replace
+\(A_i\) by \(B_i\) with
+\[
+                \#((A_i\triangle B_i)\cap[1,X])\le X^{o(1)}.
+\]
+Then \(1\) and the \(L_b(B_i)\) remain linearly independent over \(\Q\).
+\end{corollary}
+
+\begin{proof}
+Take a nontrivial finite integer combination \(a\) of the new
+indicators. Before the changes the corresponding combination is
+nonzero on a whole class, which has \(\asymp X^{1/r}\) elements
+through \(X\). Thus \(a\) has infinite support. For any fixed \(C\),
+a failure through \(Z^C\) requires an edit at \(n\) or \(p^rn\).
+There are at most \(Z^{o(1)}\) edits through \((2Z)^r Z^C\) for the
+sets in the combination. This contradicts~\eqref{eq:poly} with
+\(\eps=1/2\) if the sum is rational, by the prime number theorem \cite{PNT}.
+\end{proof}
+
+Here \(X^{o(1)}\) as an upper bound means at most \(X^\alpha\)
+eventually for every \(\alpha>0\). For example, we may recolor all integers
+\(\lfloor\exp((\log k)^2)\rfloor\), \(k\ge2\). This list has
+\(\exp((1+o(1))\sqrt{\log X})\) members through \(X\). At the much
+larger cutoff in~\eqref{eq:few} the list already has more than \(Z^c\)
+members, so a direct count of edits there would be too expensive.
+
+Alternatively, keep the rule only at a thin set of primes.
+For each sufficiently large \(k\) choose any
+\(\lceil 2^{k(1-c)}\rceil\) primes from \([2^k,2^{k+1}]\), which is
+possible by the prime number theorem. Call the union \(P\).
+Color the integers that are divisible by no \(p^r\) with \(p\in P\)
+arbitrarily, then extend the coloring by removing such powers.
+At each \(p\in P\) the rule~\eqref{eq:period} holds exactly. Every
+color in use occurs infinitely often. By~\eqref{eq:few} the color
+sums and \(1\) are linearly independent, even though
+\(\sum_{p\in P}1/p<\infty\). The other primes impose no constraints.
+For example, with \(r=1\) the color of \(n\) is determined by what
+remains when we strip from \(n\) all its prime factors in \(P\).
+
+\subsection{The same selection at different bases}
+
+Put \(L_j=L_{b^j}(A)\) for a fixed infinite set \(A\), and write
+\(a=\ind_A\). The following gives a test for all finite rational
+relations among \(1,L_1,L_2,\ldots\).
+
+\begin{corollary}\label{cor:dilate}
+Suppose that at least one of the following holds along an unbounded
+sequence of scales, with \(r\) fixed in the first two conditions.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt]
+\item For some \(\eps>0\), at least \(\eps Z/\log Z\) primes in
+\([Z,2Z]\) have \(E_a(p;Z^{C(Z)})\le Z^{o(1)}\), where \(C(Z)\to\infty\).
+\item At least \(Z^{1-c}\) primes \(p\in[Z,2Z]\) have
+\(E_a(p;\exp((\log Z)^{126}))=o(Z^c)\), with \(c\) as in
+Theorem~\ref{th:quant}. Both error bounds are uniform over the primes
+in question.
+\item At most \(X^{o(1)}\) distinct primes divide the members of
+\(A\cap[1,X]\).
+\end{enumerate}
+For finitely supported rational coefficients \(c_j\),
+\begin{equation}\label{eq:rel}
+ \sum_{j}c_j L_j\in\Q\quad\Longleftrightarrow\quad
+ h(n):=\sum_{j\mid n} c_j a(n/j)=0
+                        \quad\text{for all sufficiently large }n.
+\end{equation}
+If infinitely many primes divide members of \(A\), then
+\(1,L_1,L_2,\ldots\) are linearly independent over \(\Q\).
+\end{corollary}
+
+\begin{proof}
+Clear denominators. The combination equals \(L_b(h)\) by grouping
+the exponents, so finite support suffices. Suppose \(h\) has infinite
+support. For \(p\) larger than every index used,
+\[
+ h(p^r n)-h(n)=\sum_{j\mid n}c_j\big(a(p^rn/j)-a(n/j)\big).
+\]
+Thus \(E_h(p;Y)\le|\supp c| E_a(p;Y)\). In (a) or (b) the respective
+bound in Theorem~\ref{th:quant} precludes rationality. In (c) only
+the fixed prime factors of the indices \(j\) can enlarge the prime
+list. Lemma~\ref{lem:support} below rules out this case.
+
+Finally suppose \(c\ne0\) and \(h\) has finite support. Collect all
+prime factors of the members of \(\supp c\) and \(\supp h\) in a finite
+set \(S\). If some member of \(A\) has part \(v>1\) outside \(S\),
+let \(u\) be the least member with this same part, and \(j\) the least
+index with \(c_j\ne0\). Then \(h(ju)=c_j\). Every larger index would
+require a smaller member of \(A\) with the same part \(v\).
+But \(ju\) has a prime factor outside \(S\), a contradiction.
+\end{proof}
+
+For a nonempty union of whole power classes this independence already
+follows from Theorem~\ref{th:exact}. If \(j\) is the first index with
+\(c_j\ne0\) and \(u=\min A\), then \(h(ju)=c_j\). Also
+\(h(p^r n)=h(n)\) for all primes \(p\) larger than the indices used.
+Thus \(L_b(h)\) is irrational after clearing denominators.
+For comparison, \(A=\{1,2,4,8,\ldots\}\) gives \(L_1-L_2=1/(b-1)\).
+Our earlier result \cite[Section~2]{Mass} gives the same test
+\eqref{eq:rel} if \(\sum_{n\le X,\,n\in A}1/n=o(\log\log X/\log\log\log X)\)
+along a sequence of cutoffs. The symmetry conditions here also apply
+to sets with positive density.
+
+\subsection{What changes for negative bases?}\label{sec:negative}
+
+We use the same definition of \(L\) for negative bases.
+Let \(S\) be the set of positive integers representable as a sum
+of two squares. An integer belongs to \(S\) precisely when every
+prime congruent to \(3\) modulo \(4\) occurs to even exponent.
+Thus \(S\) is an infinite union of whole square classes.
+
+Duverney and Tachiya \cite[Example~1.2]{DT} proved
+independence of \(1\) and the sums \(L_{q^j}(S)\), \(j\ge1\),
+for each fixed integer \(|q|>1\). Their result also includes higher
+powers of the exponents in \(S\).
+
+Can we combine the two choices \(q=b\) and \(q=-b\)? For any set
+\(A\) put
+\[
+ R_b(A)=L_{-b}(A)+L_b(A)-4L_{b^2}(A)+2L_{b^4}(A).
+\]
+Suppose that for every \(n\), \(n\in A\) if and only if \(2n\in A\).
+In \(L_{-b}(A)+L_b(A)\) the even members \(2A\) contribute
+\(2L_{b^2}(A)\), and the odd members \(A\setminus 2A\) contribute
+\(2L_{b^2}(A)-2L_{b^4}(A)\). Hence \(R_b(A)=0\). This applies to
+both \(S\) and \(\N\). The relation uses both \(b\) and \(-b\),
+which no single choice of \(q\) includes.
+
+Taking just the first member of each square class gives the
+squarefree integers. For those exponents Duverney and Tachiya
+\cite[Example~1.1]{DT} proved independence at positive powers of two.
+Krisman treated positive powers of even \(b\) \cite[Theorem~C]{Keven}
+and the combined family at odd \(b\) \cite[Theorem~1.1]{Kodd}.
+
+Return to a nonempty union \(A\) of whole \(r\)-th power classes.
+Only the odd powers of \(-b\) add new bases.
+
+For \(r=2\) let \(O\) and \(E\) be the sets of odd \(t\) for which
+\(t\in A\) and \(2t\in A\), respectively. Then
+\begin{equation}\label{eq:both}
+       1,\quad L_{b^j}(A)\quad(j\ge1),\quad
+       L_{-b^j}(A)\quad(j\ge1\text{ odd})
+\end{equation}
+are linearly independent precisely when \(O\) and \(E\) are both
+nonempty and different. For instance the class of \(1\) alone
+gives dependence, whereas the union of the classes of \(1\) and
+\(6\) gives independence. In the latter example \(O\) consists of
+odd squares and \(E\) of three times odd squares.
+
+\begin{corollary}\label{cor:both}
+For general \(r\) and each odd \(t\), write
+\[
+                  P_t(z)=\sum_{i=0}^{r-1}\ind_A(2^i t)z^i .
+\]
+The family~\eqref{eq:both} is dependent over \(\Q\) exactly in the
+following cases.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt]
+\item \(A\) has no odd member.
+\item Every nonzero \(P_t\) is the same polynomial \(P\), and
+\(P\) divides \(1-z^r\) in \(\Q[z]\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Use the ring of complex functions on odd positive integers with
+Dirichlet convolution \((f*g)(t)=\sum_{d\mid t}f(d)g(t/d)\).
+It has no zero divisors. Indeed at the product of the first nonzero
+indices only that pair contributes. Identify scalars with functions
+supported at \(1\).
+
+Record the power of two in an index by \(z\), and its odd part by
+the argument in this ring. Thus \(\ind_A\) is represented by the
+formal series \(F(z)\) whose coefficient at \(z^i\) is the function
+\(t\mapsto\ind_A(2^i t)\). Since the coefficients repeat every \(r\)
+steps, \(F=\mathcal P(z)/(1-z^r)\), where \(\mathcal P\) has
+components \(P_t\). Put \(O=\mathcal P(0)\), now the indicator
+of the odd members.
+
+Multiplying an index by \(2^i d\), \(d\) odd, acts by multiplication
+by \(z^i\) times the point mass at \(d\). Thus a combination at the
+positive powers acts by a polynomial \(C(z)\) with finitely supported
+rational coefficients in the ring. For the negative bases only
+odd \(j\) occur, so their multiplier \(D\) is constant in \(z\).
+At odd exponents the identity
+\[
+                    \frac1{-x-1}=-\frac1{x-1}+\frac2{x^2-1}
+\]
+replaces \(O\) by \(-O+2zO\), while even exponents are unchanged.
+Thus the grouped coefficients of the combination are represented by
+\[
+                 H=(C+D)F-2(1-z)D O.
+\]
+The resulting sequence is bounded and satisfies~\eqref{eq:period}
+at every odd prime avoiding the finitely many multipliers.
+Indeed multiplication by such a \(p^r\) preserves parity, divisibility
+by each multiplier and membership of the quotient in \(A\).
+By Theorem~\ref{th:exact}, after clearing denominators the combination
+is rational precisely when that sequence vanishes identically. Thus
+a dependence is equivalent to
+\begin{equation}\label{eq:neg}
+           (C(z)+D)\mathcal P(z)=2(1-z)(1-z^r)D O
+\end{equation}
+with \(C,D\) not both zero.
+
+Here \(C\) records the positive-base coefficients and \(D\) the
+negative-base coefficients, so every such choice is allowed.
+If \(O=0\) the signs of the bases make no difference. Otherwise
+\(D\ne0\) in any relation. Over the fraction field of our ring,
+\(\mathcal P(z)/O\) has constant term one and divides
+\((1-z)(1-z^r)\). This last polynomial splits already over \(\mathbb C\).
+Consequently the normalized divisor is a scalar polynomial \(P(z)\),
+a product of factors \(1-\zeta z\) with \(\zeta^r=1\). The identity
+\(\mathcal P=O P\) gives \(P_t=P\) when \(t\in A\) and zero otherwise.
+In particular \(P\) has zero-one coefficients, so \(P(1)>0\).
+It therefore divides \(1-z^r\) over \(\Q\). Conversely in (ii)
+\(P(0)=1\), so choose \(D=1\) and
+\(C(z)=2(1-z)(1-z^r)/P(z)-1\) in~\eqref{eq:neg}.
+For squares the only such \(P\) are \(1\) and \(1+z\), proving
+the stated test. In particular for \(A=\{k^2:k\ge1\}\) the choice
+\(P=1\) gives
+\[
+ L_{-b}(A)+L_b(A)-2L_{b^2}(A)-2L_{b^4}(A)+2L_{b^8}(A)=0.
+\]
+\end{proof}
+
+
+\subsection{Deleting powers of two}\label{sec:delete}
+
+Start with all positive integers and delete any selection of the
+powers of two. The remaining set \(A\) always has density one.
+The positive powers of \(b\) always give independent sums together
+with \(1\). When we include the negative bases we obtain
+\[
+ \text{\eqref{eq:both} is independent}
+ \quad\Longleftrightarrow\quad
+ \begin{gathered}
+   \text{infinitely many powers of two are deleted}\\[-1pt]
+   \text{and infinitely many are retained.}
+ \end{gathered}
+\]
+For example, deleting \(2^{k^2}\) for all \(k\ge1\) gives
+independence. Deleting \(2^k\) for all \(k\ge1\) gives dependence.
+
+Here is the general principle. A number with odd part \(t\) has
+the form \(2^i t\), \(i\ge0\). We can change membership along
+several such sequences at once.
+
+\begin{corollary}\label{cor:deletions}
+Let \(A_0\) be a nonempty union of \(r\)-th power classes and
+suppose \(\#((A\triangle A_0)\cap[1,X])\le X^{o(1)}\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=3pt]
+\item The sums at the positive powers of \(b\), together with \(1\),
+remain independent. If the family~\eqref{eq:both} for \(A_0\) is
+independent, it remains independent for \(A\).
+\item Suppose \(A_0=\{k^r:k\ge1\}\) and the changes involve only
+finitely many distinct odd parts. Then the family~\eqref{eq:both} for \(A\)
+is independent exactly when
+\[
+                 \ind_A(2^r n)\ne\ind_A(n)
+                     \quad\text{for infinitely many } n.
+\]
+\end{enumerate}
+\end{corollary}
+
+Taking \(r=1\) and odd part \(1\) proves the assertion above,
+since a binary sequence changes infinitely often exactly when both
+digits recur infinitely often. For \(r=2\), start with the squares
+and add any selection of \(6\cdot4^k\), \(k\ge1\). Independence
+holds exactly when infinitely many are added and infinitely many
+omitted. Thus adding just \(6\cdot4^{k^2}\), \(k\ge1\), breaks all
+relations, with only \(O(\sqrt{\log X})\) additions through \(X\).
+
+\begin{proof}
+Use the multipliers \(C,D\) from Section~\ref{sec:negative}, clearing
+denominators. Write \(H_0,H\) for the grouped coefficients before and
+after the changes. We first show that if \(L_b(H)\) is rational, then
+\[
+                    H\text{ has finite support},\qquad H_0=0.
+\]
+Indeed, the changes to the grouped coefficients lie in finitely many
+fixed dilates of \(A\triangle A_0\). At all sufficiently large primes
+\(p\), \(H_0(p^r n)=H_0(n)\). For every fixed \(K\) and
+\(Z\le p\le2Z\), counting the changes through \((2Z)^r Z^K\)
+therefore gives \(E_H(p;Z^K)\le Z^{o(1)}\) uniformly. If \(H\)
+had infinite support this would contradict Theorem~\ref{th:quant}(i)
+with \(\eps=1/2\) and the prime number theorem. Any nonzero value
+of \(H_0\) at \(n_0\) recurs at \(n_0 u^r\) for every \(u\)
+coprime to a fixed product of primes. That gives \(\gg X^{1/r}\)
+nonzero terms through \(X\), too many to disappear. Thus every
+relation for \(A\) would already hold for \(A_0\) with the same
+multipliers \(C,D\), possibly with a different constant term.
+This proves (i).
+
+For (ii), a perfect \(r\)-th power has exponent of two divisible
+by \(r\). Thus every nonzero \(P_t\) for \(A_0\) is \(1\), and
+\(H_0=0\) in~\eqref{eq:neg} gives
+\[
+                       C+D=2(1-z)(1-z^r)D.
+\]
+In a nontrivial relation \(D\ne0\). Write \(F_A\) for the series
+of the new indicator as in Section~\ref{sec:negative}. Substitution
+gives
+\[
+ H=2D(1-z)\big((1-z^r)F_A-F_A(0)\big)
+   =2D(1-z)\sum_{i\ge1} g_i z^i,
+\]
+where, for odd \(t\),
+\[
+              g_i(t)=\ind_A(2^i t)-\ind_A(2^{i-r}t),
+\]
+with the second term zero for \(i<r\). Each \(g_i\) vanishes
+outside the fixed finite list of odd parts, since the two terms
+agree for the original powers.
+
+If \(H\) has finite support, then \(D(g_i-g_{i-1})=0\) for all
+large \(i\). There are no zero divisors, so the functions \(g_i\)
+are eventually constant in \(i\). That constant must be zero, since
+a nonzero difference at a fixed \(t\) would make the indicator
+unbounded by iteration in steps of \(r\). Only finitely many levels
+\(i\) can now contain a difference, and at each such level only the
+finitely many edited odd parts can contribute. Hence the indicators
+in (ii) agree eventually. Conversely, eventual agreement makes
+all but finitely many \(g_i\) zero. Take \(D=1\) and
+\(C=2(1-z)(1-z^r)-1\). Then \(H\) has finite support, and the
+rational number \(L_b(H)\) supplies a relation with \(1\).
+\end{proof}
+
+\paragraph{Why the odd parts matter.}
+Take \(r=1\) and delete \(3^k\) for every \(k\ge0\) from \(\N\),
+leaving \(A\). There are only \(O(\log X)\) deletions through \(X\).
+Yet each \(3^k\) is absent and \(2\cdot3^k\) is present. All these
+differences occur at level \(1\), with distinct odd parts.
+
+A relation survives. Starting from \(R_b(\N)=0\), deleting an odd
+exponent \(n\) adds \(2/(b^{2n}-1)-2/(b^{4n}-1)\) to \(R_b\).
+Replacing \(b\) by \(b^3\) sends the contribution at \(3^k\) to
+the one at \(3^{k+1}\). Subtraction leaves just the term for \(n=1\),
+giving
+\[
+ R_b(A)-R_{b^3}(A)=\frac{2}{b^2-1}-\frac{2}{b^4-1}.
+\]
+Since the right side is rational, the family~\eqref{eq:both} is dependent.
+
+\section{A sieve with a relative error}\label{sec:sieve}
+
+We now prove Theorem~\ref{th:quant}. Return to \(b\ge2\) and
+suppose the Lambert sum is rational. In Section~\ref{sec:short} we
+could rely on \(a(p^r n)=a(n)\) at every input for each prime we
+used. Now each available prime can have its own list of failures.
+Even a single failure can spoil the count of complete periods in a
+divisor sum.
+
+Section~\ref{sec:common} will replace \(a\), over the range we need,
+by one sequence \(G\) with exact symmetries at many of the primes.
+The price is a short list of inputs \(e\) where \(G(e)\ne a(e)\).
+Rationality gives integral readings~\eqref{eq:read} for \(a\) alone.
+How can we use the symmetries of \(G\) in those readings?
+
+Consider one changed input, say \(9\). Its contribution to
+\(F_a(y)-F_G(y)\) is \(a(9)-G(9)\) whenever \(9\mid y\), and
+zero otherwise. Start two readings at integers congruent modulo
+\(9\). At every position this contribution is the same in both
+readings and disappears on subtraction. Yet the two integers can
+have different prime factorizations. We will exploit that freedom
+to make the two divisor sums for \(G\) disagree at one chosen
+position. For each changed input we need matching divisibility
+only in the initial parts of the readings. We will arrange this
+by congruences for small inputs and by making larger ones divide
+neither argument.
+
+Two estimates make this comparison possible. First, we need enough
+nonzero coefficients to find one outside the list of changes.
+Second, we must keep the tails of both readings small despite the
+congruences. For both tasks we sieve out small prime factors at
+nearby positions. In Section~\ref{sec:support} we sieve ordinary
+integers on a progression. In Section~\ref{sec:divisors} we sieve
+products of primes in a prescribed residue class. The probability
+of surviving can be smaller than any fixed negative power of
+\(\log Z\), so we need errors small relative to that probability.
+
+\subsection{Inclusion and exclusion in blocks}
+
+At each of finitely many primes \(s\) let a hit mean membership in a
+specified set of residues. The local space is either all residues or
+the group of units. In the model, choose residues uniformly and
+independently at different primes. The actual residues will all come
+from one integer. Write \(\theta_s\le1/2\) for the
+chance of a hit and \(V=\prod_s(1-\theta_s)\) for the probability of
+none. Split the primes into blocks indexed by \(h\ge1\).
+Write \(R_h\) for the number of hits in block \(h\),
+\(\mu_h=\sum_{s\text{ in }h}\theta_s\) and \(V_h\) for its survival
+probability. Take even integers
+\(L_h\ge 100(\mu_h+h)\). In a single block put
+\[
+    U_h=\sum_{e=0}^{L_h}(-1)^e\binom{R_h}{e},\qquad
+    W_h=\binom{R_h}{L_h}.
+\]
+For the indicator \(I\) of no hits, Bonferroni's inequalities give
+\begin{equation}\label{eq:bon}
+      U-\sum_h W_h\prod_{g\ne h}U_g\ \le I\le\
+      U=\prod_h U_h.
+\end{equation}
+Indeed \(0\le U_h-\ind_{R_h=0}\le W_h\), and we can replace the
+factors one at a time. In particular a possibly negative lower
+bound for a block never needs to be multiplied by another such bound.
+
+\begin{lemma}\label{lem:bon}
+Both bounding polynomials in~\eqref{eq:bon} have model means between
+\(0.98V\) and \(1.02V\). Each monomial uses at most \(L_h\) primes
+of block \(h\). In the unit model suppose further that at most
+\(s^{1/4}\) residues give hits at \(s\), and all primes used are
+sufficiently large. In the expansion in multiplicative characters,
+the coefficient of each nonprincipal character of conductor \(f\)
+has absolute value at most
+\begin{equation}\label{eq:relative}
+                             C_* V f^{-1/2}
+\end{equation}
+for an absolute \(C_*\). All assertions hold after deleting any
+primes, using the new survival probability and the same \(L_h\).
+\end{lemma}
+
+\begin{proof}
+Independence gives \(\E W_h\le\mu_h^{L_h}/L_h!\le V_h e^{-3L_h}\)
+since \(V_h\ge e^{-2\mu_h}\). This proves the assertions on means by
+summing the relative errors. The binomial coefficients expand as sums
+of products of distinct hit indicators.
+
+Fourier coefficients use normalized counting measure. On a product
+of unit groups a character is a product of local characters. Its
+conductor is the product of the primes where it is nonprincipal. Consider a
+character nontrivial at the primes in \(S\) of one block, with
+\(a=|S|\) and \(L=L_h\). A contributing monomial must include all
+these primes, so \(a>L\) gives zero. Each required prime contributes
+a local coefficient of size at most \(\theta_s\).
+For \(U_h\) the remaining factor, up to sign, is the mean of the
+alternating sum through \(L-a\) on the other primes. For \(W_h\)
+it is just the mean of the term at \(L-a\).
+When \(a\le L/2\), the same factorial estimate shows that these two
+means in absolute value are at most \(2\) and \(1\) times the
+survival probability on the other primes, respectively.
+When \(a>L/2\), the sum of all absolute means is at most \(e^{\mu_h}\)
+for either polynomial. Dividing by \(V_h\) costs at most
+\(e^{3\mu_h}\le 2^a\) in this latter bound.
+
+Thus in an active block (\(a>0\)) either coefficient divided by
+\(V_h\) is bounded by \(\prod_{s\in S} 4\theta_s\). Inactive blocks
+contribute the model means already estimated. In the lower polynomial
+the subtraction costs at most one more term per active block, apart
+from the summable inactive errors. Absorb this factor into a fixed
+constant per active prime. Since \(\theta_s\le 2s^{-3/4}\) and \(f\)
+is the product of the active primes, this proves~\eqref{eq:relative}.
+Deleting primes only decreases the hit means.
+\end{proof}
+
+\subsection{How far to sieve at each position}\label{sec:depth}
+
+We adapt the simultaneous sieve from our earlier
+work \cite[Section~6, Lemma~3]{Pairs}, \cite[Section~6]{Three},
+\cite[Section~3]{Variation}. The relative character bound
+\eqref{eq:relative} lets us use these cutoffs also for products of
+primes drawn from a restricted list. Let the large parameter be \(X\),
+let \(K=\lceil(\log\log X)^2\rceil\), and suppose each position
+\(i=1,\ldots,K\) supplies at most \(R\) residues per prime, with
+\(R\ge1\) fixed. At position \(i\) use only primes up to
+\[
+                 z_i=X^{\gamma/(i+1)^4},\qquad
+                 \gamma=\gamma_0/R
+\]
+with an absolute \(\gamma_0>0\) sufficiently small. We can impose
+lower cutoffs and omit primes. Take the union of the hits at each
+prime. Put primes in \((z_{h+1},z_h]\) in block \(h<K\) and those
+through \(z_K\) in the last block. A prime in block \(h\) sees at
+most \(Rh\) residues. By Mertens' estimate, \(\mu_h\ll R(h+1)\)
+except that the last bound has an extra \(1+\log\log X\).
+Choose the orders \(L_h\) by rounding sufficiently large absolute
+multiples of these bounds up to even integers. Every monomial then
+has squarefree modulus at most
+\begin{equation}\label{eq:level}
+        \prod_{h\le K} z_h^{L_h}\le X^{1/12},\qquad
+        \log(1/V)\ll R(1+\log\log X)^4 .
+\end{equation}
+Indeed the exponent costs \(O(\gamma_0\sum_h(h+1)^{-3})\) plus
+\(O(\gamma_0(1+\log\log X)/K^3)\). We can thus protect a fixed
+initial interval up to a power of \(X\) and still sieve the later
+positions enough to control a geometrically weighted tail.
+
+\section{Finding a coefficient that the errors cannot hide}\label{sec:support}
+
+Let \(a\) satisfy the hypotheses of Theorem~\ref{th:quant}. Fix
+\(m\ge1\) with \(b^m>\|a\|_\infty\), and take \(q\) as in~\eqref{eq:read}.
+Our later construction will have to discard a growing list of inputs
+where the coefficient may have changed. A single fixed nonzero
+coefficient could always be on that list.
+
+\begin{lemma}\label{lem:support}
+There are \(\eta>0\) and \(C_a<\infty\) such that, for every
+sufficiently large \(X\), the support of \(a\) through \(X\) contains
+at least \(X^\eta\) integers of the form \(dP_1\cdots P_l\), where
+\(d\le C_a\), \(1\le l\le C_a\) and the \(P_i>X^\eta\) are distinct
+primes. The prime lists can be taken pairwise disjoint.
+\end{lemma}
+
+\subsection{Two prescriptions at one prime}
+
+Ringer \cite[Appendix~F.11.1, p.~134]{Ringer} changes a single
+prime coordinate so that the central divisor set loses one power
+of that prime while the nearby divisor sets stay fixed. In our
+earlier work \cite[Section~3.2]{Mass} we applied this shift at a
+record prime power to isolate a single signed coefficient.
+Here we repeat the construction while excluding previously used
+primes to obtain many witnesses with disjoint lists of large prime
+factors. The restricted divisor sums go back to Erd\H{o}s
+\cite[pp.~222--223]{E68}. We use the averaging method of
+Cook \cite[Appendix~A]{Cook} to pass to ordinary integers.
+
+Read the support in increasing order. Take a member \(t_0\) whose
+largest prime power \(P=p^\alpha\) exceeds all prime powers dividing
+earlier members. Such records are unbounded since an integer with
+all prime powers at most \(P\) divides \(\operatorname{lcm}(1,\ldots,P)\).
+In particular \(\log t_0=O(P)\) by Chebyshev's bound. Only \(t_0\)
+among its supporting divisors contains \(P\), so
+\[
+                    F_a(t_0)-F_a(t_0/p)=a(t_0).
+\]
+Use Ringer's shift \(A=p^{\alpha-1}\lfloor p/2\rfloor\), so
+\(P/3\le A\le P/2\).
+For \(s=i-m\), \(i\ge1\), put
+\[
+       d_s=t_0+s,\qquad
+       d'_s=(t_0+s)p^{v_p(A+s)-v_p(t_0+s)} .
+\]
+Here \(v_p\) denotes the exponent of \(p\). These targets are positive
+for large \(P\). At zero they give \(t_0,t_0/p\). For \(0<|s|<P/3\)
+they coincide. Indeed the two inputs agree modulo \(p^{\alpha-1}\)
+and neither is divisible by \(P\).
+
+Both targets divide \((t_0+s)(A+s)\). Up to \(s=P^2\) this product has
+logarithm \(O(P)\), so \(\tau(d_s)+\tau(d'_s)=\exp(o(P))\) uniformly,
+by \(\tau(n)\ll_\epsilon n^\epsilon\) for every \(\epsilon>0\).
+Beyond \(P^2\) the product itself suffices as a bound for either
+divisor count. The weighted contribution from \(s\ge P/3\) is
+therefore \(o(1)\) as \(P\to\infty\). Fix a record so large that
+\begin{equation}\label{eq:fixed}
+ \dist\left(q\sum_{i\ge1} b^{-i}
+          \big(F_a(d_{i-m})-F_a(d'_{i-m})\big),\Z\right)
+                         \ge \tfrac12 b^{-m}.
+\end{equation}
+The isolated term is \(qa(t_0)/b^m\), which has distance at least
+\(b^{-m}\) from \(\Z\).
+
+The point of~\eqref{eq:fixed} is that the prescribed divisors alone
+give a nonintegral difference. Two actual readings must have integral
+difference. If we realize these prescriptions at the small primes
+and control the tails, some additional divisor with nonzero
+coefficient must therefore occur. We will force it to contain a
+new large prime.
+
+\subsection{Realizing the prescriptions}
+
+Fix a large \(J_0>t_0+A+m\), to be chosen before \(X\).
+Let \(W\) contain all primes through \((J_0+1)^4\) and no others.
+Give each a sufficiently high exponent to exceed its valuation in
+every \(t_0+s,A+s\) through position \(J_0\). Choose \(n\) uniformly
+in \((X/4,X/2]\) in the class \(t_0\bmod W\). For a second choice
+\(n'\) replace only the component at \(p\) by \(A\). At positions
+\(i\le J_0\) the entire part of \(n+s\) supported on primes of \(W\)
+is \(d_s\), and similarly \(d'_s\) for \(n'\).
+
+Use Section~\ref{sec:depth} with \(R=1\) on each progression
+separately. For \(i\le K\) exclude \(n+i-m\equiv0\bmod \ell\) at
+primes \(\ell\nmid W\) with \((i+1)^4<\ell\le z_i\). The local space
+uses all residues. There are at most \(\ell^{1/4}\) hits per prime.
+Survival has probability at least \(V/2\). To see the error explicitly,
+group the monomials in~\eqref{eq:bon} by modulus \(l\le X^{1/12}\).
+There are at most \(l\) residue classes for each modulus and each
+monomial occurs at most \(K+1\) times. Counting one class on the
+progression costs \(O(W/X)\) beyond its model probability \(1/l\).
+The total error is \(O((K+1)WX^{-5/6})=o(V)\).
+
+We need a divisor estimate uniform as \(J_0\) grows. At position
+\(i\le\sqrt X\) put \(y=n+i-m\), \(g=(y,W)\), constant on the
+progression. If \(d\mid y/g\) then \((d,W/g)=1\). In this case the
+divisibility fixes one class of the progression parameter modulo
+\(d\). Drop sieve primes dividing \(d\) and apply the upper bound in
+\eqref{eq:bon}. The same counting error works because the remaining
+moduli are coprime to \(d\). After conditioning on survival we obtain
+\begin{equation}\label{eq:free}
+        \Prob\big(\{d\mid y/g\}\mid\text{survival}\big)
+             \ll 2^{\omega(d)}/d+O_W(X^{-3/4}).
+\end{equation}
+Each deleted prime costs at most two in model probability, and
+\(V^{-1}=X^{o(1)}\). The implied constant on the first term is absolute.
+
+For \(J_0<i\le K\) any prime factor of \(y/g\) is at most \((i+1)^4\)
+or exceeds \(z_i\). For \(K<i\le\sqrt X\) allow all primes.
+Use \(\tau(y)\le2\tau(g)\sum_{d\mid y/g,\ d\le\sqrt X}1\) in
+\eqref{eq:free}. The errors sum to \(o(1)\) before multiplication by
+\(2\tau(g)\). The main sum is bounded by
+\(\prod_{\ell\ {\rm allowed},\,\ell\le X}(1+2/(\ell-1))\).
+Mertens' estimate gives, for an absolute \(C_1\),
+\[
+ \E(\tau(y)\mid\text{survival})\ll \tau(g)
+ \begin{cases}
+      (i+1)^{C_1}& J_0<i\le K,\\
+      (\log X)^{C_1}& K<i\le\sqrt X .
+ \end{cases}
+\]
+In the first line the large allowed primes cost a power of
+\(\log X/\log z_i=(i+1)^4/\gamma\). For either progression \(g\)
+divides \((t_0+s)(A+s)\). Thus the expected absolute tail of
+\eqref{eq:read} after \(J_0\) can be made arbitrarily small by first
+choosing \(J_0\) large and then \(X\) large. Indeed \(\tau(g)\)
+is at most quadratic in \(i\) with the record fixed,
+\(b^{-K}\) beats every power of \(\log X\), and beyond \(\sqrt X\)
+we use \(\tau(y)\le X+i\).
+
+\subsection{Forcing a new prime}
+
+Through \(J_0\) all factors outside \(W\) exceed \(X^\rho\), where
+\(\rho=\gamma/(J_0+1)^4\). We may avoid any given list of at most
+\(X^{\rho/2}\) such primes and require the outside part to be
+squarefree. Before sieving, the cost by progression counting is
+\[
+  O_{J_0,W}\left(
+      X^{\rho/2}(X^{-\rho}+X^{-1})
+      +\sum_{X^\rho<\ell\le\sqrt X}(\ell^{-2}+X^{-1})\right)=o(V).
+\]
+Here \(\ell\) ranges over primes. Take \(J_0\) so large that the
+omitted tail in~\eqref{eq:fixed} is below \(b^{-m}/8\) in absolute
+value and that the two actual tails together have expected absolute
+size below \(b^{-m}/16\) for large \(X\). We can choose both survivors
+avoiding the list with total absolute tail below \(b^{-m}/4\).
+
+If no supporting divisor through \(J_0\) used an outside prime, the
+difference of the two integer tests~\eqref{eq:read} would be within
+\(3b^{-m}/8\) of the number in~\eqref{eq:fixed}. So some supporting
+divisor uses at least one new prime. Its part on \(W\) is bounded
+independently of \(X\), and it uses at most \(1/\rho\) other factors.
+Add them to the list and repeat. Taking \(\eta=\rho/4\) proves
+Lemma~\ref{lem:support}.
+
+\section{Comparing two readings}\label{sec:reading}
+
+We now describe the arithmetic construction before estimating the
+probability of realizing it. Keep \(a,b,r,m,q\) as in
+Section~\ref{sec:support} and put \(D=rb^m\) for the rest of the
+proof. In particular \(D\) is independent of the scale and of the
+coefficient we will detect.
+
+\subsection{Making the exceptional inputs common}\label{sec:common}
+
+Suppose many primes \(p\in[Z,2Z]\) have \(E_a(p;Y)\le Z^\sigma\).
+Call their set \(\pr_0\). We will specify the scales in
+Section~\ref{sec:choice}. For each \(p\) mark the primes in \(\pr_0\)
+dividing at least one of its exceptional inputs. This marks at most
+\(Z^\sigma\log_Z Y\) primes per row. By averaging, some
+\(\rho\in\pr_0\) is marked in at most that many rows. Put
+\begin{equation}\label{eq:correction}
+ G(n)=a(\rho^r n),\qquad Y_0=Y/(2Z)^r,\qquad
+ \mathcal E=\{e\le Y_0:G(e)\ne a(e)\}.
+\end{equation}
+Then \(|\mathcal E|\le Z^\sigma\). Delete the marked rows for \(\rho\).
+For every remaining \(p\) we have
+\begin{equation}\label{eq:G}
+                  G(p^r n)=G(n)\qquad(n\le Y_0),
+\end{equation}
+since \(\rho^r n\le Y\) was never exceptional for \(p\).
+
+Thus a single modified sequence has exact symmetries and a single
+error set. We have no rationality statement for \(L_b(G)\).
+What we have instead, for \(y_+,y_-\le Y_0\), is
+\begin{equation}\label{eq:agree}
+ F_a(y_+)-F_a(y_-)=F_G(y_+)-F_G(y_-)
+ \quad\text{if}\quad
+ \ind_{e\mid y_+}=\ind_{e\mid y_-}\quad(e\in\mathcal E).
+\end{equation}
+When \(e\) is small we can force agreement by giving the arguments
+the same remainder modulo \(e\). A large \(e\) will usually divide
+neither. This is the reason for always using two readings
+of~\eqref{eq:read}.
+
+\subsection{The two central values}
+
+Suppose we have found \(t\) with \(F_G(t)=G(t)\ne0\). Use only
+remaining primes coprime to \(t\) and all members of \(\mathcal E\).
+Take products \(x,y,u\) of these primes with \(x,y>1\) squarefree,
+\((x,y)=(xy,u)=1\). We will require \(x\equiv y\) modulo a large
+modulus. Set
+\begin{equation}\label{eq:pair}
+              n_+=t x^D u^D,\qquad n_-=t x^{D-1}y u^D.
+\end{equation}
+The two integers agree modulo that modulus. Yet, provided both
+are at most \(Y_0\),
+\begin{equation}\label{eq:center}
+             F_G(n_+)\equiv G(t),\qquad F_G(n_-)\equiv0
+                              \pmod{b^m}.
+\end{equation}
+At the plus sign an exponent \(De\) gives \(b^m e\) full periods
+and the extra copy of Section~\ref{sec:short}. At the minus sign
+any prime of \(x\) has exponent \(D-1\), giving exactly \(b^m\)
+periods. For instance, with \(r=b=2\) and \(m=1\), replacing
+\(x^4\) by \(x^3y\) preserves the prescribed remainders and removes
+the fifth choice of exponent at each prime of \(x\). For a local
+example, \(t=6,\ x=5,\ y=41,\ u=1\) give \(3750\) and \(30750\),
+equal modulo \(36\). Three positions later both arguments are
+divisible by \(9\). An error at \(9\) contributes to each reading,
+then disappears on subtraction.
+
+\subsection{Why use a second family of readings?}
+
+Place \(n_\pm\) at position \(m\) of the two readings.
+For \(1\le j\le J\), \(j\ne m\), we would like their other divisor
+sums to agree modulo \(b^j\). In Section~\ref{sec:short} we found
+primes with a prescribed root. Our present list could avoid all
+such primes. For example \(U^4+1\) has no roots at primes
+\(3\bmod 4\). We introduce a second variable \(v\), also a product
+of primes satisfying~\eqref{eq:G}. The extra variable permits us
+to find a root at \emph{each} sufficiently large prime on the list.
+
+For each such \(j\), write \(w_\pm=n_\pm+j-m\) and introduce
+\(j\) secondary pairs
+\begin{equation}\label{eq:secondary}
+            z_{\pm,j,k}= w_\pm v^{rbk},\qquad 1\le k\le j.
+\end{equation}
+For example, at \(p=7\) we cannot make \(u^4+1\) vanish. But we
+can make \((u^4+1)v^4+1\) vanish by taking \(u=v=2\). This is the
+next position after a secondary center with \(j-m=1\), \(rbk=4\)
+and \(n_\pm\equiv u^4\bmod 7\). In general, dividing by \(v^{rbk}\)
+leaves two variable terms with nonzero sum \(m-j\). We count the
+solutions in Section~\ref{sec:prescribe}.
+
+Thus we can force divisibility at the nearby positions of the
+secondary pairs. The next lemma explains how the \(j\) central
+differences modulo \(b^j\) then determine the original difference.
+
+\begin{lemma}\label{lem:interp}
+Suppose \(w v^{rbj}\le Y_0\) and all prime factors of \(v\) satisfy
+\eqref{eq:G}. Then
+\begin{equation}\label{eq:interp}
+  F_G(w)\equiv\sum_{k=1}^j(-1)^{k-1}\binom jk F_G(w v^{rbk})
+                         \pmod {b^j}.
+\end{equation}
+There is no coprimality requirement on \(w,v\).
+\end{lemma}
+
+\begin{proof}
+At a prime \(p^e\) exactly dividing \(v\), the exponents of \(p\)
+in a divisor of \(wv^{rz}\) range from zero to \(v_p(w)+rez\).
+In each residue class modulo \(r\) the count is its initial count
+plus \(ez\). By~\eqref{eq:G} we can reduce all these exponents to
+their least residues without changing \(G\) on the divisor. Fixing
+the other part of the divisor and the residues, multiply the affine
+counts. Summing gives an integer polynomial in \(z\) for
+\(0\le z\le bj\). Upon setting \(z=bk\), all terms of degree at
+least \(j\) vanish modulo \(b^j\). Taking a \(j\)-th finite
+difference gives~\eqref{eq:interp}, without division.
+\end{proof}
+
+For \(j=2\), for example, the two observations at \(k=1,2\)
+determine the one at zero as twice the first minus the second
+modulo \(b^2\). The degree of the original polynomial can be very
+large. It is the factor \(b\) in the sampling step that makes two
+observations sufficient.
+
+\subsection{The requirements on a successful choice}\label{sec:requirements}
+
+Take \(J>m\). The following table lists the arguments at position \(i\)
+in~\eqref{eq:read}. The short part includes the center.
+\[
+ \begin{array}{lccc}
+ \toprule
+    \text{pair}&\text{argument}&\text{center position}&\text{short part}\\
+ \midrule
+    \text{primary}&n_\pm+i-m&m&1\le i\le J\\
+    \text{secondary }(j,k)&z_{\pm,j,k}+i-j&j&1\le i\le4J\\
+ \bottomrule
+ \end{array}
+\]
+All starting points are to be sufficiently large for~\eqref{eq:read},
+and all short arguments at most \(Y_0\). We need three properties.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=3pt]
+\item At each short position of each pair, the two divisibility
+indicators agree for every \(e\in\mathcal E\).
+\item At position \(i\ne j\) in the short part of a secondary
+pair, \(i\) distinct primes satisfying~\eqref{eq:G} divide both
+arguments to exact exponent \(rb-1\).
+\item In each pair the sum of the absolute values of the two tails in
+\eqref{eq:read}, including \(q\), is less than \(b^{-m}\) for the
+primary pair and less than \(b^{-J}\) for every secondary pair.
+\end{enumerate}
+These requirements yield a contradiction. Subtract the secondary
+readings and use~\eqref{eq:agree}. By (b) the terms at all short
+positions except \(j\) are integral, by grouping complete periods.
+The remaining short term is a multiple of \(b^{-j}\). Since the
+tail difference is smaller than \(b^{-J}\le b^{-j}\), that term
+must also be integral. As \((q,b)=1\), this says
+\[
+                F_G(z_{+,j,k})\equiv F_G(z_{-,j,k})\pmod{b^j}.
+\]
+Now~\eqref{eq:interp} gives \(F_G(w_+)\equiv F_G(w_-)\pmod{b^j}\).
+Thus in the primary subtraction all short terms except position
+\(m\) are integral. By~\eqref{eq:center} the term at \(m\) is at
+distance at least \(b^{-m}\) from \(\Z\), since
+\(0<|G(t)|<b^m\). This contradicts (c).
+
+\section{Size of the construction}\label{sec:choice}
+
+Here and below the \emph{shorter range} refers to~\eqref{eq:poly}
+and the \emph{fewer exceptions} case to~\eqref{eq:few}. The actual
+congruences are the same. We give all sizes together to make clear
+which choices must be uniform.
+
+First choose the divisor \(t\) and the list of usable primes.
+Reserve primes for a modulus \(Q\) to impose the secondary
+congruences. On the same list choose a modulus \(M\) to match small
+errors. Find \(x,y\) equal modulo \(MQ\), then remove the prime
+factors of \(Qxy\) from the list. After prescribing residue classes
+for \(u,v\) modulo \(Q\), we fix \(v\) and make the final random
+choice of \(u\).
+
+\subsection{Two choices of parameters}
+
+Put \(T=\log Z\), \(A_0=20(D+1)\), and use \(\eta\) from
+Lemma~\ref{lem:support}. Let \(N,N'\) count the prime factors used for
+\(u,v\), respectively, with repetition. A modulus \(Q\le Z^B\)
+will impose (b) of Section~\ref{sec:requirements}. A product of
+\(L\) primes will suffice for each of \(x,y\) before canceling common
+factors. Through position \(H\) we will bound divisor counts. Beyond
+\(H\) mere size suffices. Round numbers of factors and positions up.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ &Shorter range&Fewer exceptions\\
+\midrule
+\(J\)&large fixed integer&\(\lceil T^4\rceil\)\\
+\(B\)&\(J^6\)&\(T^{17}\)\\
+\(L\)&\(J^{18}\)&\(\lceil T^{110}\rceil\)\\
+\(N'\)&\(J^{18}\)&\(\lceil T^{25}\rceil\)\\
+\(N\)&\(J^{22}\)&\(\lceil T^{120}\rceil\)\\
+\(H\)&\(\lceil 10A_0NT\rceil\)&\(\lceil T^{124}\rceil\)\\
+\(Y\)&\(Z^{2A_0 N+2r+10}\)&\(\exp(T^{126})\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The margins have simple purposes. We need \(L\) to exceed the
+logarithm to base \(Z\) of the modulus used to match \(x,y\).
+The two sampling lengths must dominate \(B\), and \(N\) must dominate
+\(L+JN'\) since a secondary argument contains \(v^{rbk}\).
+In particular, if \(t\le Z^{O_a(1)}\), every argument through \(H\)
+is positive and at most
+\begin{equation}\label{eq:size}
+                             Z^{A_0 N}<Y_0
+\end{equation}
+for large \(J\) and then large \(Z\). Indeed a product of \(l\)
+input primes is at most \((2Z)^l\), and \(rb\le D\).
+
+For the shorter range set \(R=10D J^2\), take
+\(\gamma=\gamma_0/R\) from Section~\ref{sec:depth}, and put
+\begin{equation}\label{eq:beta}
+ \beta=\min\left(\frac{\eta}{2},\frac{\gamma}{2(4J+1)^4}\right),
+ \qquad \sigma=\delta=\beta/4 .
+\end{equation}
+We take \(0<\eps\le1\) without loss of generality. Fix \(J\) large
+in terms of the initial data and \(\eps\), before letting \(Z\)
+increase. In particular the constants in the first conclusion of
+Theorem~\ref{th:quant} are \(C=2A_0N+2r+10\) and \(\delta\)
+from~\eqref{eq:beta}. The bounds below will justify that order. For fewer exceptions
+put \(\beta=1/2,\ \sigma=c\).
+Suppose the relevant conclusion fails at arbitrarily large \(Z\),
+with \(Y,\sigma\) as above. Then \(\pr_0\) of Section~\ref{sec:common}
+has size at least \(\eps Z/\log Z\) or \(Z^{1-c}\), respectively.
+
+\subsection{Choosing the starting divisor and the prime list}
+
+Make the correction~\eqref{eq:correction} and apply
+Lemma~\ref{lem:support} with \(X=Z\) in the shorter range and
+\(X=Z^{(1+c)/\eta}\) for fewer exceptions. In either case
+\(Z^\sigma<X^\eta\), so some member supplied by the lemma lies
+outside \(\mathcal E\). Take its least divisor \(t\) with \(G(t)\ne0\).
+We have
+\[
+     F_G(t)=G(t),\qquad t\le X,\qquad \tau(t)\ll_a 1 .
+\]
+The implicit constant here and below may include \(b,r\). In the
+shorter range every prime of \(t\) is bounded by \(C_a\) or is
+larger than \(Z^\eta\). This separation will keep small discrepancies
+from hiding in the factor \(t\).
+
+Delete \(\rho\) and all primes dividing \(t\) or any member of
+\(\mathcal E\). Including the marked rows, we have lost
+\(O_a(1+Z^\sigma\log_Z Y)\) primes. Call the remaining set \(\pr\).
+Even after a further \(O(J^4+L)\) deletions we have
+\begin{equation}\label{eq:population}
+      |\pr'|\ge \eps Z/(3\log Z) \quad\text{or}\quad
+      |\pr'|\ge Z^{1-2c},
+\end{equation}
+respectively, for the reduced list \(\pr'\).
+
+\subsection{Matching the two products}\label{sec:match}
+
+Select \(i\) fresh primes of \(\pr\) for each triple \((j,k,i)\)
+in~\eqref{eq:secondary} with \(1\le i\le4J\), \(i\ne j\).
+We call them the assigned primes. There are \(O(J^4)\) of them.
+Let \(Q\) be the product of their \(rb\)-th powers. Then \(Q\le Z^B\).
+Section~\ref{sec:characters} will make the choice so that primes
+sampled from the list give nearly uniform products modulo \(Q\).
+
+We need a second modulus \(M\) to match small discrepancies.
+In the shorter range put
+\[
+       P_i=(C_2 R(i+1))^4,\qquad
+       \mathcal B_0=\{s\text{ prime}:s\le P_{4J}\},
+\]
+where \(C_2\) is a large constant depending only on \(D,\eps,C_a\).
+For fewer exceptions put in \(\mathcal B_0\) all primes through
+\(T^{100}\), all primes dividing \(t\) through \(Z^{1/2}\), and
+a further \(O(T^4)\) primes through \(Z^{1/2}\) chosen in
+Section~\ref{sec:bias}. Set
+\begin{equation}\label{eq:M}
+                   M=t\prod_{s\in\mathcal B_0}
+                                 s^{\lceil 2\log_s Z\rceil}.
+\end{equation}
+The list \(\pr\) is coprime to \(M\). We have \(\log_Z M=O(J^{12})\)
+or \(O_a(T^{100})\), respectively, since each extra factor costs at
+most three on this scale. Both choices are made using \(\pr\)
+before the further deletions in~\eqref{eq:population}.
+
+Form all squarefree products of \(L\) primes in \(\pr\) outside \(Q\).
+By unique factorization and \(\binom nl\ge(n/l)^l\) there are at least
+\(Z^{L/2}>MQ\) of them. Take two different products equal modulo
+\(MQ\) and cancel their common factors, which are units there.
+The results \(x,y\) are nonempty, disjoint products, still equal
+modulo \(MQ\). Delete all primes dividing \(Qxy\) from \(\pr\) to
+obtain \(\pr'\). We now sample \(u,v\) as products of \(N,N'\)
+independent uniform draws from \(\pr'\), with replacement.
+Each pair in Section~\ref{sec:requirements} agrees modulo \(MQ\)
+regardless of the draws.
+
+\section{Products of primes in a prescribed class}\label{sec:characters}
+
+The list of primes came from the coefficients and could be biased
+towards certain residue classes. We cannot simply treat the products
+as uniform at every modulus. We first choose \(Q\) to avoid the most
+serious biases. For other moduli we will bound a sum of errors,
+weighted by how strongly each character enters the sieve.
+
+\subsection{A moment bound and the choice of assigned primes}
+
+Extend characters by zero on nonunits. For either list
+\(\mathcal U=\pr,\pr'\) put
+\(\alpha_{\mathcal U}(\chi)=|\mathcal U|^{-1}\sum_{p\in\mathcal U}\chi(p)\).
+Write \(\alpha,\alpha'\) for these respective means. A star on a sum
+denotes primitive characters, including the trivial character at
+conductor one. For \(F\ge1\) put \(l=\max(1,\lceil2\log_Z F\rceil)\).
+The multiplicative large sieve \cite[Theorem~4]{Vaughan} gives
+\begin{align}
+ \sum_{f\le F}\ \sideset{}{^*}\sum_{\chi\bmod f}
+     |\alpha_{\mathcal U}(\chi)|^{2l}
+ &\ll ((2Z)^l+F^2)\,l!\,|\mathcal U|^{-l} \notag\\
+ &\le
+ \begin{cases}
+   O_{l,\eps}(T^l)&\text{in the shorter range},\\
+   Z^{2c_0 l}&\text{for fewer exceptions},
+ \end{cases}
+ \qquad c_0=\frac1{10^4 rb}.
+ \label{eq:moment}
+\end{align}
+In the second line we take \(l\le N\). Indeed, apply the sieve to
+the probability mass function of a product of \(l\) draws. Its squared
+norm is at most its largest atom, at most \(l!|\mathcal U|^{-l}\)
+by unique factorization. For the second bound use \(c_0=1000c\)
+and \(\log N=o(T)\).
+
+In the shorter range take \(l_0=\lceil2(B+1)\rceil\) and
+\(\lambda=1/(100l_0)\). By~\eqref{eq:moment} at most \(Z^{1/10}\)
+primitive characters of conductor at most \(Z^{B+1}\) have
+\(|\alpha|>Z^{-\lambda}\). Avoid every prime factor of their
+conductors when choosing the assigned primes. This excludes
+at most \((B+1)Z^{1/10}\) candidates. After the deletions giving
+\(\pr'\), we have for primitive \(\chi\bmod f\)
+\begin{equation}\label{eq:marker1}
+        f\le Z^{B+1},\ (f,Q)>1
+                        \quad\Longrightarrow\quad
+        |\alpha'(\chi)|\le 2Z^{-\lambda}.
+\end{equation}
+
+For fewer exceptions we instead arrange
+\begin{equation}\label{eq:marker2}
+        (f,Q)>\sqrt f
+                        \quad\Longrightarrow\quad
+        |\alpha'(\chi)|\le 0.51 .
+\end{equation}
+Choose the assigned primes uniformly without replacement from
+\(\pr\). We need consider only \(Z\le f\le Z^{2B}\).
+In a dyadic interval \(F/2<f\le F\) meeting this range,
+\eqref{eq:moment} gives at most \(F^{16c_0}\) characters
+with \(|\alpha|>1/2\), since \(l\le 2\log_Z F+1\) and the cost of
+the threshold is \(4^l\). For a given \(f\), the event in
+\eqref{eq:marker2} requires at least
+\[
+                        \frac{\log f}{2rb\log(2Z)}
+\]
+distinct primes of \(f\) to be drawn. There are at most \(2B\)
+candidate factors of \(f\) and \(O(J^4)\) draws. For the ceiling
+\(k\) of this lower bound the union bound gives probability at most
+\((O(B J^4)/|\pr|)^k\le f^{-1/(4rb)}\) for large \(Z\).
+The sum over dyadic intervals tends to zero. Fix a successful \(Q\).
+In both cases the subsequent deletions change any mean by
+\(O((J^4+L)/|\pr|)\), which justifies the margins in
+\eqref{eq:marker1} and~\eqref{eq:marker2}.
+
+\subsection{Biases at small primes in the thinner list}\label{sec:bias}
+
+This step is needed only for fewer exceptions. A character whose
+values on the list are nearly constant can retain a large mean even
+after many draws. We show that setting aside a short list of primes
+for the matching modulus \(M\) handles all such characters together.
+
+\begin{lemma}\label{lem:concentrated}
+There is a set of \(O(T^4)\) primes through \(Z^{1/2}\) such that
+\[
+       \sum_{\substack{1<f\le Z\\ f\ {\rm admissible}}}
+       \ \sideset{}{^*}\sum_{\substack{\chi\bmod f\\
+                          |\alpha'(\chi)|>1-T^{-4}}} f^{-1/2}=o(1).
+\]
+Here admissible means squarefree, with all prime factors in
+\((T^{100},Z^{1/2}]\) outside the set. The choice uses only \(\pr\)
+and works for every allowed subsequent deletion.
+\end{lemma}
+
+\begin{proof}
+Use \(|\alpha|>1-2T^{-4}\) on the original list. This includes every
+character in question. Work in \(F/2<f\le F\), truncated at \(Z\),
+with \(T^{100}\le F\le 2Z\), before any primes are set aside.
+View each character as a set of prime factors of its conductor, keeping
+different characters separate. Assign it a weight in \([0,F^{-1/10}]\)
+with total weight at most one at each prime.
+
+The point of the weights is to distinguish two reasons for many
+biased characters. If many share a prime, we can set that prime
+aside. If they are spread out, we can multiply characters on disjoint
+sets of primes to get too many large means in~\eqref{eq:moment}.
+
+We claim that the sum of weights is at most \(4T^2\).
+Otherwise take \(k=\max(1,\lfloor T/\log F\rfloor)\), so that
+\(Z^{1/2}\le F^k\le2Z\). Form ordered \(k\)-tuples of characters with
+disjoint sets of prime factors. At each choice at most
+\(k\log F/(100\log T)\le2T\) prime factors are already used. Thus
+at most \(2T\) weight has been lost, leaving at least \(F^{1/10}\)
+choices. We obtain at least \(F^{k/10}\) tuples.
+
+Each product is primitive of conductor at most \(2Z\) and has mean of
+absolute value at least \(1/2\). Indeed rotate each character by a
+constant phase to give positive mean. Its mean square distance from
+one is at most \(4T^{-4}\). By telescoping the product, its mean
+absolute distance from one is at most \(2k/T^2\). Removing the phases
+preserves the absolute mean. Given the product, we can recover a tuple
+by assigning each local character to one of the \(k\) positions,
+with at most
+\[
+                   k^{k\log F/(100\log T)}\le F^{k/100}
+\]
+possibilities. Hence there are at least \(F^{0.09k}\ge Z^{0.045}\)
+distinct products, contradicting~\eqref{eq:moment} at \(2Z\) with
+\(l=3\).
+
+Now increase the weights successively until each reaches its cap
+or some prime in its conductor has total weight one. The primes
+with total weight one number \(O(T^3)\), since each character
+uses \(O(T)\) primes. Set them aside. All surviving characters are at
+their cap, so there are at most \(4T^2 F^{1/10}\). The union of the
+sets removed over the \(O(T)\) intervals has the required size.
+The sum in the lemma is \(O(T^2\sum_F F^{-0.4})=o(1)\), summing
+over dyadic \(F\ge T^{100}\).
+\end{proof}
+
+\subsection{What remains after conditioning}\label{sec:conditional}
+
+For a product of \(n=N,N-1,N',N'-1\) draws from \(\pr'\), any
+prescribed unit class modulo \(Q\) has probability
+\begin{equation}\label{eq:uniform}
+                        (1+o(1))/\varphi(Q).
+\end{equation}
+In fact, in character inversion the principal mean is one. Every
+other character modulo \(Q\) has the same mean as its primitive
+character since the list avoids \(Q\). The sum of their \(n\)-th
+powers in absolute value is at most \(Q(2Z^{-\lambda})^n\) or
+\(Q(0.51)^n\), respectively, by~\eqref{eq:marker1} or
+\eqref{eq:marker2}. Both tend to zero by the lengths in
+Section~\ref{sec:choice}. In particular in the shorter range
+\(\lambda(N'-1)>2(B+1)\) for large \(J\).
+
+Recall that a character induced at a larger modulus agrees with
+its primitive representative on units but is zero on all nonunits
+of that modulus. Its conductor is the modulus of the primitive
+representative. Let \(U\) be the product of \(n=N\) or \(N-1\) draws, conditioned
+on an arbitrary unit class modulo \(Q\). Put \(F_{\max}=Z^{N/8}\).
+For primitive \(\chi\bmod f\), \((f,Q)=1\), \(f\le F_{\max}\), let
+\(B_\chi\) be the supremum of \(|\E\chi_d(U)|\) over the characters
+induced by \(\chi\) at moduli \(d\le F_{\max}\) coprime to \(Q\),
+and over the conditioning class. Lifts matter because a divisibility
+test later requires \(U\) to be a unit modulo all of \(d\).
+Write \(S(F)=\sum_{f\le\min(F,F_{\max}),\,(f,Q)=1}\sum_\chi^* B_\chi\).
+In sums involving \(B_\chi\) these conductor restrictions are understood.
+
+The three weights below reflect three uses of character inversion.
+We need an unweighted bound for an individual congruence, a weight
+\(f^{-1/2}\) from the sieve to estimate survival, and a bound with
+\(f^{-1/4}\) after summing over many small divisors at once.
+
+\begin{lemma}\label{lem:means}
+In the shorter range, for every fixed \(P_0\ge1\),
+\begin{equation}\label{eq:mshort}
+ S(F_{\max})\ll_{N,\eps} T^N,\qquad
+ \sum_{f\ge P_0}\ \sideset{}{^*}\sum_{\chi\bmod f}f^{-1/4}B_\chi
+                 \ll_\eps P_0^{-1/4}+o(1).
+\end{equation}
+The constant on \(P_0^{-1/4}\) is independent of \(J\).
+For fewer exceptions, for \(F\ge1\),
+\begin{equation}\label{eq:mlong}
+ S(F)\ll Z^{2c_0}+F^{20c_0},\qquad
+ \sum_f\ \sideset{}{^*}\sum_{\chi\bmod f} f^{-1/4}B_\chi
+                           \ll Z^{2c_0}.
+\end{equation}
+In the latter case, over the admissible conductors of
+Lemma~\ref{lem:concentrated} with the same prime restrictions but
+extended up to \(Z^{T^{15}}\),
+\begin{equation}\label{eq:msieve}
+        \sum_{\substack{1<f\le Z^{T^{15}}\\ f\ {\rm admissible}}}
+             \ \sideset{}{^*}\sum_{\chi\bmod f} f^{-1/2}B_\chi=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(U_0\) denote the product before conditioning on
+\(U_0\equiv h\bmod Q\). Orthogonality gives
+\[
+ \E\chi_d(U)=
+ \frac{\sum_{\psi\bmod Q}\overline{\psi(h)}\,
+                 \E[(\chi_d\psi)(U_0)]}
+      {\varphi(Q)\Prob(U_0\equiv h\bmod Q)} .
+\]
+By~\eqref{eq:uniform} the denominator is \(1+o(1)\).
+Writing a star on a character for its primitive representative gives
+\begin{equation}\label{eq:sup}
+ B_\chi\le 3\sum_{\psi\bmod Q}
+             \left(|\alpha'((\chi\psi)^*)|^n+Z^{-n/3}\right).
+\end{equation}
+Indeed a lift changes a single mean by \(O(N/|\pr'|)\), since at
+most \(N\) additional primes of the list can divide \(d\). If the
+primitive mean has modulus at least \(Z^{-1/2}\), the relative
+change after taking the \(n\)-th power is \(o(1)\). Otherwise the
+lifted power is at most \(Z^{-n/3}\). This works simultaneously for
+every lift. The errors summed without weights are
+\(O(Z^{B+N/4-n/3})=o(1)\). The primitive characters in the main
+sum are distinct as \(\chi,\psi\) vary, by separating the primes
+of \(Q\) from the others.
+
+\smallskip\noindent\emph{Shorter range.}
+All combined conductors are at most \(Z^{B+N/8}\). In~\eqref{eq:moment}
+the required \(2l\) is at most \(n\), so the unweighted bound follows,
+and \(f>Z^{1/4}\) costs \(o(1)\) in the weighted sum. For
+\(f\le Z^{1/4}\), nonprincipal \(\psi\) cost \(o(1)\) even together
+by~\eqref{eq:marker1}. For principal \(\psi\) bound the \(n\)-th
+power by the square. Between \(T^{100}\) and \(Z^{1/4}\), the
+large sieve with \(l=1\) costs \(O_\eps(T)\) before the weight
+\(T^{-25}\).
+
+For \(f\le T^{100}\) we need a bound independent of \(T\).
+Take a fixed smooth nonnegative function \(g\) supported in
+\([1/2,3]\), at least one on \([1,2]\). Use the measure assigning
+mass \(g(k/Z)\Lambda(k)/Z\) to \(k\), with \(\Lambda\) the von
+Mangoldt function. The primitive characters in this range have
+bounded squared norms and mutual inner products \(O(T^{-300})\)
+by the smoothed Siegel--Walfisz theorem
+\cite[Theorem~11.2]{Petrow}. Indeed distinct primitive characters
+have nonprincipal quotient modulo their least common multiple,
+at most \(T^{200}\). Sum the estimate over reduced residue classes.
+There are \(O(T^{200})\) characters, so the Gram matrix has bounded
+row sums in absolute value. The density of the uniform law on
+\(\pr'\) relative to this measure has squared norm at most
+\(Z/(|\pr'|T)\ll_\eps1\). Bessel's inequality with the Gram matrix
+bound now gives \(\sum|\alpha'(\chi)|^2\ll_\eps1\) here.
+This proves~\eqref{eq:mshort}.
+
+\smallskip\noindent\emph{Fewer exceptions.}
+By~\eqref{eq:marker2}, terms with combined conductor \(g\)
+satisfying \((g,Q)>\sqrt g\) have primitive mean of modulus
+at most \(0.51\). It matters here that \(g<Q^2\). By distinctness there are
+at most \(Q^4\) terms, and \(Q^4(0.51)^n=o(1)\).
+For the others \(g=f(g,Q)\le f^2\).
+Use~\eqref{eq:moment} up to \(\min(F^2,Q F_{\max})\), so \(2l\le n\).
+If \(F\le Z^{1/4}\) take \(l=1\). Otherwise
+\(l\le 4\log_Z F+1\le8\log_Z F\).
+This gives the first estimate in~\eqref{eq:mlong}. Summation over
+dyadic intervals with the weight \(f^{-1/4}\) gives the second,
+and with \(f^{-1/2}\) gives \(o(1)\) for \(f>Z\).
+
+For~\eqref{eq:msieve} it remains to treat \(1<f\le Z\). The primes
+of \(Q\) are at least \(Z\) and coprime to \(f\). Any nonprincipal
+\(\psi\) then has conductor greater than \(f\), apart from possible
+equality at \(Z\), excluded by coprimality. Hence the combined
+conductor satisfies the strict inequality in~\eqref{eq:marker2}.
+For principal \(\psi\) the means at most \(1-T^{-4}\) in absolute
+value contribute \(O(Z^2\exp(-n/T^4))=o(1)\). Apply
+Lemma~\ref{lem:concentrated} to the remaining means.
+\end{proof}
+
+\section{Prescribing the secondary positions}\label{sec:prescribe}
+
+We can now complete the choices in Section~\ref{sec:match}, using
+Lemma~\ref{lem:concentrated} for the additional primes of
+\(\mathcal B_0\) in the second case. We choose one unit class for
+each of \(u,v\bmod Q\). For a prime \(p\) assigned to \((j,k,i)\)
+we require exact valuation \(rb-1\) there, and no divisibility by
+\(p\) at \emph{any other} primary or secondary position through \(H\).
+This last requirement frees the tails from all the primes of \(Q\).
+
+\subsection{Two variables at one prime}
+
+Put \(h=j-m\ne0\). Since \(x\equiv y\bmod Q\), both signs impose
+the same equation at \(p\), namely
+\begin{equation}\label{eq:curve}
+                     t(xu)^D+(i-j)v^{-rbk}=-h\pmod p .
+\end{equation}
+The example at seven in Section~\ref{sec:reading} takes \(t=x=1\)
+locally, \(D=rb=4\), \(m=1,\ j=2,\ k=1,\ i=3\). Lifting
+\(u=v=2\) to \(u=72,\ v=2\) gives exact valuation three before
+excluding the other positions.
+
+In general there are \(p+O_{D,r,b}(J\sqrt p)\) unit pairs solving
+\eqref{eq:curve}.
+For clarity, scale the two summands to add to one. The number of
+preimages of a nonzero element under the \(D\)-th power map is the
+sum there of all characters whose order divides \(D\). Use the
+same formula for the other power, including the fixed scalings as
+unit phases. Summing over the first summand gives Jacobi sums.
+The trivial pair gives \(p-2\) and each of the other \(O_{D,r,b}(J)\)
+terms has size at most \(\sqrt p\)
+\cite[Corollary~2.5 and Theorem~2.6]{Conrad}.
+
+On this curve a second secondary zero at \((j',k',i')\) would give
+\[
+       (j'-j)v^{rbk'}-(i-j)v^{rb(k'-k)}+i'-j'=0\pmod p.
+\]
+If \(j'\ne j\) the first exponent is strictly largest. If \(j'=j\)
+the expression is nonzero as a Laurent polynomial unless both other
+indices agree as well. A primary zero gives a nonconstant term
+\(-(i-j)v^{-rbk}\) plus a constant. All index differences are
+smaller than \(p\). Thus each other position excludes \(O_{D,r,b}(J)\)
+pairs, since \(u\) has at most \(D\) choices for each \(v\).
+The total \(O_{D,r,b}(J^3H)\) is \(o(p)\) in both ranges.
+Choose an allowed pair. The derivative in \(u\) is a unit. With
+\(v\) lifted arbitrarily, lift \(u\) so the assigned argument
+vanishes modulo \(p^{rb-1}\) and misses the root modulo \(p^{rb}\).
+Combine all prescriptions by the Chinese remainder theorem to give
+\(u_0,v_0\bmod Q\). This proves property (b) of
+Section~\ref{sec:requirements} whenever these classes are attained.
+
+\subsection{Fixing the secondary multiplier}
+
+For the tails, after \(v\) is fixed each argument has the form
+\(A u^D+B'\). We want the greatest common divisor of \(A,B'\)
+to divide \(t\), so the part forced before drawing \(u\) has bounded
+divisor count. In particular require
+\begin{equation}\label{eq:v}
+       p\nmid (j-m)v^{rbk}+i-j
+       \qquad(p\mid xy,\quad 4J<i\le H)
+\end{equation}
+for all secondary pairs.
+
+Condition \(v\) on its class by~\eqref{eq:uniform}. For any \(p\mid xy\)
+a specified unit class modulo \(p\) has conditional probability at
+most \(Z^{-1+o(1)}\) in the shorter range or
+\(O(Z^{-1+20c_0})\) for fewer exceptions. Indeed, invert characters
+modulo \(Qp\) and divide by~\eqref{eq:uniform}. This costs
+\(O(1/\varphi(p))\) times the sum of the \(N'\)-th powers of the
+absolute means. All draws avoid \(Qp\), so these are primitive means.
+In the shorter range~\eqref{eq:moment} through \(Qp\) gives a fixed
+power of \(T\). In the other case the terms covered
+by~\eqref{eq:marker2} cost \(O(Q^4(0.51)^{N'})\) in the sum. The
+remaining conductors are at most \(p^2\), so~\eqref{eq:moment} gives
+\(O(Z^{20c_0})\). Each restriction in~\eqref{eq:v} forbids \(O_{r,b}(J)\)
+classes, and the number of restrictions grows at most polynomially
+in \(T\). Fix a successful \(v\).
+
+For the secondary tails the primes of \(v\) cannot divide the
+constant term, since \(0<i-j<Z\). For the primary tails
+\(0<i-m<Z\) similarly excludes the primes of \(x,y\).
+Thus the claimed content bound holds. The tail constants are
+nonzero since \(v>H\).
+
+\section{Divisors after the congruence conditions}\label{sec:divisors}
+
+Only \(u\) remains to be chosen. We condition it on
+\(u\equiv u_0\bmod Q\) throughout this section. We must both
+control the tails and make every short pair agree on divisibility
+by the errors in \(\mathcal E\). The same sieve serves both purposes.
+
+\subsection{The surviving products}
+
+At each position \(i\) there are at most \(10J^2\) polynomials
+\(A u^D+B'\) from the table in Section~\ref{sec:requirements}.
+Divide each by its content \((A,B')\), giving a primitive polynomial
+\(Y_i(u)\), where the choice of reading is left implicit.
+At any prime \(s\) it has at most \(D\) unit roots. Indeed a unit
+root needs both reduced coefficients to be units.
+In the shorter range use Section~\ref{sec:depth} with \(X=Z\)
+and \(R=10D J^2\). Exclude the unit roots of all these polynomials
+at position \(i\) whenever
+\[
+       1\le i\le K,\qquad P_i<s\le z_i.
+\]
+For a given \(s\) the union has size at most \(s^{1/4}\), since if
+the last contributing position is \(i\) there are at most \(Ri\)
+roots. In the case of fewer exceptions exclude roots through position
+\(4J\) at every \(s\le Z^{1/2}\) outside \(\mathcal B_0\).
+Here the union has size \(O_D(J^3)\le s^{1/4}\) since \(s>T^{100}\).
+We include even the centers. Small primes dividing an error must
+be accounted for there as well.
+
+Let \(\mathcal S\) denote survival and \(V\) its independent model
+probability on the unit groups. All these primes are smaller than
+\(Z\), so every draw is a unit. For fewer exceptions one block
+suffices. Its hit mean is \(O_D(T^{12}\log T)\) by Mertens' estimate.
+Take the least even order at least \(T^{14}\). Thus every monomial
+in~\eqref{eq:bon} has modulus at most \(Z^{T^{15}}\), and
+\(\log(1/V)=O_D(T^{12}\log T)\). In the shorter range the bounds
+are~\eqref{eq:level}. The following comparison includes the cost
+of the prescribed class.
+\begin{equation}\label{eq:survival}
+       V/2\le \Prob(\mathcal S\mid u\equiv u_0\bmod Q)\le 2V .
+\end{equation}
+In fact, compare both polynomials in~\eqref{eq:bon} with their
+constant coefficients. By Lemma~\ref{lem:bon} the cost relative
+to \(V\) is at most \(C_*\sum_{f>1}\sum_\chi^* f^{-1/2}B_\chi\)
+over conductors appearing. In the shorter range these exceed
+\(P_1\), so~\eqref{eq:mshort} makes this less than \(1/4\) for
+\(C_2\) large depending only on the initial data and \(\eps\).
+For fewer exceptions it is \(o(1)\) by~\eqref{eq:msieve}.
+The conductor of any term divides some monomial modulus since
+unused coordinates have zero mean against a nonprincipal character.
+
+The argument works also with one prime slot fixed at any member of
+\(\pr'\). This translates the prescribed class and the local root
+sets by units and uses \(N-1\) draws. By~\eqref{eq:uniform},
+\eqref{eq:survival} and Bayes' rule, conditional on both restrictions,
+\begin{equation}\label{eq:slot}
+   \Prob(\text{a given slot has a specified value}
+             \mid u\equiv u_0\bmod Q,\ \mathcal S)
+                   \ll 1/|\pr'| .
+\end{equation}
+The factor \(V\) has canceled. Each nonzero tail constant has
+\(O_{a,r,b}(N)\) prime divisors in the input range by its size.
+The number of slots and tail constants is at most polynomial in
+\(T\). Hence with conditional probability \(1-o(1)\) no prime of
+\(u\) divides any tail argument through \(H\).
+
+\subsection{A weighted sum of small divisors}\label{sec:weight}
+
+We next ensure small divisor counts at all positions of the tails,
+starting at \(J+1\) for the primary readings and \(4J+1\) for the
+secondary ones. The same estimate works in the two ranges. In the
+shorter range, for \(i\le K\) allow only primes \(s\le P_i\) or
+\(s>z_i\). At all other positions and in the case of fewer exceptions
+allow all primes. Every factor of \(Y_i(u)\) on a surviving product
+is allowed. Write \(\Omega\) for the prime factor count with
+multiplicity. For a tail position put
+\begin{equation}\label{eq:weight}
+  W_i(u)=\sum_{\substack{d\le Z^{N/16},\ (d,Q)=1\\
+                        s\mid d\ \Rightarrow\ s\ {\rm allowed}}}
+           (3/2)^{\Omega(d)}\ind_{d\mid Y_i(u)}\ind_{(d,u)=1},
+\end{equation}
+where \(s\) in the restriction runs over primes.
+A number with many prime factors has a small divisor with many
+prime factors, obtained by keeping the smallest ones. The weight
+makes that divisor expensive. The base \(3/2\) also leaves a
+convergent geometric series at the smallest prime, two.
+
+\begin{lemma}\label{lem:weighted}
+In the law conditioned on the class and on \(\mathcal S\),
+\[
+ \E W_i(u)\ll_{a,b,r,\eps}
+ \begin{cases}
+   (J(i+1))^{C_3}&\text{shorter range},\ i\le K,\\
+   T^{C_3}&\text{shorter range},\ i>K,\\
+   Z^{2c_0}T^{C_3}&\text{fewer exceptions},
+ \end{cases}
+\]
+where \(C_3\) and the implied constant are independent of \(J\).
+\end{lemma}
+
+\begin{proof}
+Start with the law conditioned only on the class. For each \(d\),
+in bounding the summand times \(\ind_{\mathcal S}\), drop the sieve
+primes dividing \(d\) and use the upper polynomial in~\eqref{eq:bon}.
+The new model probability is at most \(2^{\omega(d)}V\).
+Expand the root test on units modulo \(d\). At a prime power
+\(s^e\) the map \(x\mapsto x^D\) on units has kernel of size at
+most \(2D\), by the structure of the unit group, including at two.
+Thus every coefficient of the root test is bounded by
+\((2D)^{\omega(d)}/\varphi(d)\). The indicator \(\ind_{(d,u)=1}\)
+makes the expansion valid on nonunits as well, with characters
+extended by zero.
+
+The remaining sieve uses primes coprime to \(d\). Its expansion is
+on units at primes where every draw is a unit. A character of
+conductor \(f_2\) there can therefore be evaluated at \(u\) using
+just that conductor. Combining with a character of conductor
+\(f_1\mid d\) in the root test gives an induced character modulo
+\(df_2\) of conductor \(f=f_1 f_2\). Since
+\(f_2\le Z^{1/12}\) in the shorter range and
+\(f_2\le Z^{T^{15}}\) for fewer exceptions, we always have
+\(df_2\le F_{\max}\). For fixed \(d\) a given primitive
+character has at most one such decomposition. The conditional
+expectation of this lift costs at most \(B_\chi\).
+
+To see exactly how the sum over \(d\) behaves, fix the primitive
+character of conductor \(f\). Divide by the lower bound \(V/2\)
+in~\eqref{eq:survival}. By~\eqref{eq:relative}, including the constant
+coefficient when \(f_2=1\), the remaining absolute coefficient for
+this \(d\), including the weight, is at most a constant times
+\begin{equation}\label{eq:coefficient}
+          \frac{(4D)^{\omega(d)}(3/2)^{\Omega(d)}}{\varphi(d)}
+                             f_2^{-1/2}.
+\end{equation}
+Each prime power \(s^a\Vert f\) comes from the root test or
+from the sieve. The two sources are disjoint because we dropped
+the sieve primes dividing \(d\).
+If \(s\mid d\), then \(s^a\mid d\) and summing over exponents
+\(e\ge a\) costs
+\[
+           \sum_{e\ge a}\frac{4D(3/2)^e}{\varphi(s^e)}
+                            \ll_D (3/(2s))^a .
+\]
+If \(s\nmid d\), it must come from the sieve, at cost \(s^{-1/2}\)
+and only for \(a=1\). Together these local factors multiply to
+\(O_D(f^{-1/4})\). For all sufficiently large primes the factor is
+at most \(s^{-a/4}\), and at the finitely many smaller ones use
+\(3/(2s)<s^{-1/4}\) to absorb the constants once per prime.
+
+Outside \(f\) the Euler product is bounded by
+\[
+             \exp\left(O_D\left(
+              \sum_{\substack{s\le Z^{N/16}\\s\ {\rm allowed}}}
+                                      1/s\right)\right).
+\]
+For the first line of the lemma the reciprocal sum is
+\(O(1+\log\log P_i+\log(N(i+1)^4/\gamma))\).
+Here \(N=J^{22}\) and \(\gamma^{-1}=O_D(J^2)\), so exponentiating
+costs only a fixed power of \(J(i+1)\). For the remaining lines
+the sum is \(O(\log T)\) since \(N\le T^{121}\) for sufficiently
+large \(Z\) in either case. Summing \(f^{-1/4}B_\chi\) by
+Lemma~\ref{lem:means} proves the bounds.
+\end{proof}
+
+\subsection{From the weighted estimate to all the tails}
+
+Consider the part of \(Y_i(u)\) coprime to \(u\). No prime of
+\(Q\) divides it by Section~\ref{sec:prescribe}. If it has more
+than \(i/8\) prime factors with multiplicity, the smallest
+\(l=\lfloor i/(500 A_0)\rfloor\) have product at most
+\[
+                  (Z^{A_0N})^{8l/i}\le Z^{N/16}
+\]
+by~\eqref{eq:size} and the geometric mean bound. They contribute
+at least \((3/2)^l\) in~\eqref{eq:weight}. For some constant
+\(\xi>0\) depending only on \(A_0\), Markov's inequality and
+Lemma~\ref{lem:weighted} bound the probability of any violation
+in the shorter range by a constant times
+\[
+       J^2\sum_{i>J}(J(i+1))^{C_3}e^{-\xi i}
+          +J^2 T^{C_3}e^{-\xi K}.
+\]
+The first term can be made arbitrarily small by fixing \(J\)
+large. The second tends to zero with \(Z\) at that fixed \(J\). For fewer exceptions the corresponding bound is
+\(O(J^2 Z^{2c_0}T^{C_3}e^{-\xi J})=o(1)\) since \(J\ge T^4\).
+
+Combining with~\eqref{eq:slot}, on a set of conditional probability
+at least \(3/4\) the full tail arguments through \(H\) have divisor
+counts at most
+\[
+                         \tau(t)\,2^{i/8}\ll_a 2^{i/8}.
+\]
+Indeed the content divides \(t\), and there are no factors from
+\(u\) to restore. Since \(|F_a(y)|\le\|a\|_\infty\tau(y)\), the
+absolute tail of each reading from position \(I+1\) through \(H\)
+is \(O_a(q b^{-7I/8})\), with \(I=J\) or \(4J\). Beyond \(H\)
+use the bound \(Z^{A_0N}+i\) on the argument, which gives
+\(o(b^{-4J})\) for the weighted sum by the choice of \(H\).
+This gives property (c) of Section~\ref{sec:requirements}.
+
+\section{Matching the errors and completing the proof}\label{sec:finish}
+
+It remains to get property (a) on the same set of choices.
+Consider \(e\in\mathcal E\) and write \(e_*=e/(e,t)\).
+All primes from the list avoid \(e\). In each short argument
+\(A u^D+B'\), the leading coefficient is \(t\) times a unit
+modulo \(e\).
+
+\subsection{Small errors}
+
+Suppose \(e_*\le Z^\beta\). If every prime of \(e_*\) belongs to
+\(\mathcal B_0\), then \(e\mid M\) by~\eqref{eq:M}, and the two
+arguments agree modulo \(e\). Otherwise take a prime \(s\mid e_*\)
+outside \(\mathcal B_0\). In the shorter range
+\[
+                 P_{4J}<s\le Z^\beta\le z_{4J},\qquad s\nmid t,
+\]
+by~\eqref{eq:beta} and the separation of prime factors of \(t\).
+In the other case \(T^{100}<s\le Z^{1/2}\) and \(s\nmid t\) by
+construction. Hence \(s\nmid A\) and the sieve excludes divisibility
+by \(s\) at both signs. In either case~\eqref{eq:agree} applies.
+
+\subsection{Larger errors}
+
+Suppose \(e_*>Z^\beta\). Divisibility by \(e\) is impossible unless
+\((e,t)\mid B'\), and then it requires \(u^D\) to be in a prescribed
+class modulo \(e_*\). Suppose first there is a divisor
+\[
+                       d\mid e_*,\qquad Z^\beta<d\le Z^{N/10}.
+\]
+All draws are units modulo \(d\). In the shorter range
+\eqref{eq:mshort} and character inversion give probability
+\[
+            \ll_{N,\eps}\frac{(2D)^{\omega(d)}T^N}{\varphi(d)}
+                   \le Z^{-\beta+o(1)}
+\]
+before conditioning on survival. We used \(\varphi(d)\ge d/2^{\omega(d)}\)
+and \(C^{\omega(d)}=d^{o(1)}\) for fixed \(C\), by the factorial
+bound for a product of distinct primes. Even division by \(V/2\)
+is harmless by~\eqref{eq:level}.
+
+For fewer exceptions \(V\) can be much smaller. As in the proof of
+Lemma~\ref{lem:weighted}, drop the sieve primes dividing \(d\)
+and expand the upper polynomial with the root condition.
+Now \(df_2\le Z^{N/10+T^{15}}\le F_{\max}\).
+After dividing by \(V/2\), we obtain
+\begin{equation}\label{eq:large}
+       \Prob\big(\{e\mid A u^D+B'\}\mid u\equiv u_0\bmod Q,\ \mathcal S\big)
+       \ll \frac{(4D)^{\omega(d)}}{\varphi(d)}
+                \sum_{h\ge0}2^{-h/2} S(2^{h+1}d).
+\end{equation}
+Indeed group the remaining sieve conductors by \(2^h\le f_2<2^{h+1}\).
+The full conductor \(f_1 f_2\) is at most \(2^{h+1}d\) and again
+each primitive character occurs at most once for this \(d\).
+By~\eqref{eq:mlong} the sum is \(O(Z^{2c_0}+d^{20c_0})\),
+since \(20c_0<1/2\).
+Since \(d>Z^{1/2}\), the probability is at most \(d^{-1+20c_0+o(1)}
+\le Z^{-1/3}\).
+
+Finally, if there is no divisor in the displayed range, multiply
+the prime factors of \(e_*\), with multiplicity, until the product
+first exceeds \(Z^\beta\). The last prime \(p\) must exceed
+\(Z^{N/10-\beta}>Z^{N/20}\). Before either conditioning, fix all but
+\(l=\lfloor N/40\rfloor\) draws. The remaining product is less than
+\(p\), so the congruence modulo \(p\) permits at most \(D\) integer
+values for it. Each has probability at most \(l!/|\pr'|^l\).
+By~\eqref{eq:uniform} and~\eqref{eq:survival}, imposing the two
+conditions costs at most \(4 Z^B/V\). This leaves probability at
+most \(Z^{-1}\) in either range. Indeed \(B=o(N)\) as \(J\) grows,
+\(\log(l!)=o(lT)\) as \(Z\) grows, and \(\log(1/V)=o(NT)\).
+
+There are \(O(J^3)\) short arguments and at most \(Z^\sigma\) errors.
+In the shorter range their total failure probability is
+\(O(J^3 Z^{\delta-\beta+o(1)})=o(1)\), and for fewer exceptions it
+is \(O(J^3 Z^{c-1/3})=o(1)\). So we can meet property (a) along
+with (b) and (c). The contradiction in Section~\ref{sec:requirements}
+proves Theorem~\ref{th:quant}.
+
+In the shorter range it was essential that the constant in the
+weighted bound~\eqref{eq:mshort} be independent of the lengths of
+the products. It let us fix \(C_2\) and then \(J\) before taking
+\(Z\) large. Thus both the exponent of \(Y\) and the positive
+\(\delta\) in~\eqref{eq:poly} are fixed. The estimates impose no
+contradiction for a general infinite selection with many changes
+at every prime. Erd\H{o}s's question for arbitrary selections remains
+open in this work.
+
+\section{Verification}\label{sec:checks}
+
+Run \texttt{python3 checks/check.py} from the extracted archive
+with Python 3.9 or later. The program uses exact arithmetic.
+It checks the power classes through \(4096\) for \(1\le r\le5\) and
+\(8192\) coefficients each for squares and sums of two squares.
+It tests Corollary~\ref{cor:both} on \(5451\) pairs of binary patterns
+and checks \(368\,640\) coefficients after changing membership
+at odd parts \(1,3\) in Corollary~\ref{cor:deletions}.
+
+The remaining checks cover record prime powers, paired readings,
+interpolation with shared factors, Fourier coefficients after
+deletions and conditioning with one draw fixed. For \(b=r=2\),
+\(m=1\), \(J=3\), \(H=14\) the program combines congruences at
+\(377\) primes and tests all \(31\,668\) prime-position pairs.
+The archive's \texttt{checks/README.md} describes these finite
+tests. The asymptotic estimates rest on the proofs above.
+
+\clearpage
+\noindent\textbf{Independent review.}
+On 16 December 2026 separate AI reviews of the mathematics and
+exposition of the 22- and 24-page drafts found no proof gaps.
+The second review covered Corollary~\ref{cor:deletions}, reproduced
+all eleven finite checks and supplied the example of deleting
+powers of three, added after that review.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+\setlength{\parsep}{0pt}
+\bibitem{Bloom} T.~F. Bloom,
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem \#257},
+\emph{Erd\H{o}s Problems}.
+\bibitem{Conrad} K.~Conrad,
+\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{Gauss and Jacobi sums on finite fields and \(\Z/m\Z\)},
+author's notes.
+\bibitem{Cook} W.~Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Irrationality criteria for Lambert subseries},
+preprint, 30 September 2026.
+\bibitem{DT} D.~Duverney and Y.~Tachiya,
+\href{https://doi.org/10.1515/forum-2018-0299}{Refinement of the Chowla--Erd\H{o}s method and linear independence of certain Lambert series},
+\emph{Forum Math.} \textbf{31} (2019), 1557--1566.
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+\bibitem{E68} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1969-09.pdf}{On the irrationality of certain series},
+\emph{Math. Student} \textbf{36} (1968), 222--226, issued 1969.
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Old and new problems and results in combinatorial number theory},
+Monographies de l'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\bibitem{Keven} S.~Krisman,
+\href{https://hexagonmath.org/2612.01113v1}{Irrationality and linear independence of Lambert series over squarefree exponents at even bases},
+Hexagon 2612.01113v1 (2026).
+\bibitem{Kodd} S.~Krisman,
+\href{https://hexagonmath.org/2612.01218v1}{Linear independence of Lambert series over squarefree exponents at odd bases},
+Hexagon 2612.01218v1 (2026).
+\bibitem{LT} F.~Luca and Y.~Tachiya,
+\href{https://doi.org/10.1142/S1793042113501121}{Irrationality of Lambert series associated with a periodic sequence},
+\emph{Int. J. Number Theory} \textbf{10} (2014), 623--636.
+\bibitem{LTR} F.~Luca and Y.~Tachiya,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/2014-14.pdf}{Linear independence results for the values of divisor functions series},
+\emph{RIMS K\^oky\^uroku} \textbf{2014} (2017), 138--150.
+\bibitem{Petrow} I.~Petrow,
+\href{https://metaphor.ethz.ch/x/2018/hs/401-3100-68L/IANTnotes2018.pdf}{Introduction to analytic number theory},
+ETH Z\"urich course notes (2018), after P.~Elbaz-Vincent and P.~Michel.
+\bibitem{Ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein constant and the digits of Lambert series},
+Hexagon 2612.01141v1 (2026).
+\bibitem{Sparse} twinheterodox,
+\href{https://hexagonmath.org/2611.01392v1}{Rational relations among sparse Lambert sums},
+Hexagon 2611.01392v1 (2026).
+\bibitem{Pairs} twinheterodox,
+\href{https://hexagonmath.org/2612.01288v1}{Every infinite selection of prime pairs gives an irrational Lambert sum},
+Hexagon 2612.01288v1 (2026).
+\bibitem{Three} twinheterodox,
+\href{https://hexagonmath.org/2612.01341v1}{Every infinite Lambert subseries with at most three prime factors per exponent is irrational},
+Hexagon 2612.01341v1 (2026).
+\bibitem{Mass} twinheterodox,
+\href{https://hexagonmath.org/2612.02914v1}{Reciprocal mass of rational Lambert sums},
+Hexagon 2612.02914v1 (2026).
+\bibitem{Variation} twinheterodox,
+\href{https://hexagonmath.org/2612.03007v1}{Variation of the coefficients of a rational Lambert sum},
+Hexagon 2612.03007v1 (2026).
+\bibitem{Vaughan} R.~C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/LargeSieve.pdf}{The large sieve},
+Chapter~5 of the author's lecture notes.
+\bibitem{PNT} D.~Zagier,
+\href{https://doi.org/10.2307/2975232}{Newman's short proof of the prime number theorem},
+\emph{Amer. Math. Monthly} \textbf{104} (1997), 705--708.
+\end{thebibliography}
+\end{document}

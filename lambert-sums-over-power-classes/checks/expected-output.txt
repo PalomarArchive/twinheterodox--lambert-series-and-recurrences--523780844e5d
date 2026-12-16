@@ -1,0 +1,11 @@
+Unique power class assignments: 20480
+Zero coefficients in the relation for squares: 8192
+Pairs of power-of-two patterns / dependence cases: 5451 1407
+Zero geometric coefficients for sums of two squares: 8192
+Geometric coefficients after changes at odd parts 1 and 3: 368640
+Prime-power records / higher powers / offsets: 13 9 1209
+Signed central pairs / paired error sums: 36 12600
+Finite differences with composite and prime bases: 288
+Assigned primes / positions tested after CRT: 377 31668
+Block-sieve Fourier comparisons after deletions: 992
+Draw tuples / prescribed class / class and survival: 20736 1157 364

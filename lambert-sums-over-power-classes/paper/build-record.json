@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-16",
+  "entry_point": "paper/lambert-sums-over-power-classes.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 24,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/lambert-sums-over-power-classes.tex": "19c4310d61a10b71af8ec272fde7013fa6248817ed230532f7f3358a62f472b1",
+    "output/pdf/lambert-sums-over-power-classes.pdf": "5b5cb3cf0032773ae64304bd6c1644be0292f30a5062f232d820859a3f057e3f",
+    "output/pdf/lambert-sums-over-power-classes-checks.zip": "8ea30437fe6f29ef9e1685f6577c5c4f11995d83a6a933a830a355989149e547"
+  }
+}
