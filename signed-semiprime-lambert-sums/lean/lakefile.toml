@@ -14,6 +14,10 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 
+[[require]]
+name = "ordered-prime-lambert-sums"
+path = "../../ordered-prime-lambert-sums/lean"
+
 [[lean_lib]]
 name = "SignedPairs"
 

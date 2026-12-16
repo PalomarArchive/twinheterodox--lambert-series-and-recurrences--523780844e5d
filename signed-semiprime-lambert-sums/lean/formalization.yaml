@@ -1,9 +1,9 @@
 version: v0.4
 project:
-  name: Simultaneous half-integer shifts and Lambert subseries
-  description: Lean proves a simultaneous half-integer shift bound for finite families of real vectors.
-    It derives the difference criterion and the integer relation test for almost disjoint subseries
-    from Theorem 1.
+  name: Rational relations among Lambert sums over primes and semiprimes
+  description: Lean proves the bounded integer criterion for primes and semiprimes, including
+    prime squares. It proves both corollaries and checks why the quadratic-residue example falls
+    outside the earlier criteria discussed in Section 1.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -59,12 +59,21 @@ sources:
   id: https://hexagonmath.org/2612.01396v1
   type: paper
   relationship: background
-  note: Comparison with ordered prime colors. The two Lean developments are independent.
+  note: This project uses PrimeWords for the Lambert expansion, sieve, locally finite composite
+    case and prime blocks. PrimeWords uses CoprimeSums for sieve estimates.
+- title: Linear independence of reciprocal Fibonacci and Lucas sums over pairwise coprime indices
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01343v1
+  type: paper
+  relationship: background
+  note: Transitive dependency for sieve estimates through the ordered prime colors project.
 status:
-  scope: Selected results only. 6 targets. Lean proves a simultaneous half-integer shift bound for
-    finite families of real vectors. It derives the difference criterion and the integer relation
-    test for almost disjoint subseries from Theorem 1. Proof placeholders occur only in the independent
-    Challenge.
+  scope: Eighteen targets. Lean proves the bounded integer criterion for primes and semiprimes,
+    including prime squares. It proves both corollaries and checks why the quadratic-residue example
+    falls outside the earlier criteria discussed in Section 1. Theorem 1 is the conclusion of
+    signed_pairs. Two earlier reduction lemmas also take it as an explicit hypothesis. Only the
+    independent Challenge uses placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -83,20 +92,23 @@ automation:
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
-      audited the axioms and replayed the proofs with Comparator.
+    tool_setup: Codex developed the Lean proofs and separate statements, tested them on remote
+      Linux workers, checked the axioms and ran Comparator with Lean, con-ron and nanoda.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers the
-    subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
 fidelity:
-  divergences: The shift argument uses the explicit inequality card(I) times 3^d less than 2^d times
-    2^(d−t) and gives distance at least t/4. Theorem 1 for bounded integer weights, including convergence,
-    is an input to the subseries results. Its graph construction, sieve and error estimates remain
-    outside the proof.
+  divergences: The coefficient function extends by zero to all natural numbers. Finite support
+    is equivalent to eventual vanishing. The proof uses a dichotomy on infinite common neighborhoods,
+    a pair of finite projection constructions and a direct sieve in place of the prime progressions
+    in the paper. It compares two bit vectors agreeing on all early records. The simultaneous
+    shift estimates are verified separately. The moment argument uses disjoint prime blocks and
+    gives a stronger lower bound. Numerical tests and the historical discussion are outside the
+    comparison.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
-    the proof library.
+  notes: Lean and Mathlib 4.36.0. Separate statement file and axiom checks for every target. Codex
+    assisted with review of the correspondence between Lean and the paper.
 alignment:
   namespace: SignedPairs
   statements:
@@ -125,4 +137,58 @@ alignment:
     lean: SignedPairs.independent
     module: SignedPairsSolution
     status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib.
+  - lean: SignedPairs.signed_pairs
+    source: Theorem 1, convergence and rationality for all bounded integer weights on primes and
+      semiprimes
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.symmetric_difference
+    source: Corollary 2, rational differences exactly for finite symmetric difference
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.relation
+    source: Corollary 2, rational coefficients in a finite relation
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.almost_disjoint
+    source: Corollary 2, independence with 1 for arbitrary almost disjoint families
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.qr_unbounded
+    source: Corollary 3, infinitely many exponents of both signs with either restriction
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.qr_separate
+    source: Corollary 3, disjointness of the two sets
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.qr_independent
+    source: Corollary 3, independence with 1 in every base, including primes restricted to 1 modulo
+      4
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.sign_pair
+    source: Section 1, coefficients of the difference in the opening example
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.divergent_signs
+    source: Section 1, failure of reciprocal absolute summability
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.large_moments
+    source: Section 1, positive lower bound on truncated divisor moments, strengthened to all
+      positive powers
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.separate_rows
+    source: Section 1, separating two rows by arbitrarily large primes
+    module: SignedPairsSolution
+    status: proved
+  - lean: SignedPairs.no_colors
+    source: Section 1, impossibility of a finite ordered coloring even with finitely many corrections
+      per row
+    module: SignedPairsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. This project uses PrimeWords for
+  the Lambert expansion, sieve, locally finite composite case and prime blocks. PrimeWords uses
+  CoprimeSums for sieve estimates. https://github.com/twinheterodox/lambert-series-and-recurrences/tree/4d5c7d07ccc9caf4dc35ee20ccb1675999a7bb89/ordered-prime-lambert-sums/lean/PrimeWords

@@ -7,7 +7,19 @@
     "SignedPairs.half_separation",
     "SignedPairs.universal_shift",
     "SignedPairs.difference",
-    "SignedPairs.independent"
+    "SignedPairs.independent",
+    "SignedPairs.signed_pairs",
+    "SignedPairs.symmetric_difference",
+    "SignedPairs.relation",
+    "SignedPairs.almost_disjoint",
+    "SignedPairs.qr_unbounded",
+    "SignedPairs.qr_separate",
+    "SignedPairs.qr_independent",
+    "SignedPairs.sign_pair",
+    "SignedPairs.divergent_signs",
+    "SignedPairs.large_moments",
+    "SignedPairs.separate_rows",
+    "SignedPairs.no_colors"
   ],
   "definition_names": [],
   "permitted_axioms": [
