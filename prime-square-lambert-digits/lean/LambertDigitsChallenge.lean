@@ -145,8 +145,6 @@ def rounded (k J n : ℕ) : ℝ :=
 
 def wrap (q z : ℝ) : ℝ := if 1-q ≤ Int.fract z then 1 else 0
 
-def cut : ℕ := 12000^2+1
-
 def massMean (J : ℕ) : ℝ :=
   average J.factorial (fun n => Int.fract (rounded 14 J n))
 
@@ -200,12 +198,7 @@ theorem propagation (J L : ℕ) (hL : 0 < L) (hJ : J ≤ L^2+1)
     probability 2 coeff 1 1 ≤ massMean J + η := by
   sorry
 
-theorem prime_bounds
-    (hp : ∑ d ∈ range cut, weight coeff d ≤ 1/2)
-    (ht : ∑ d ∈ range (500000^2+1-cut), weight coeff (d+cut) ≤ 558038040/2^46)
-    (hm : 443929954002424257/(16384*2^46) ≤ massMean cut ∧
-      massMean cut ≤ 443929954002424257/(16384*2^46) + 11623950/2^46)
-    (hw : wrapMean cut ≤ 46017897314/2^46 + 11623950/2^46) :
+theorem prime_bounds :
     383422/1000000 ≤ probability 2 coeff 1 1 ∧ probability 2 coeff 1 1 ≤ 385089/1000000 := by
   sorry
 

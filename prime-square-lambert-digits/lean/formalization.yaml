@@ -1,14 +1,12 @@
 version: v0.4
 project:
   name: Frequencies of digit blocks in sparse Lambert sums
-  description: In any integer base at least two, the Lambert sum over an infinite
-    set of pairwise coprime exponents at least two with summable reciprocals
-    has positive limiting frequency for every finite digit block. Signed sparse
-    Lambert sums have singular digit laws. If such a sum is irrational, the
-    limiting frequency of digit disagreements tends to zero along any sequence
-    of shifts eventually divisible by each positive exponent with nonzero
-    coefficient. For binary prime squares, four explicit finite estimates imply
-    the numerical bounds for the frequency of ones.
+  description: In any integer base at least two, the Lambert sum over an infinite set of pairwise
+    coprime exponents at least two with summable reciprocals has positive limiting frequency for
+    every finite digit block. Signed sparse Lambert sums have singular digit laws. If such a sum
+    is irrational, the limiting frequency of digit disagreements tends to zero along any sequence
+    of shifts eventually divisible by each positive exponent with nonzero coefficient. For the binary
+    sum over prime squares, the limiting proportion of ones lies between 0.383422 and 0.385089.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -69,9 +67,8 @@ sources:
   relationship: background
   note: Context for general pairwise coprime exponents.
 status:
-  scope: Theorems 2 and 3, the positive frequency assertion of Theorem 1 and the shift limit
-    are unconditional. The numerical interval in Theorem 1 follows from four finite hypotheses
-    in prime_bounds. The two Python calculations are separate from the Lean proof.
+  scope: Theorems 1–3 and the shift limit in Section 3. The numerical bounds in Theorem 1 include
+    a kernel-checked finite calculation with no extra hypotheses.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -84,36 +81,35 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Under human direction Codex developed the proof and drafted the manuscript.
-      https://hexagonmath.org/2611.01509v1#provenance
+    tool_setup: Under human direction Codex developed the proof and drafted the manuscript. https://hexagonmath.org/2611.01509v1#provenance
   - method: other
     models: []
-    tool_setup: A separate AI reviewer audited the November 30, 2026 reader draft
-      before the clarifications on carries and rounding order. It checked
-      Theorems 1–3, the order of limits in the digit-disagreement formula and
-      the exposition. It independently reproduced all four certificate integers
-      using arbitrary-precision arithmetic.
-      https://github.com/twinheterodox/lambert-series-and-recurrences/blob/529e949b5678f768c842f99e5d6d0c7071282673/prime-square-lambert-digits/review/scope.txt
+    tool_setup: A separate AI reviewer audited the November 30, 2026 reader draft before the clarifications
+      on carries and rounding order. It checked Theorems 1–3, the order of limits in the digit-disagreement
+      formula and the exposition. It independently reproduced all four certificate integers using
+      arbitrary-precision arithmetic. https://github.com/twinheterodox/lambert-series-and-recurrences/blob/529e949b5678f768c842f99e5d6d0c7071282673/prime-square-lambert-digits/review/scope.txt
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Codex developed the Lean proofs with Mathlib and Comparator, including an alternative
+      finite count for Theorem 1. Lean checks all integer inequalities used for the numerical interval.
   spend_usd: not tracked
-  notes: The first two entries concern the manuscript. The final entry covers the
-    subsequent Lean formalization.
+  notes: The first two entries concern the manuscript. The final entry covers the subsequent Lean
+    formalization.
 fidelity:
-  divergences: A closed subgroup of the product of all residue groups carries normalized Haar
-    measure. The statement of weak convergence uses N+1 samples. Frequencies use the first
-    N positions. The coefficient at zero contributes zero. Mean rigidity along factorials gives
-    singularity by bounding every common submeasure with Lebesgue measure. The shift limit
-    allows any sequence of shifts eventually divisible by each active exponent. The final numerical
-    bound assumes two finite reciprocal sums and two finite grid estimates over a complete
-    period. The convolution and its integer totals are external calculations. The proof guide
-    explains each input. Proof placeholders appear only in the separate Challenge.
+  divergences: A closed subgroup of the product of all residue groups carries normalized Haar measure.
+    The statement of weak convergence uses N+1 samples. Frequencies use the first N positions. The
+    coefficient at zero contributes zero. Mean rigidity along factorials gives singularity by bounding
+    every common submeasure with Lebesgue measure. The shift limit allows any sequence of shifts
+    eventually divisible by each active exponent. The numerical proof keeps the 14-bit grid. It
+    uses primes through 30,000, a band of 465 cells and nonnegative lower sums truncated at seven
+    nonzero shifts from primes above 3. The proof establishes the same interval independently of
+    the manuscript’s four intermediate totals and its Python programs. Only the separate Challenge
+    contains placeholders.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
+    the proof library.
 alignment:
   namespace: LambertDigits
   statements:
@@ -145,7 +141,7 @@ alignment:
     lean: LambertDigits.propagation
     module: LambertDigitsSolution
     status: proved
-  - source: Theorem 1, numerical enclosure under four finite estimates
+  - source: Theorem 1, lower and upper bounds on the limiting frequency of ones
     lean: LambertDigits.prime_bounds
     module: LambertDigitsSolution
     status: proved
@@ -219,7 +215,7 @@ alignment:
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.
 related_formalizations:
-- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean
   relationship: builds-on
-  note: Imports SparseLambert.Relations for the rationality criterion, convergence, prefix
-    estimates and arithmetic progression bounds. This snapshot includes the dependency.
+  note: Imports SparseLambert.Relations for the rationality criterion, convergence, prefix estimates
+    and arithmetic progression bounds. This snapshot includes the dependency.
