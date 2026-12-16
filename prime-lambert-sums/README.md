@@ -9,13 +9,13 @@ Give each prime $p$ a sign $\varepsilon_p\in\{-1,1\}$. Theorem 1(i) proves that 
 
 ## Lean formalization
 
-[Hexagon 2611.01221v1](https://hexagonmath.org/2611.01221v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/24329a38b5271205af69693528a6d8cd117258c0/prime-lambert-sums/lean/README.md)
+[Hexagon 2611.01221v1](https://hexagonmath.org/2611.01221v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/942197783ca52f84e91619179c66c7b5156cd452/prime-lambert-sums/lean/README.md)
 
-Lean proves the common-modulus decomposition with its finite correction, the binary tail identities and the finite phase argument. The signed irrationality and class independence results are conditional on explicit sampling and moment estimates.
+Lean proves Theorem 1, the bounded-weight criteria, infinite dimension and Corollary 3. The proof applies the later theorem on prime Lambert sums at a single power. It also checks the earlier finite phase argument under explicit bounds on the sample and model.
 
 ## Reproducing the paper and its checks
 
-Run `make -B` from this directory to rebuild the seven-page PDF. The build uses GNU Make and pdfLaTeX with Latin Modern, microtype, the AMS packages, enumitem, geometry, xcolor, and hyperref.
+Run `make -B` from this directory to rebuild the eight-page PDF. The build uses GNU Make and pdfLaTeX with Latin Modern, microtype, the AMS packages, enumitem, geometry, xcolor, and hyperref.
 
 Run `make check` with Python 3.9 or later. Both programs use the standard library.
 

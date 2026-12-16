@@ -543,14 +543,15 @@ respectively. Over all
 predicted by \eqref{eq:variance}.
 
 \section*{Lean}
-The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/24329a38b5271205af69693528a6d8cd117258c0/prime-lambert-sums/lean/README.md}{Lean formalization} checks the binary expansion,
-prime dilation, interpolation and covariance bounds, and the transfer
-and decay estimates for the phase. It proves the exact refinement
-identity, including the correction at primes dividing the modulus.
-For Theorem~\ref{thm:main}, Lean assumes finite sampling estimates
-on the discarded terms, the independent residue model, its variance
-and the moment discrepancies. The analytic argument establishing
-these estimates remains outside the formalization.
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/942197783ca52f84e91619179c66c7b5156cd452/prime-lambert-sums/lean/README.md}{Lean formalization} proves Theorem~\ref{thm:main},
+both bounded-weight criteria, infinite dimension across moduli and
+the refinement formula with its exact rationality test. It specializes
+a later theorem on prime Lambert sums to base two and a single power.
+For bounded integer weights, infinitely many nonzero prime terms already
+suffice for irrationality. Dirichlet's theorem supplies those primes
+in each reduced class. This argument avoids the sampling estimates
+used here. Lean also checks the finite phase argument under explicit
+bounds on the sample and model.
 
 \begin{thebibliography}{9}
 \setlength{\itemsep}{0.22em}
