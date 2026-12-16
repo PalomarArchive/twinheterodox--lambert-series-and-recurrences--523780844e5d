@@ -1,9 +1,9 @@
 version: v0.4
 project:
   name: Higher weighted Lucas sums and even q-beta values
-  description: An integer descent at reciprocal quadratic units and a quadratic-rate linear
-    independence criterion. The higher q-beta and Lucas rank bounds are conditional on explicit
-    residue, denominator and growth inputs.
+  description: For every integral trace at a real reciprocal base greater than one, Lean proves
+    the rank inequality for even q-beta values, rank at least three through weight twenty, an independent
+    triple and the square-root lower limit. The Lucas conclusions hold for every positive stride.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -33,9 +33,10 @@ sources:
   id: https://arxiv.org/abs/0811.4287v1
   type: paper
   relationship: background
-  note: External residue, denominator and size estimates used to formulate the hypotheses.
-- title: Séries hypergéométriques basiques, q-analogues des valeurs de la fonction zêta et
-    séries d’Eisenstein
+  note: The paper uses these q-beta forms. Lean constructs a separate family of rational functions
+    and proves the required bounds directly.
+- title: Séries hypergéométriques basiques, q-analogues des valeurs de la fonction zêta et séries
+    d’Eisenstein
   authors:
   - C. Krattenthaler
   - T. Rivoal
@@ -57,8 +58,7 @@ sources:
   id: https://www.mathnet.ru/eng/vmumm4058
   type: paper
   relationship: background
-  note: The version for quadratic rates and a distinguished unit coordinate is proved in this
-    project.
+  note: The version for quadratic rates and a distinguished unit coordinate is proved in this project.
 - title: A weighted reciprocal Lucas sum lies outside ℚ(√5)
   authors:
   - twinheterodox
@@ -79,8 +79,8 @@ related_formalizations:
   note: Imports the exclusion theorem and the Lucas specialization from WeightedLucas.
 - id: https://github.com/twinheterodox/dirichlet-series/tree/baff58e0d2a8b2afff6901cf280bb9865feb407b/even-beta-independence/lean
   relationship: adapts
-  note: Reuses the simultaneous approximation and rational coordinate arguments in three files
-    under Apache-2.0.
+  note: Reuses the simultaneous approximation and rational coordinate arguments in three files under
+    Apache-2.0.
 - id: https://github.com/uplift-universal-inc/q-catalan-irrationality/tree/92b487d16bf83c7246defbd5a37195f7c34ec505/lean
   relationship: builds-on
   note: Transitive dependency of the imported weight-two theorem. Adapts the QCatalan determinant
@@ -94,9 +94,9 @@ related_formalizations:
   note: Transitive dependency of the imported weight-two theorem. Adapts the QZeta3 determinant,
     specialization and cyclotomic pole estimates.
 status:
-  scope: Ten statements. The quadratic-rate criterion, the algebra of inversion and the specialization
-    to integers are proved. The applications in Theorems 1 and 2 require the explicit hypotheses
-    Inputs or Family. Only the separate Challenge has proof placeholders.
+  scope: Sixteen statements cover both theorems of Hexagon 2611.00942v1, including the general rank
+    estimate, infinite dimension and every positive Lucas stride. The convergence, integer forms
+    and growth bounds are proved. Only the separate Challenge contains placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -109,27 +109,32 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Developed the argument and wrote the paper and coefficient checker under human
-      direction. An independent AI reviewer checked the descent, analytic bounds, finite rank
-      and asymptotic constant. See https://hexagonmath.org/2611.00942v1#provenance
+    tool_setup: Developed the argument and wrote the paper and coefficient checker under human direction.
+      An independent AI reviewer checked the descent, analytic bounds, finite rank and asymptotic
+      constant. See https://hexagonmath.org/2611.00942v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Codex constructed and formalized the alternative integer forms, wrote the statement
+      file, checked the proof and reviewed coverage using Lean, Mathlib, the two sibling projects
+      and Comparator.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
 fidelity:
-  divergences: The inversion and integrality lemmas are at the two real embeddings. The coefficient
-    of each pole sum uses the combined residue law. The exact construction, residue law, simultaneous
-    polynomial clearing, reciprocity of the cyclotomic product and the analytic estimates including
-    the height of the centered multiplier are hypotheses. Inputs uses the scale k² for odd
-    n = 2k+1. Series use total real sums. Convergence for the higher weights is outside the
-    scope. The asymptotic statement is the eventual lower bound for every smaller constant.
+  divergences: The parameter b is 1/q. Index zero denotes the constant 1. The lower limit uses eventual
+    inequalities for every smaller constant along A = 2m+1. The two supporting algebraic implications
+    explicitly assume a combined residue presentation and, for centering, simultaneous clearing.
+    The applications require neither as an input. Lean uses 2k signed odd poles and a different
+    clearing product. It proves decay r(A−2r)−7A/8 and coefficient cost at most r²+5A/8 on the scale
+    4k² log b, then derives the original general rank bound by comparison and independence of the
+    first pair. It does not reconstruct the specific Jouhet–Mosaki coefficients or prove the auxiliary
+    cyclotomic asymptotics for that family.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: The statement file uses only Mathlib imports. The weight-two result is proved in the local
+    WeightedLucas dependency. Its transitive dependencies and the adapted approximation arguments
+    are listed above.
 alignment:
   namespace: HigherLucas
   statements:
@@ -145,34 +150,58 @@ alignment:
     lean: HigherLucas.center
     module: HigherLucasSolution
     status: proved
-  - source: Sections 2 and 3, assembly of small integer forms
-    lean: HigherLucas.forms_of_inputs
+  - source: Section 1, absolute convergence for every nonnegative numerator power
+    lean: HigherLucas.converges
     module: HigherLucasSolution
     status: proved
-  - source: Section 4, rank bound
+  - source: Section 1, series for even q-beta values
+    lean: HigherLucas.as_q_beta
+    module: HigherLucasSolution
+    status: proved
+  - source: Section 1, smaller root for each integer trace at least three
+    lean: HigherLucas.trace_root
+    module: HigherLucasSolution
+    status: proved
+  - source: Section 1, denominator recurrence
+    lean: HigherLucas.recurrence_eq
+    module: HigherLucasSolution
+    status: proved
+  - source: Sections 2–4, integer forms with directly proved estimates from an alternative construction
+    lean: HigherLucas.small_forms
+    module: HigherLucasSolution
+    status: proved
+  - source: Section 4, rank inequality for each admissible r
     lean: HigherLucas.rank_bound
     module: HigherLucasSolution
     status: proved
-  - source: Theorem 2, finite rank under the stated inputs
+  - source: Theorem 2, rank at least three at A = 21
     lean: HigherLucas.rank_three
     module: HigherLucasSolution
     status: proved
-  - source: Theorem 2, independent triple under the stated inputs
+  - source: Theorem 2, independent triple through weight twenty
     lean: HigherLucas.triple
     module: HigherLucasSolution
     status: proved
-  - source: Theorem 2, asymptotic bound under the stated inputs
+  - source: Theorem 2, square-root lower limit
     lean: HigherLucas.asymptotic
     module: HigherLucasSolution
     status: proved
-  - source: Section 4, infinite rational dimension under the stated inputs
+  - source: Section 4, infinite rational dimension
     lean: HigherLucas.infinite
     module: HigherLucasSolution
     status: proved
-  - source: Theorem 1, arbitrary positive stride under the stated inputs
+  - source: Section 1, absolute convergence for every positive Lucas stride
+    lean: HigherLucas.stride_converges
+    module: HigherLucasSolution
+    status: proved
+  - source: Theorem 1, identification of Lucas sums at even powers of the golden ratio
+    lean: HigherLucas.stride_value
+    module: HigherLucasSolution
+    status: proved
+  - source: Theorem 1, independent triple and infinite dimension for every positive stride
     lean: HigherLucas.lucas
     module: HigherLucasSolution
     status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib. The imported WeightedLucas proof
-  includes work adapted from QCatalan and QZeta3 in its dependency tree. See the corresponding
-  notices. The approximation files are adapted from the even beta independence project.
+acknowledgements: Prepared with Codex using Lean and Mathlib. The imported WeightedLucas proof includes
+  work adapted from QCatalan and QZeta3 in its dependency tree. See the corresponding notices. The
+  approximation files are adapted from the even beta independence project.

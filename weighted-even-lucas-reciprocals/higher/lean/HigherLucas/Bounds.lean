@@ -1,64 +1,69 @@
 module
 
-public import HigherLucas.Values
+public import HigherLucas.Compare
+public import WeightedLucas.Strides
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 noncomputable section
 namespace HigherLucas
-open Real Filter Finset
+open Real IntermediateField Submodule
 
 
-theorem forms_of_inputs (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (m r : ℕ) (hi : Inputs b m r) :
-    Forms (first (value b) m) (4*log b*decay (2*m+1) r) (4*log b*cost (2*m+1) r) := by
-  intro ε he
-  filter_upwards [hi (ε/2) (by positivity)] with k hk
-  obtain ⟨p,p',f,g,h,l,hg,hp,⟨hl,hu⟩,hp',hs,hs'⟩ := hk
-  let x := b⁻¹
-  let e := (2*k+1)*(r-1)
-  let C := centered x f (2*m).factorial h
-  have hx : 0 < x := inv_pos.mpr (by linarith)
-  have hx' : x < 1 := inv_lt_one_of_one_lt₀ hb
-  have ht' : x+x⁻¹=t := by rw [show x = b⁻¹ from rfl,inv_inv,ht,add_comm]
-  have hc (j : Fin (m+1)) : ∃ M : ℤ, C*x^e*p j = M := by
-    rw [mul_assoc]
-    exact center x hx hx' t ht' (2*k+1) e ⟨k,rfl⟩ _ _ (hp j).1 f g _ h l hg (hp j).2
-  choose L hL using hc
-  refine ⟨L,?_,?_⟩
-  · intro j
-    rw [← hL,abs_mul]
-    apply (mul_le_mul hu (hp' j) (abs_nonneg _) (exp_pos _).le).trans
-    rw [← exp_add,cost]; apply le_of_eq;congr 1;ring
-  simp only [← hL, mul_assoc (C*x^e), ← mul_sum]
-  rw [abs_mul]
-  constructor
-  · apply LE.le.trans _ (mul_le_mul hl hs (exp_pos _).le (abs_nonneg _))
-    rw [← exp_add,decay]; apply le_of_eq;congr 1;ring
-  · apply (mul_le_mul hu hs' (abs_nonneg _) (exp_pos _).le).trans
-    rw [← exp_add,decay]; apply le_of_eq;congr 1;ring
+theorem first_pair (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) :
+    LinearIndependent ℚ ![value b 1, (1:ℝ)] := by
+  obtain ⟨hi,hc⟩ := WeightedLucas.quadratic hb ht
+  have h := WeightedLucas.exclusion b hi hb hc
+  have he : value b 1 = WeightedLucas.beta b := by simp [value,WeightedLucas.beta]
+  rw [he,linearIndependent_fin2]
+  refine ⟨one_ne_zero,fun r hr ↦ h ?_⟩
+  change r • (1:ℝ) = WeightedLucas.beta b at hr
+  rw [← hr]
+  exact ℚ⟮b⟯.toSubalgebra.toSubmodule.smul_mem r (one_mem ℚ⟮b⟯)
 
 theorem cost_pos (m r : ℕ) : 0 < cost (2*m+1) r := by
   have hp : 0 < 6*((2:ℝ)*m+1)-2 := by linarith [(Nat.cast_nonneg (α:=ℝ) m)]
   unfold cost height
   positivity
 
-theorem rank_bound (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (m r : ℕ) (hi : Inputs b m r) (ha : 0 < decay (2*m+1) r) :
-    1 + decay (2*m+1) r / cost (2*m+1) r ≤ (rho (value b) m : ℝ) := by
-  have hw : 0 < 4*log b := by have := log_pos hb; positivity
-  have h := nesterenko _ (0 : Fin (m+1)) (by simp [first,value]) _ _
-    (mul_pos hw ha) (mul_pos hw (cost_pos m r)) (forms_of_inputs b hb t ht m r hi)
-  rw [mul_div_mul_left _ _ hw.ne'] at h
-  exact h
+lemma pair_rank (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) (m : ℕ) (hm : 1 ≤ m) :
+    2 ≤ rho (value b) m := by
+  let v : Fin 2 → ℝ := ![value b 1,1]
+  have hv : LinearIndependent ℚ v := first_pair b hb t ht
+  have hs : span ℚ (Set.range v) ≤ valueSpan (first (value b) m) := by
+    apply span_mono
+    rintro _ ⟨i,rfl⟩
+    fin_cases i
+    · exact ⟨⟨1, by omega⟩,rfl⟩
+    · exact ⟨⟨0, by omega⟩,by simp [v,first,value]⟩
+  let _ := Module.Finite.span_of_finite ℚ (Set.finite_range (first (value b) m))
+  unfold valueSpan at hs
+  have H := Submodule.finrank_mono hs
+  rw [finrank_span_eq_card hv,Fintype.card_fin] at H
+  exact H
 
-theorem rank_three (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (hi : Inputs b 10 3) : 3 ≤ rho (value b) 10 := by
+theorem rank_bound (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
+    (m r : ℕ) (hr : 1 ≤ r) (hm : r ≤ m) :
+    1 + decay (2*m+1) r / cost (2*m+1) r ≤ (rho (value b) m : ℝ) := by
+  rcases le_or_gt (decay (2*m+1) r) (cost (2*m+1) r) with hc|hc
+  · have h₀ := (div_le_one (cost_pos m r)).mpr hc
+    have h₂ : (2:ℝ) ≤ rho (value b) m := by exact_mod_cast pair_rank b hb t ht m (hr.trans hm)
+    linarith
+  have h : Base b := ⟨hb, t, ht.symm⟩
+  have H := comparison (by linarith [Nat.cast_nonneg (α:=ℝ) m]) (by exact_mod_cast hr)
+    (by rcases eq_or_lt_of_le hr with e|e
+        · left; exact_mod_cast e.symm
+        · right; exact_mod_cast e) hc
+  exact (add_le_add_right H.2 1).trans (direct_rank h hr hm H.1)
+
+theorem rank_three (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) :
+    3 ≤ rho (value b) 10 := by
   have hc := cost_pos 10 3
   have hd : cost (2*(10:ℕ)+1) (3:ℕ) < decay (2*(10:ℕ)+1) (3:ℕ) := by
     norm_num [cost,decay,height]
     field_simp
     nlinarith [pi_gt_d2]
-  have h := rank_bound b hb t ht 10 3 hi (hc.trans hd)
+  have h := rank_bound b hb t ht 10 3 (by decide) (by decide)
   have h' := (one_lt_div hc).mpr hd
   have : (2:ℝ) < rho (value b) 10 := by linarith
   exact_mod_cast this

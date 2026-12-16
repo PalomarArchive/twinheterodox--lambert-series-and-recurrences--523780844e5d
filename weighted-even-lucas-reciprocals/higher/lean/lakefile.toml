@@ -13,6 +13,7 @@ path = "../../lean"
 
 [[lean_lib]]
 name = "HigherLucas"
+leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "HigherLucasChallenge"
@@ -20,4 +21,5 @@ roots = ["HigherLucasChallenge"]
 
 [[lean_lib]]
 name = "HigherLucasSolution"
+leanOptions = { warningAsError = true }
 roots = ["HigherLucasSolution"]

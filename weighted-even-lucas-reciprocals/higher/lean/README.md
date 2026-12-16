@@ -1,25 +1,39 @@
 # Higher weighted Lucas sums and even q-beta values
 
-[Hexagon 2611.00942v1](https://hexagonmath.org/2611.00942v1) · [Manuscript](../../paper/higher-weight-lucas-sums.tex) · [Statements](HigherLucasChallenge.lean) · [Metadata](formalization.yaml)
+[Hexagon 2611.00942v1](https://hexagonmath.org/2611.00942v1) · [Paper](../../output/pdf/higher-weight-lucas-sums.pdf) · [Statements](HigherLucasChallenge.lean) · [Proof library](HigherLucas/) · [Metadata](formalization.yaml)
 
-The main applications are **conditional**. The input is a family of real linear forms satisfying explicit identities and bounds. Lean proves how these data yield ordinary integer forms and how the forms force independent Lucas sums.
+For every positive integer $a$, set $B_j(a)=\sum_{n\ge1} n^{2j-1}/L_{2an}$. Lean proves that for some $2\le j\le10$ the three numbers $1,B_1(a),B_j(a)$ are linearly independent over the rationals. The span of all these weighted sums has infinite dimension.
 
-## Scope of the ten targets
+The same proof works at every integral trace $b+b^{-1}=t$ with $b>1$. Here $q=1/b$ and $A=2m+1$. The rational rank through weight 20 is at least three. The lower limit of the rank divided by $\sqrt A$ is at least $\pi/\sqrt{\pi^2+24}$.
 
-| Source | Lean declarations | What is checked |
+## What Lean proves
+
+| Source | Declarations | Scope |
 | --- | --- | --- |
-| Section 4 | [nesterenko](HigherLucas/Rank.lean) | A quadratic-rate independence criterion for a real vector containing 1. The argument uses simultaneous approximation, fixed rational coordinates and a first crossing. |
-| Lemma 3 | [inversion](HigherLucas/Inversion.lean) | Odd-index reflection of a combined residue sum, including the exchanged tails of the constant term. |
-| Lemma 4 | [center](HigherLucas/Center.lean) | A reciprocal multiplier and simultaneous clearing at two embeddings give an integer at an integral trace. [Trace](HigherLucas/Trace.lean) writes both evaluations with the same two integer coordinates. |
-| Sections 2 to 4 | [forms_of_inputs, rank_bound, rank_three](HigherLucas/Bounds.lean) | Assembly of the integer forms, the rank inequality and its specialization at $A=21$, $r=3$. |
-| Theorem 2 | [triple](HigherLucas/Triple.lean) | Some higher weight through twenty is independent of 1 and the weight-two value. This uses the [weight-two exclusion](../../lean/WeightedLucas/Theorem.lean). |
-| Theorems 1 and 2 | [asymptotic, infinite, lucas](HigherLucas/Main.lean) | The lower limit $\pi/\sqrt{\pi^2+24}$, infinite dimension and the Lucas specialization for every positive stride. [Scale](HigherLucas/Scale.lean) handles the integer part in the optimizing choice of $r$. |
+| Section 1 | [converges, as_q_beta](HigherLucas/Convergence.lean), [trace_root, recurrence_eq](HigherLucas/Applications.lean) | Absolute convergence, the even q-beta series, the smaller root for $t\ge3$ and the trace recurrence. |
+| Lemmas 3 and 4 | [inversion](HigherLucas/Inversion.lean), [center](HigherLucas/Center.lean) | The algebraic implications for a combined residue presentation and simultaneous polynomial clearing at two embeddings. The direct construction below supplies its own descent. |
+| Sections 2–4 | [small_forms](HigherLucas/Applications.lean), [nesterenko](HigherLucas/Rank.lean) | Integer forms for every $1\le r\le m$ and the quadratic-rate criterion with a constant coordinate. |
+| Section 4 and Theorem 2 | [rank_bound, rank_three](HigherLucas/Bounds.lean), [triple](HigherLucas/Triple.lean) | The manuscript's full rank inequality, its specialization at $A=21$ and an independent triple. The first pair uses the proved [weight-two exclusion](../../lean/WeightedLucas/Theorem.lean). |
+| Theorem 2 | [asymptotic, infinite](HigherLucas/Main.lean) | Eventual lower bounds for every smaller constant, along all odd weights, and infinite rational dimension. |
+| Theorem 1 | [stride_converges](HigherLucas/Applications.lean), [stride_value, lucas](HigherLucas/Main.lean) | Absolute convergence, the identification at even powers of the golden ratio and both conclusions for every positive stride. |
 
-## Hypotheses
+## How the proof obtains the rank bound
 
-[Values](HigherLucas/Values.lean) sets $b=1/q$, $A=2m+1$ and $n=2k+1$. Index zero is the constant 1. The other coordinates are real series expressed with the denominator $b^i+b^{-i}$. The proof uses total sums and does not establish convergence of the higher-weight series.
+The proof uses a different family of rational functions from the one in the paper. For $k\ge2$ put $N=2kr$ and $d=kA-N-1$. Evaluate the following function at $T=b^{-2j}$ with alternating signs, starting at $j=1$.
 
-For each error tolerance, `Inputs` requires data at every sufficiently large $k$. These include the residue presentations at both embeddings, a reciprocal identity for the product, simultaneous clearing by integer polynomials, and exponential estimates for the centered multiplier including $q^e$, the coefficients and the value of the form. The estimates use the $k^2$ scale. The construction of the Jouhet–Mosaki forms, the cyclotomic identities and the analytic estimates remain external. The finite conclusion uses one pair of parameters. `Family` supplies the inputs for all $1\le r\le m$.
+$$
+R(T)=\frac{T^d(1-T^2)\prod_{i=1}^N(1-b^{2i}T)(1-b^{-2i}T)}
+{\prod_{i=1}^k ((1-b^{2i-1}T)(1-b^{1-2i}T))^A}.
+$$
+
+1. [Partial fractions](HigherLucas/Resolve.lean) and [inversion](HigherLucas/Symmetry.lean) pair the poles. Summing the [shifted kernels](HigherLucas/Correction.lean) gives a [linear form](HigherLucas/Combination.lean) in 1 and the first $m$ even q-beta values.
+2. Write $D_i=b^i-b^{-i}$. The clearing multiplier is
+   $(2m)!D_1^{k+1}(\prod_{i=1}^{2k}D_i\prod_{i=k+1}^{2k}D_i)^A$.
+   [Gaussian products](HigherLucas/Gaussian.lean) and [local coefficient clearing](HigherLucas/EntryClear.lean) control the two embeddings. [Descent](HigherLucas/Descent.lean) gives [ordinary integer coefficients](HigherLucas/Vector.lean).
+3. The first $N$ samples vanish. [Tail domination](HigherLucas/Dominance.lean) prevents cancellation at the next one. On the scale $4k^2\log b$, the logarithm of the absolute form tends to $-r(A-2r)+7A/8$. The logarithm of the largest absolute coefficient has upper limit at most $r^2+5A/8$. See the [two-sided estimate](HigherLucas/DecayBound.lean) and the [coefficient bound](HigherLucas/VectorBound.lean).
+4. [Comparison](HigherLucas/Compare.lean) recovers the paper's rank inequality whenever its right side exceeds two. Independence of the first pair covers the other cases. [Optimization](HigherLucas/Scale.lean) gives the stated asymptotic constant.
+
+The construction proves the conclusions without assuming the original cyclotomic degree and residue estimates. Those particular intermediate calculations in the paper are outside this proof.
 
 ## Reproduction
 

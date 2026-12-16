@@ -95,59 +95,80 @@ def height (A r : ℝ) := (6*A-2)/π^2 + 2*r/3
 def decay (A r : ℝ) := r*(A-2*r) - height A r
 def cost (A r : ℝ) := (A+4*r^2)/4 + height A r
 
-/-- Unscaled real data required of an odd-index family. The presentations
-and clearing conditions are imposed on both embeddings before any
-descent. The last three estimates are on the k² scale, n = 2k+1. -/
-def DataAt (b : ℝ) (m r k : ℕ) (δ : ℝ) : Prop :=
-  let n := 2*k+1
-  let A := (2:ℝ)*m+1
-  let w := 4 * log b
-  let e := n*(r-1)
-  let x := b⁻¹
-  let a := (2*m).factorial
-  ∃ (p p' : Fin (m+1) → ℝ) (f g : ℝ) (h : ℕ) (l : ℤ),
-    (x-1)*f = x^(2*h)*((x⁻¹-1)*g) ∧
-    (∀ j, Presented x n e (p j) (p' j) ∧ Clearing x f g a l (p j) (p' j)) ∧
-    (exp ((w*height A r-δ)*k^2) ≤ |centered x f a h * x^e| ∧
-    |centered x f a h * x^e| ≤ exp ((w*height A r+δ)*k^2)) ∧
-    (∀ j, |p j| ≤ exp ((w*((A+4*(r:ℝ)^2)/4)+δ)*k^2)) ∧
-    (exp ((-w*r*(A-2*r)-δ)*k^2) ≤ |∑ j, p j * first (value b) m j| ∧
-    |∑ j, p j * first (value b) m j| ≤ exp ((-w*r*(A-2*r)+δ)*k^2))
+def directDecay (A r : ℝ) := r*(A-2*r)-7*A/8
 
-def Inputs (b : ℝ) (m r : ℕ) :=
-  ∀ δ : ℝ, 0 < δ → ∀ᶠ k : ℕ in atTop, DataAt b m r k δ
+def directCost (A r : ℝ) := r^2+5*A/8
 
-def Family (b : ℝ) := ∀ m r : ℕ, 1 ≤ r → r ≤ m → Inputs b m r
-
-theorem forms_of_inputs (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (m r : ℕ) (hi : Inputs b m r) :
-    Forms (first (value b) m) (4*log b*decay (2*m+1) r) (4*log b*cost (2*m+1) r) := by
+/-- Absolute convergence for every nonnegative numerator power. -/
+theorem converges (b : ℝ) (hb : 1 < b) (k : ℕ) :
+    Summable fun i : ℕ ↦ ‖((i : ℝ) + 1)^k / (b^(i+1) + (b^(i+1))⁻¹)‖ := by
   sorry
 
+/-- Identification with the even q-beta series, with b equal to the reciprocal of q. -/
+theorem as_q_beta (q : ℝ) (hq : 0 < q) (j : ℕ) (hj : 1 ≤ j) :
+    value q⁻¹ j = ∑' i : ℕ, ((i : ℝ) + 1)^(2*j-1) * q^(i+1) / (1 + q^(2*(i+1))) := by
+  sorry
+
+/-- The smaller root has reciprocal of integral trace. -/
+theorem trace_root (t : ℕ) (ht : 3 ≤ t) :
+    let q := ((t:ℝ)-√((t:ℝ)^2-4))/2
+    0 < q ∧ q < 1 ∧ (t:ℝ) = q⁻¹+q := by
+  sorry
+
+def recurrence (t n : ℕ) : ℝ :=
+  (Nat.rec (motive := fun _ ↦ ℝ × ℝ) (1+1,t)
+    (fun _ v ↦ (v.2, (t:ℝ)*v.2-v.1)) n).1
+
+/-- The denominator recurrence in Section 1. -/
+theorem recurrence_eq (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) (n : ℕ) :
+    recurrence t n = b^n + (b^n)⁻¹ := by
+  sorry
+
+/-- Alternative proof of the integer forms estimates, using a different family of rational functions. -/
+theorem small_forms (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
+    (m r : ℕ) (hr : 1 ≤ r) (hm : r ≤ m) :
+    Forms (first (value b) m) (4*log b*directDecay (2*m+1) r)
+      (4*log b*directCost (2*m+1) r) := by
+  sorry
+
+/-- The general rank inequality of Section 4 for every admissible parameter. -/
 theorem rank_bound (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (m r : ℕ) (hi : Inputs b m r) (ha : 0 < decay (2*m+1) r) :
+    (m r : ℕ) (hr : 1 ≤ r) (hm : r ≤ m) :
     1 + decay (2*m+1) r / cost (2*m+1) r ≤ (rho (value b) m : ℝ) := by
   sorry
 
-theorem rank_three (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (hi : Inputs b 10 3) : 3 ≤ rho (value b) 10 := by
+/-- Theorem 2 at A = 21. -/
+theorem rank_three (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) :
+    3 ≤ rho (value b) 10 := by
   sorry
 
-theorem triple (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (hi : Inputs b 10 3) :
+/-- Theorem 2, three independent values including the constant coordinate. -/
+theorem triple (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) :
     ∃ j : ℕ, 2 ≤ j ∧ j ≤ 10 ∧ LinearIndependent ℚ ![value b j,value b 1,(1:ℝ)] := by
   sorry
 
+/-- Theorem 2, lower limit expressed as eventual strict inequalities along odd A. -/
 theorem asymptotic (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (hf : Family b) (c : ℝ) (hc : c < π/√(π^2+24)) :
+    (c : ℝ) (hc : c < π/√(π^2+24)) :
     ∀ᶠ m : ℕ in atTop, c < (rho (value b) m:ℝ) / √(2*(m:ℝ)+1) := by
   sorry
 
-theorem infinite (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (hf : Family b) : ¬ Module.Finite ℚ (valueSpan (value b)) := by
+/-- Infinite dimension for every positive reciprocal base of integral trace greater than one. -/
+theorem infinite (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) :
+    ¬ Module.Finite ℚ (valueSpan (value b)) := by
   sorry
 
-theorem lucas (a : ℕ) (ha : 1 ≤ a) (hf : Family (φ^(2*a))) :
+/-- Absolute convergence at each positive Lucas stride. -/
+theorem stride_converges (a : ℕ) (ha : 1 ≤ a) (k : ℕ) :
+    Summable fun i : ℕ ↦ ‖((i:ℝ)+1)^k / (WeightedLucas.lucas (2*a*(i+1)):ℝ)‖ := by
+  sorry
+
+/-- Specialization at even powers of the golden ratio. -/
+theorem stride_value (a : ℕ) : lucasValue a = value (φ^(2*a)) := by
+  sorry
+
+/-- Theorem 1, independence and infinite dimension for every positive Lucas stride. -/
+theorem lucas (a : ℕ) (ha : 1 ≤ a) :
     (∃ j : ℕ, 2 ≤ j ∧ j ≤ 10 ∧ LinearIndependent ℚ ![lucasValue a j,lucasValue a 1,(1:ℝ)]) ∧
     ¬ Module.Finite ℚ (valueSpan (lucasValue a)) := by
   sorry

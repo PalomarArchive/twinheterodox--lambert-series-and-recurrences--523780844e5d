@@ -10,23 +10,11 @@ namespace HigherLucas
 open Real IntermediateField Submodule
 
 
-theorem first_pair (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) :
-    LinearIndependent ℚ ![value b 1, (1:ℝ)] := by
-  obtain ⟨hi,hc⟩ := WeightedLucas.quadratic hb ht
-  have h := WeightedLucas.exclusion b hi hb hc
-  have he : value b 1 = WeightedLucas.beta b := by simp [value,WeightedLucas.beta]
-  rw [he,linearIndependent_fin2]
-  refine ⟨one_ne_zero,fun r hr ↦ h ?_⟩
-  change r • (1:ℝ) = WeightedLucas.beta b at hr
-  rw [← hr]
-  exact ℚ⟮b⟯.toSubalgebra.toSubmodule.smul_mem r (one_mem ℚ⟮b⟯)
-
-theorem triple (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹)
-    (hi : Inputs b 10 3) :
+theorem triple (b : ℝ) (hb : 1 < b) (t : ℕ) (ht : (t:ℝ) = b+b⁻¹) :
     ∃ j : ℕ, 2 ≤ j ∧ j ≤ 10 ∧ LinearIndependent ℚ ![value b j,value b 1,(1:ℝ)] := by
   let v : Fin 2 → ℝ := ![value b 1,1]
   have hv : LinearIndependent ℚ v := first_pair b hb t ht
-  have hh := rank_three b hb t ht hi
+  have hh := rank_three b hb t ht
   by_contra! h
   have hs : valueSpan (first (value b) 10) ≤ span ℚ (Set.range v) := by
     apply span_le.mpr

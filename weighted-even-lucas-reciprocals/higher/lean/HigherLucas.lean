@@ -1,3 +1,3 @@
 module
 
-public import HigherLucas.Main
+public import HigherLucas.Applications
