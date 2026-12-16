@@ -4,6 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
+- [Reciprocal mass of rational Lambert sums](reciprocal-mass/output/pdf/reciprocal-mass.pdf) · [Source and checks](reciprocal-mass/README.md)
 - [Rational subsums with fixed sparse Mersenne shifts](fixed-mersenne-shifts/output/pdf/fixed-mersenne-shifts.pdf) · [Source and checks](fixed-mersenne-shifts/README.md)
 - [Sparse changes of denominator in reciprocal Mersenne sums](sparse-mersenne-shifts/output/pdf/sparse-mersenne-shifts.pdf) · [Source and checks](sparse-mersenne-shifts/README.md) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8325e9fe93c86865a27f9044797193641685acb6/sparse-mersenne-shifts/lean/README.md)
 - [Signed prime Lambert sums and independence in arithmetic progressions](prime-lambert-sums/output/pdf/prime-lambert-sums.pdf) · [Source and checks](prime-lambert-sums/) · [Lean](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/942197783ca52f84e91619179c66c7b5156cd452/prime-lambert-sums/lean/README.md)

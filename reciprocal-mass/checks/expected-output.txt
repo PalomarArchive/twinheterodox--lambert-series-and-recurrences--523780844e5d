@@ -1,0 +1,8 @@
+Members in blocks 3 through 12: 39100
+Powers of two and pairs of multipliers: [64, 128, 4096] 190
+Prime rank and prefix tests: 2520
+Record centres and shifted comparisons: 219 531939
+Averages over higher prime-power digits: 2400
+Exclusion families, added exclusions, prime deletions: 49152 360448 278528
+Intersection comparisons and truncation stages: 741 54
+Regroupings at powers of bases 2, 3 and 5: 15552

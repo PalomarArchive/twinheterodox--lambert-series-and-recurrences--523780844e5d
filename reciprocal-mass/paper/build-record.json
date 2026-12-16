@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-16",
+  "entry_point": "paper/reciprocal-mass.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 14,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/reciprocal-mass.tex": "905896180c7fe5b886ce895f589a4b4ea9e442fe90d9389e2dd01ab385eaf541",
+    "output/pdf/reciprocal-mass.pdf": "318f05789fb37388b9aafbf9d61a5e539345bbff825f36dadbe5dfe858449270",
+    "output/pdf/reciprocal-mass-checks.zip": "0b6932d1010985d7534c85cc72c7c15cde1e5b8335c8269cfa5302e01117518c"
+  }
+}

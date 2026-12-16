@@ -1,0 +1,1127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.10in,top=.93in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,booktabs,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Reciprocal mass of rational Lambert sums},
+ pdfsubject={A quantitative necessary condition for a counterexample to Erdős problem 257}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\loc}{S_*}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{16.5}{20}\selectfont\bfseries Reciprocal mass of rational Lambert sums\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+\begin{abstract}
+Let \(b\ge2\) be an integer and let \((a_d)\) be a bounded sequence of integers with
+infinite support \(S\). We prove that if \(\sum_{d\ge1}a_d/(b^d-1)\) is rational, then
+\[
+          R(x):=\sum_{\substack{d\in S\\d\le x}}\frac1d
+                  \ge c\,\frac{\log\log x}{\log\log\log x}
+\]
+for some \(c>0\) and all sufficiently large \(x\). This bounds the
+reciprocal mass required in a counterexample to Erd\H{o}s problem~257.
+If \(R(x)\) grows at most as a fixed power of \(\log\log x\),
+we prove the same bound for a restricted sum. For a suitable cutoff
+tending to infinity with \(x\), we require at least one prime factor
+above the cutoff. The product of the prime factors up to the cutoff,
+counted with multiplicity, must be \(O((\log\log\log x)^3)\).
+For any infinite \(S\) with \(\liminf_{x\to\infty}R(x)\log\log\log x/\log\log x=0\),
+we show that a rational linear combination of the Lambert sums over \(S\)
+at powers of \(b\) is rational exactly when grouping by exponent cancels
+all but finitely many terms. We also construct a set of composite
+exponents with counting function asymptotic to \(x/\log x\) and
+reciprocal mass \(\log\log x+O(1)\). For every infinite subset of
+this set, we prove that the Lambert sums at powers of \(b\), together
+with \(1\), are linearly independent over the rationals.
+\end{abstract}
+
+\section{How slowly can the reciprocal sum diverge?}\label{sec:intro}
+
+Erd\H{o}s asked whether
+\[
+                 L_2(A)=\sum_{d\in A}\frac1{2^d-1}
+\]
+is irrational for every infinite set \(A\) of positive integers
+\cite[p.~105]{E88}. This is Erd\H{o}s problem~257~\cite{Bloom}.
+Convergence of \(\sum_{d\in A}1/d\) suffices for irrationality
+\cite[p.~222]{E68}, \cite[Theorem~A.1]{Cook}. What if this sum diverges,
+but very slowly?
+
+For example, take
+\begin{equation}\label{eq:example}
+        d_n=\big\lceil n\log n\sqrt{\log\log n}\,\big\rceil,\qquad n\ge10.
+\end{equation}
+The series \(\sum_n 1/d_n\) diverges. Yet we prove that \emph{every}
+infinite selection of the terms \(1/(2^{d_n}-1)\) has irrational sum.
+One can even assign each selected term a nonzero integer weight from
+any fixed finite set, allowing both signs.
+
+For an integer \(b\ge2\) and a bounded sequence of integers \((a_d)\), put
+\[
+   \LL_b(a)=\sum_{d\ge1}\frac{a_d}{b^d-1},\qquad
+   S=\{d\ge1:a_d\ne0\},\qquad R(x)=\sum_{\substack{d\le x\\d\in S}}\frac1d .
+\]
+We call \(R(x)\) the reciprocal mass of the support through \(x\).
+It counts a coefficient of \(-7\) just as it counts a coefficient of \(1\).
+Write \(L_b(A)=\LL_b(\ind_A)\). All logarithms are natural.
+
+\begin{theorem}\label{thm:mass}
+If \(S\) is infinite and \(\LL_b(a)\) is rational, there is a constant
+\(c>0\) such that for every sufficiently large \(x\),
+\begin{equation}\label{eq:main}
+                  R(x)\ \ge\ c\,\frac{\log\log x}{\log\log\log x}.
+\end{equation}
+The constant and the threshold may depend on \(b\) and the sequence.
+\end{theorem}
+
+For irrationality it suffices that \(R(x)\log\log\log x/\log\log x\to0\)
+along \emph{one} sequence \(x\to\infty\).
+
+In~\eqref{eq:example} the \(d_n\) are strictly increasing, and the integral
+of \(1/(t\log t\sqrt{\log\log t})\) is \(2\sqrt{\log\log t}\) up to a constant.
+Thus the full set has mass of order \(\sqrt{\log\log x}\), by summing up
+to \(n=x\) for the upper bound and \(n=\sqrt x\) for the lower bound.
+
+One can apply the bound to the difference of two sums, even if both
+sets are dense. If \(L_b(A)-L_b(B)\) is rational and the sets differ
+infinitely often, the indices where they disagree must by themselves
+satisfy~\eqref{eq:main}. Apply the theorem to \(\ind_A-\ind_B\).
+
+There is also a convenient test using only counts. If \(A\) is infinite and
+\[
+     A(x)=\#(A\cap[1,x])=o\!\left(\frac{x}{\log x\,\log\log\log x}\right),
+\]
+then \(L_b(A)\) is irrational. Indeed, partial summation gives
+\(A(x)/x+\int_1^x A(t)t^{-2}\,dt\) for the mass. With \(u=\log\log t\),
+the comparison integral above a fixed large lower limit is
+\(\int^{\log\log x}du/\log u\sim\log\log x/\log\log\log x\).
+
+\subsection{Earlier criteria}\label{sec:earlier}
+
+Erd\H{o}s proved the reciprocal-summability criterion for pairwise coprime
+exponents and stated that one could drop coprimality \cite[p.~222]{E68}.
+Cook gave a proof of the extension \cite[Theorem~A.1]{Cook}.
+Our earlier work \cite[Theorem~1]{Sparse} treats signed integers under
+\(\sum_d |a_d|/d<\infty\), even with unbounded coefficients. For bounded
+weights Theorem~\ref{thm:mass} gives a quantitative improvement.
+
+There are other ways to allow divergence. Cook's criteria use a weight
+depending on the part of each exponent supported on finitely many primes,
+a cover by divisor sums, or a union of the two
+\cite[Theorems 1.2, 3.1 and 4.1]{Cook}. Ringer \cite[Theorem~9.6]{Ringer}
+allows signed coefficients and Pisot bases. His hypothesis asks that,
+for some \(0<\alpha\le1\), the mean of
+\[
+                  \biggl(\sum_{\substack{d\mid n\\d>y}}|a_d|\biggr)^\alpha
+\]
+over \(1\le n\le N\) tend to zero as \(y\to\infty\), uniformly in \(N\).
+Section~\ref{sec:examples} gives a comparison with both criteria.
+
+Theorem~\ref{thm:mass} asks only how fast the reciprocal sum grows.
+It gives no obstruction for the set of all primes, whose mass is
+\(\log\log x+O(1)\). Tao and Ter\"av\"ainen \cite[Theorem~1.3]{TT}
+proved irrationality for that set at base two. Our prime results
+\cite[Theorem~1]{Prime} give linear independence at the powers of
+a base for every infinite set of primes. Section~\ref{sec:powers}
+gives the corresponding result under a growth condition, allowing
+composite exponents, and describes exactly when relations occur if
+only finitely many primes appear as factors.
+
+\subsection{Where must the mass occur?}\label{sec:where}
+
+The primes provide a useful comparison. A counterexample must have at
+least their reciprocal mass up to a factor of order \(\log\log\log x\).
+Can we say more if the mass is as large as that of the primes, but
+the exponents are composite?
+
+To see where the denominator in~\eqref{eq:main} comes from, expand
+\(1/(b^d-1)=b^{-d}+b^{-2d}+\cdots\). The coefficient at position \(n\)
+now receives a contribution from each \(d\in S\) dividing \(n\).
+We compare two blocks of \(J\) consecutive positions. The terms beyond
+a block carry a factor \(b^{-J}\), so \(J\) of order \(\log T\) suffices
+to suppress a tail of size \(T=\log\log x\). But each unwanted divisor
+has \(J\) chances to appear. This costs a factor \(J\) in our estimates
+and leads to the lower bound \(T/J\).
+
+We can restrict which divisors occur. From each \(d\le x\) remove
+the prime factors up to \(Z\), with multiplicity. We keep \(d\)
+if their product is small and something remains, giving the set
+\[
+ \mathcal G(J,Z)=\{h v: 1\le h\le J^3,\ v>1,\
+                           \text{every prime dividing }v\text{ exceeds }Z\}.
+\]
+Here \(h,v\) are integers and \(Z>J^3\), so \(h\) is exactly the part
+stripped off. Every prime exceeding \(Z\) passes with \(h=1\).
+We write \(U\gg V\), or \(V\ll U\), for \(U\ge cV\) with \(c>0\).
+Subscripts indicate allowed dependence of the constant.
+
+\begin{theorem}\label{thm:loc}
+Under the hypotheses of Theorem~\ref{thm:mass}, put \(T=\log\log x\).
+For all sufficiently large \(x\) and every integer \(J\) satisfying
+\begin{equation}\label{eq:range}
+       10\log T\le J\le 10^{-6}T,\qquad R(x)\le \exp(J/5),
+\end{equation}
+we have
+\begin{equation}\label{eq:localized}
+   \sum_{\substack{d\in S\cap\mathcal G(J,Z)\\d\le x}}\frac1d
+                \gg_{a,b} \frac TJ,\qquad
+         Z=T^{\exp(T/(10^4 J))}.
+\end{equation}
+\end{theorem}
+
+In particular, if \(R(x)\) grows at most polynomially in \(T\), the
+lower bound in Theorem~\ref{thm:mass} must already hold on this
+restricted set of exponents. Indeed, if \(R(x)\le T^k\) for fixed
+\(k>0\), take \(J=\lceil(10+5k)\log T\rceil\). Then a mass of at
+least \(c_{a,b,k}T/\log T\) must come from exponents of the form
+\[
+      h v,\quad h\ll_k(\log T)^3,\quad v>1,\quad
+             p\mid v\ \Longrightarrow\
+             p>\exp\!\big(\exp(c_k T/\log T)\big)
+\]
+for some \(c_k>0\), where \(p\) denotes a prime. We impose no bound
+on the number of prime factors of \(v\).
+
+\begin{proof}[Deduction of Theorem~\ref{thm:mass}]
+If \(R(x)>T\), the bound holds already. At every other sufficiently
+large \(x\), take \(J=\lceil10\log T\rceil\) in Theorem~\ref{thm:loc}
+and count all of \(S\) instead of just the indicated part.
+\end{proof}
+
+
+\section{Examples and linear independence}
+
+\subsection{A set of composite exponents as dense as the primes}\label{sec:examples}
+
+Select \(d\ge e^3\) whenever \(\lfloor\log d\rfloor\) divides \(d\). Thus
+\[
+       A_0=\bigcup_{k\ge3}\{d\in\N:e^k\le d<e^{k+1},\ k\mid d\}.
+\]
+The first block consists of \(21,24,\ldots,54\), the next of
+\(56,60,\ldots,148\). The set has about as many members through \(x\)
+as there are primes, and its reciprocal mass agrees with theirs up to
+a bounded error. Yet \emph{every infinite subset} gives an irrational
+Lambert sum, even with arbitrary bounded nonzero integer weights.
+
+Indeed, a segment of length \(L\) in block \(k\) contains \(L/k+O(1)\)
+members. Below \(x\exp(-\sqrt{\log x})\) even the count of all integers
+is \(o(x/\log x)\). Above that point and up to \(x\) we have
+\(k\sim\log x\) uniformly, with total rounding error \(O(\log x)\).
+Hence \(A_0(x)\sim x/\log x\). Consecutive members differ by \(k\)
+within a block and by at most \(2k+1\) across its upper boundary.
+Each complete block contributes
+\[
+      \frac1k\sum_{e^k/k\le m<e^{k+1}/k}\frac1m=\frac1k+O(e^{-k}).
+\]
+There is at most one partial block, so the mass through \(x\) is
+\(T+O(1)\), where \(T=\log\log x\). Theorem~\ref{thm:mass} alone
+allows this much mass.
+
+Theorem~\ref{thm:loc} asks where the mass occurs. Take
+\(J=\lceil10\log T\rceil\). Every subset satisfies~\eqref{eq:range}
+for large \(x\), since \(e^{J/5}\ge T^2\). Now
+\[
+      \log\log Z=\log\log T+\frac{T}{10^4J}>\log T
+                              =\log\log(\log x)
+\]
+eventually. Thus \(k\le\log x<Z\) for every block we encounter.
+Stripping off the small prime factors of any member removes at least
+the whole factor \(k\). Only blocks with \(k\le J^3\) can contribute
+to~\eqref{eq:localized}. Their combined mass is \(O(\log J)=o(T/J)\),
+which proves the assertion.
+
+\paragraph{Adding primes and their doubles.}
+We can make Cook's and Ringer's criteria in Section~\ref{sec:earlier} fail
+while preserving the counting asymptotic and the conclusion for
+every infinite subset. We need a set \(\mathcal P\) of primes with
+divergent reciprocal sum that contributes very little to~\eqref{eq:localized}.
+
+Put \(N_i=\exp(\exp i)\). In each interval \([N_i,N_{i+1})\), \(i\ge2\),
+list the primes in increasing order and take those of ranks \(i,2i,3i,\ldots\)
+for \(\mathcal P\). By Mertens' formula \cite[p.~52, (13)]{Mertens}
+the sum of all prime reciprocals in the interval is \(1+o(1)\).
+The selected primes contribute \((1+o(1))/i\). Indeed, the sums for
+any two residue classes of ranks modulo \(i\) differ by at most
+\(1/N_i\), since their terms interlace in decreasing order.
+Thus \(\sum_{p\in\mathcal P}1/p\) diverges. Only intervals with
+\(i\le T\) meet \([1,x]\), so adding \(\mathcal P\) and \(2\mathcal P\)
+to \(A_0\) costs only \(O(\log T)=o(T/J)\) in mass through \(x\).
+The same proof of irrationality applies.
+
+Of the \(\pi(x)\) primes through \(x\), at most \(\pi(x)/i_0\) are
+selected from intervals with \(i\ge i_0\). Earlier intervals contain
+only finitely many primes for fixed \(i_0\). Letting \(x\) and then
+\(i_0\) tend to infinity gives \(\mathcal P(x)=o(\pi(x))\). By the prime
+number theorem the enlarged set still has counting function
+asymptotic to \(x/\log x\).
+Our earlier paper \cite[Section~1.2]{Three} uses a related construction
+with products of three primes. Here even the number of distinct prime
+factors is unbounded, since we may take \(k\) to be a product of
+arbitrarily many distinct primes. The new members can only shorten the
+gaps in \(A_0\), so the consecutive gaps are still \(O(\log x)\) through \(x\).
+
+\paragraph{Comparison with Cook and Ringer.}
+Both criteria fail even for \(A_0\cup2\mathcal P\), which contains
+only composite numbers. For \(p\) outside Cook's fixed list of primes the base-two
+weight of \(2p\) is \(1/(3p)\) if the list includes 2 and \(1/(2p)\)
+otherwise \cite[Theorem~1.2]{Cook}. Thus the weighted condition can
+absorb only those doubles for which the corresponding primes have
+finite reciprocal sum.
+
+The same is true of the divisor cover. Such a cover would bound the
+mean of \(\log\max(1,f)\) over a full period uniformly for the divisor
+count \(f\) of any finite subset of the covered set
+\cite[Section~5.1, (7)]{Cook}. For a finite list of doubles \(2p\),
+average over twice the product of the primes. On the even integers
+the divisibility indicators are independent, with probabilities \(1/p\).
+Their sum \(f\) has conditional mean \(m=\sum 1/p\) and variance
+at most \(m\). As \(m\) grows, \(f\ge m/2\) on a proportion tending
+to one of the even integers. This contradicts the uniform bound.
+Hence even the union of the two parts cannot cover \(2\mathcal P\).
+
+Choosing the doubles above any cutoff \(y\) also makes the mean of
+\(f^\alpha\) arbitrarily large for every \(\alpha>0\). This rules out
+Ringer's hypothesis \cite[(9.2)]{Ringer}. Both obstructions persist
+when we include \(\mathcal P\) itself.
+
+\subsection{All powers of one base}\label{sec:powers}
+
+The sums at bases \(b\) and \(b^2\) can share terms, since doubling
+an exponent has the same effect as squaring the base. For example,
+for \(A=\{1,2,4,8,\ldots\}\) we have \(L_b(A)-L_{b^2}(A)=1/(b-1)\).
+The next result detects all such relations in our range. The
+example of Section~\ref{sec:examples} has a further property.
+Even if we select only powers of two from it, no such relation
+survives for an infinite selection.
+
+\newpage
+\begin{corollary}\label{cor:powers}
+Let \(A\) be infinite and suppose
+\[
+        \liminf_{x\to\infty}\frac{\log\log\log x}{\log\log x}
+                \sum_{\substack{d\le x\\d\in A}}\frac1d=0 .
+\]
+For every finitely supported rational sequence \((c_j)_{j\ge1}\),
+\begin{equation}\label{eq:dilation}
+     \sum_j c_j L_{b^j}(A)\in\Q
+       \quad\Longleftrightarrow\quad
+     \sum_{j\mid n}c_j\ind_A(n/j)=0
+                      \quad\text{for all sufficiently large } n .
+\end{equation}
+If infinitely many primes divide members of \(A\), then
+\(1,L_b(A),L_{b^2}(A),\ldots\) are linearly independent over \(\Q\).
+
+For every infinite \(A\subseteq A_0\cup\mathcal P\cup2\mathcal P\)
+from Section~\ref{sec:examples}, \eqref{eq:dilation} holds and
+\(1,L_b(A),L_{b^2}(A),\ldots\) are linearly independent over \(\Q\),
+even if only finitely many primes divide members of \(A\).
+\end{corollary}
+
+\begin{proof}
+Clear denominators in the \(c_j\). Grouping the terms by their exponent
+at base \(b\) gives the bounded integer coefficients \(a_n\) on the
+right of~\eqref{eq:dilation}. Their support lies in the union of \(jA\)
+over the finitely many \(j\) with \(c_j\ne0\). Its mass through \(x\)
+is at most that of \(A\) times \(\sum_{j:c_j\ne0}1/j\).
+Theorem~\ref{thm:mass} gives the forward implication, and a finite sum
+is rational.
+
+For the enlarged set, apply the proof in
+Section~\ref{sec:examples} to this finite union of dilates. If
+\(d\) belongs to block \(k\) and \(jd\le x\), then \(k\mid jd\)
+and \(k\le\log x<Z\). Again only \(k\le J^3\) can contribute.
+Dilation by \(j\) multiplies each reciprocal by \(1/j\), so the
+combined mass in~\eqref{eq:localized} is still \(O(\log J+\log T)\)
+for any fixed finite list of dilates, including the added primes and
+doubles. The total mass is \(O(T)\), so Theorem~\ref{thm:loc}
+again gives the forward implication.
+
+Now suppose \((c_j)\ne0\) and \((a_n)\) has finite support.
+Let \(P\) contain all primes dividing the indices of nonzero terms
+of either sequence, with \(P\) finite. Let \(j_0\) be the least index
+with \(c_{j_0}\ne0\). If any member of \(A\) has a prime factor outside
+\(P\), take the least such \(d\). Then \(a_{j_0d}=0\).
+But each larger \(j\) with \(c_j\ne0\) dividing \(j_0d\) leaves a quotient
+smaller than \(d\) that still has a prime factor outside \(P\).
+Hence \(a_{j_0d}=c_{j_0}\), a contradiction. This proves the assertion
+for sets involving infinitely many primes.
+
+For the enlarged example, suppose now that all prime factors of members
+of \(A\) lie in \(P\). Then only finitely many added primes or doubles
+can belong to \(A\). Every remaining member \(d\) lies in a block whose index
+\(k\) also has all its prime factors in \(P\), since \(k\mid d\).
+Thus \(A\) must skip arbitrarily long runs of blocks.
+
+Indeed, choose a positive integer \(L\) with \(e^L>j/j_0\) whenever
+\(c_j\ne0\). Choose distinct primes \(q_0,\ldots,q_{L-1}\) outside \(P\).
+By the Chinese remainder theorem there are arbitrarily large \(K\)
+with \(q_i\mid K+i\) for \(0\le i<L\), so none of these \(L\) indices
+can occur. For such \(K\) sufficiently
+large, \(A\) misses \([e^K,e^{K+L})\). Take its first member \(d\)
+after this gap. For every \(j>j_0\) with \(c_j\ne0\),
+\[
+                       e^K<j_0d/j<d .
+\]
+Thus \(j_0d/j\notin A\). Again \(a_{j_0d}=c_{j_0}\ne0\), now for
+arbitrarily large \(d\), contradicting finite support.
+\end{proof}
+
+For instance, \(A_0\) contains \(64\) and \(128\) in block 4, then
+no further power of two until \(4096\) in block 8. Each block with
+\(k=2^r\), \(r\ge2\), contains a power of two since the ratio of its
+endpoints is \(e>2\). That power exceeds \(k\), so it is divisible by
+\(k\). Thus we have infinitely many powers of two, but with gaps
+that prevent the cancellation we saw for the set of \emph{all} powers of two.
+
+For the opening sequence~\eqref{eq:example}, independence follows from
+the first part of the corollary. Its divergent reciprocal sum forces
+infinitely many distinct prime factors, since the reciprocals of products
+of a fixed finite list of primes sum to a finite product of geometric series.
+
+\smallskip
+More generally, suppose~\eqref{eq:dilation} holds and only primes
+in a finite set \(P\) occur in \(A\). Write \(v_p(d)\) for
+the exponent of \(p\) in \(d\). Then the family including \(1\) is
+dependent precisely when the following series is a rational function over \(\Q\).
+\[
+                      G=\sum_{d\in A}\prod_{p\in P}X_p^{v_p(d)}.
+\]
+Indeed, put \(u(j)=j/\prod_{p\in P}p^{v_p(j)}\), so that
+\(j=u(j)\prod_{p\in P}p^{v_p(j)}\). Multiplication by \(d\in A\)
+preserves \(u(j)\) and adds the corresponding exponents.
+Thus for each fixed \(u\), the coefficients in~\eqref{eq:dilation}
+with \(u(n)=u\) are the coefficients of
+\(G\cdot\sum_{u(j)=u}c_j\prod_{p\in P}X_p^{v_p(j)}\).
+At least one multiplier is nonzero in a dependence, and its
+product with \(G\) is a polynomial. Conversely, a nonzero polynomial
+clearing the denominator of \(G\) supplies the \(c_j\) with coprime
+part one. This finite-prime case already follows from \cite[Theorem~1]{Sparse}.
+
+
+\section{Two readings of the same sum}\label{sec:plan}
+
+We turn to the proof of Theorem~\ref{thm:loc}. We first explain the
+integer comparison we want to make. We then construct two residue
+classes and show why controlling the small primes alone leaves a
+question about the reciprocal mass.
+
+\subsection{The integer test}
+
+Write \(C=\sup_d |a_d|\) and \(F(k)=\sum_{d\mid k}a_d\).
+Expanding the geometric series and using absolute convergence gives
+\[
+                \LL_b(a)=\sum_{k\ge1}b^{-k}F(k).
+\]
+Erd\H{o}s used this expansion and congruences on consecutive arguments
+of the divisor function for the full series \cite[pp.~63--64]{E48}.
+He used the restricted divisor count for a pairwise coprime set in
+\cite[p.~223, (3)]{E68}.
+For a sparse support, one can average over a progression to control
+the contribution of large divisors, as in \cite[Appendix~A]{Cook}
+and \cite[Section~2]{Sparse}.
+
+Suppose \(\LL_b(a)\) is rational with \(S\) infinite. Fix \(m\ge1\)
+with \(b^m>C\). There is an integer \(q\ge1\) coprime to \(b\)
+such that, for all sufficiently large \(n\),
+\begin{equation}\label{eq:test}
+      U(n)=q\sum_{j\ge1}b^{-j}F(n+s_j)\in\Z,\qquad s_j=j-m .
+\end{equation}
+Indeed, remove from the reduced denominator all prime factors of \(b\)
+to obtain \(q\). Multiplication by \(b^{n-m}\) clears the removed part,
+and the terms with \(k\le n-m\) now contribute integers.
+
+We want two readings of~\eqref{eq:test} that agree near the beginning,
+except for a change of one coefficient at the central position \(j=m\).
+The change \(qa_t/b^m\) has distance at least \(b^{-m}\) from the integers
+whenever \(a_t\ne0\). Thus if we can keep the remaining differences
+small, the two readings cannot both be integers.
+
+\subsection{How to change just one coefficient}
+
+For example, suppose 36 is the first member of \(S\) divisible by 9.
+Then
+\[
+              F(36)-F(12)=a_9+a_{18}+a_{36}=a_{36}.
+\]
+To pass from 36 to 12 we need only change the exponent of 3.
+Change the central residue from \(0\) to \(3\) modulo 9 while keeping
+all the other prime coordinates fixed. At distances 1 and 2 from the
+centre neither choice gives a multiple of 3. With a large prime power
+in place of 9, this leaves a long interval undisturbed.
+
+We use Ringer's change of one prime power
+\cite[Appendix~F.11.1, pp.~134--135]{Ringer}. See also Cook's
+differences of divisor counts \cite[Lemma~6.57]{Companion}.
+Ringer obtains integrality at prescribed residues under a vanishing
+moment hypothesis. Here the large divisors may have substantial mean.
+We choose a record to isolate a single coefficient and will construct
+ordinary integers realizing the comparison to within a small error.
+
+Read \(S\) in increasing order. Take a member \(t\) whose largest
+prime power \(P=p^\alpha\) exceeds every prime power dividing any
+earlier member. Such records are unbounded, since the integers with
+all prime powers at most \(P\) divide \(\operatorname{lcm}(1,\ldots,P)\).
+In particular,
+\begin{equation}\label{eq:record}
+             F(t)-F(t/p)=a_t,\qquad \log t=O(P).
+\end{equation}
+Indeed, the proper divisors of \(t\) containing \(P\) are absent from
+\(S\). For the second estimate, the elementary Chebyshev bound
+\(\sum_{\ell\le y,\ \ell\ {\rm prime}}\log\ell\le 2y\)
+\cite[Theorem~11]{Villarino} gives the stated bound on the logarithm
+of the least common multiple by summing over powers.
+
+Set \(A=p^{\alpha-1}\lfloor p/2\rfloor\), so \(P/3\le A\le P/2\).
+At \(p\) we will choose a residue \(z\equiv A\pmod P\) to higher
+precision. At all other small primes we keep the residue of \(t\).
+The two lists of intended small factors are
+\[
+         d_j=t+s_j,\qquad
+         d'_j=\frac{t+s_j}{p^{v_p(t+s_j)}}\,p^{v_p(z+s_j)}.
+\]
+Choose \(P>3m\). At the centre the two entries are \(t\) and \(t/p\).
+For \(0<|s_j|<P/3\) the entries agree. Indeed, the two arguments
+at \(p\) agree modulo \(p^{\alpha-1}\) and neither is divisible by \(P\).
+
+For now let \(H\ge J\ge m\) be integers. We use a positive representative
+for \(z\) and require
+\begin{equation}\label{eq:good}
+          p^{v_p(z+s)}\le P(s+1)^{3/2}
+                  \qquad (P/3\le s\le H).
+\end{equation}
+Section~\ref{sec:scale} will show that most lifts satisfy~\eqref{eq:good}.
+We use the bound twice.
+First, \(d_j,d'_j\ll_t(j+1)^{5/2}\) for \(1\le j\le H\).
+Second, we can fix the record \(t\) so large that for every such choice
+\begin{equation}\label{eq:separation}
+    \dist\biggl(q\sum_{j=1}^J b^{-j}\big(F(d_j)-F(d'_j)\big),\Z\biggr)
+                                      \ge \tfrac12 b^{-m}.
+\end{equation}
+To see this, consider the terms with \(s_j\ge P/3\). Up to \(P^2\)
+both entries have logarithm \(O(P)\) by~\eqref{eq:record} and~\eqref{eq:good}.
+Their divisor counts are \(\exp(o(P))\), by
+\(\tau(u)\ll_\eps u^\eps\) for every \(\eps>0\).
+This elementary bound follows by bounding \(v+1\) by \(\ell^{\eps v}\)
+for all sufficiently large primes \(\ell\), and allowing a fixed factor
+at each smaller prime. Since \(|F|\le C\tau\), the geometric weights
+make this contribution \(o(1)\) as \(P\to\infty\).
+For \(s>P^2\) even the size bound \(P(t+s)(s+1)^{3/2}\) is enough.
+The central term now gives~\eqref{eq:separation}. From here on \(t,p,P\)
+are fixed. Constants in estimates may depend on these data, \(b\) and \(a\).
+
+\subsection{What the sieve must do}\label{sec:strategy}
+
+A number \(n\) in a prescribed residue class can have \(n+s_j\)
+divisible by many more members of \(S\) than the intended \(d_j\).
+We will exclude primes in an intermediate range at all of the first
+\(J\) positions. Each extra divisor must then consist of a factor of
+\(d_j\) times a nonempty product of very large primes. These are exactly
+the kinds of exponents counted in~\eqref{eq:localized}.
+
+We can also forbid these extra divisors up to a cutoff \(Y\).
+The difficulty comes when we test for one further divisor \(d>Y\).
+For instance, in a sample of size about \(M\), a divisibility condition
+with \(d\) near \(M^{9/10}\) leaves only about \(M^{1/10}\) choices.
+To use the same counting argument on that shorter sample, we will
+keep the exclusions up to \(Y^{1/10}\). How much more likely does
+survival become when the exclusions between \(Y^{1/10}\) and \(Y\)
+are dropped?
+
+We choose \(M\) and \(Y\) together so that two effects balance.
+Near \(Y\), little mass is released when the cutoff is lowered.
+Near \(M\), where the sample shrinks most severely, there is very
+little mass to test. This balance allows us to estimate the remaining
+divisors \emph{among the survivors}, even when survival is rare.
+
+
+\section{Choosing the progressions and the scale}\label{sec:scale}
+
+Suppose Theorem~\ref{thm:loc} fails. Along a sequence \(x\to\infty\)
+choose \(J\) satisfying~\eqref{eq:range} with
+\[
+        \loc=S\cap\mathcal G(J,Z)\cap[1,x],\qquad
+        R_*=\sum_{d\in\loc}1/d=o(T/J).
+\]
+All limits below are along this sequence. The first \(J\) positions
+will be sieved. Beyond \(H=\lceil T^2\rceil\) the geometric decay
+will suffice even if we charge the full cost of the sieve.
+Use the prime cutoff \(D=10^{-4}T\), so \(J\le D/100\) and
+\(Z>T^6\). For each prime \(\ell\le D\) take the least power
+\(\ell^{k_\ell}>(H+t+100)^6\), and let
+\[
+                        W=\prod_{\ell\le D}\ell^{k_\ell}.
+\]
+For large \(T\), \(\log W\le .01T\). Indeed, the Chebyshev bound above
+gives \(\pi(D)\le 5D/\log D\) by separating primes below \(\sqrt D\),
+and the logarithm of each power is at most \(6\log(H+t+100)+\log D\).
+All products and sums indexed by \(\ell\) below run over primes.
+
+\subsection{Choosing the higher digits at the marked prime}
+
+The residue modulo \(P\) already produces the change we need at
+the centre. We can still choose the higher digits to limit the number
+of unwanted divisors at the other positions.
+
+Use the progression \(n\equiv t\bmod W\) and a second progression
+obtained by changing only the component modulo \(p^{k_p}\) to \(z\).
+Choose \(z\) uniformly among the lifts of \(A\bmod P\) modulo
+\(p^{k_p}\). Failure of~\eqref{eq:good} at \(s\) has probability
+at most \((s+1)^{-3/2}\). Indeed the first power above the bound
+in~\eqref{eq:good} is at most \(p^{k_p}\), and requiring divisibility
+by that power specifies the further digits. The sum of these probabilities
+is \(O(P^{-1/2})<1/4\) by our choice of a sufficiently large record.
+
+On either progression put \(g_j=(n+s_j,W)\) for \(j\le H\), using
+parentheses for the greatest common divisor. With a good lift, the full
+part of \(n+s_j\) supported on primes at most \(D\) is \(g_j\).
+Indeed all prescribed valuations are strictly below \(k_\ell\).
+At primes other than \(p\) this follows from \(t+s_j\le t+H\),
+and at \(p\) from the bounds in Section~\ref{sec:plan}. In particular
+\begin{equation}\label{eq:growth}
+         g_j\ll_t (j+1)^{5/2}\quad(j\le H),\qquad
+         g_j=d_j\ \text{or}\ d'_j,\quad g_j\le J^3\quad(j\le J).
+\end{equation}
+Indeed, for large \(T\) we have \(t+J<D\) and \(p\le D\), so every
+prime factor of the first \(J\) entries is at most \(D\). The choice
+of list is fixed by the progression. The size bound follows since
+\(J\to\infty\) with \(t\) fixed.
+
+There is a second reason to choose the lift carefully. Once we exclude
+the intermediate primes, a divisor \(d=hv\in\loc\) can occur at
+position \(j\) only if \(h\mid g_j\). For each such \(j\) the remaining
+test \(v\mid n+s_j\) has probability \(1/v=h/d\) in uniform residues.
+Compared with \(1/d\), we lose a factor \(h\) but expect only about
+\(J/h\) eligible positions. The difficulty is the rounding error.
+When \(h>J\), even one eligible position costs more than \(J/d\).
+
+To control this error, put
+\[
+                       B_d=h\,\#\{j\le J:h\mid g_j\}.
+\]
+We claim \(\E B_d\ll_t J\) on each progression, averaging over the
+higher digits. We use the definition of \(g_j\) by gcd even for bad lifts.
+
+For the first progression any contributing \(h\) is at most \(t+J\)
+and occurs at most \(1+J/h\) times. For the second, write
+\(h=p^\beta h_0\) with \(p\nmid h_0\). If \(h_0>t+J\) there are
+no candidates. Otherwise there are at most \(1+J/h_0\), each requiring
+\(p^\beta\mid z+s_j\) with probability at most \(P/p^\beta\). Thus
+\(\E B_d\le P(h_0+J)\ll_t J\) in this case.
+Averaging the sum of the two costs, we can fix a good lift for which
+\begin{equation}\label{eq:lift}
+          \sum_{d\in\loc}\frac{B_d}{d}\ll_t J R_*
+                            \qquad\text{on both progressions}.
+\end{equation}
+Indeed, the sum of the two costs exceeds four times its mean with
+probability at most \(1/4\), and bad lifts have probability below \(1/4\).
+The lift may depend on \(x,J\).
+
+\subsection{Two endpoints on the double logarithmic scale}
+
+Write \(R_0=R(x)\), and put
+\[
+             r=\frac{R_*+T^{-1}}{T},\qquad
+             r_0=\frac{R_0+1}{T}.
+\]
+The added terms keep both quantities positive. We have \(Jr=o(1)\).
+For \(0<y<z\le x\), let
+\(\mu(y,z)=\sum_{d\in\loc,\ y<d\le z}1/d\), and define
+\(\mu_0(y,z)\) with \(S\) in place of \(\loc\).
+
+On the \(\log\log\) scale we have an interval of length \(T/2\) in
+which to choose the upper endpoint \(u=\log\log M\). The sieve cutoff
+\(Y=M^{1/T^5}\) moves with it, always \(5\log T\) units to its left.
+At \(u\) we control the mass with weights \(1/d\). At \(u-5\log T\)
+we control the mass with weights \(B_d/d\). In each case we want the
+mass per unit length immediately to the left of the endpoint to be at
+most a constant times its average over the whole scale. This must hold for
+every interval width at once, since the divisor tested later determines
+that width.
+
+\begin{lemma}\label{lem:scale}
+There is \(u\in[T/2,T]\) such that, on putting
+\[
+                 M=\exp(\exp u),\qquad Y=M^{1/T^5},
+\]
+we have, for both progressions,
+\begin{align}
+ \mu(Y,M)&\ll r\log T, \label{eq:massMY}\\
+ \mu(M^{1-e^{-s}},M)&\ll r e^{-s},\quad
+ \mu_0(M^{1-e^{-s}},M)\ll r_0 e^{-s}
+                                  &&(s\ge1/2),\label{eq:massM}\\
+ \sum_{\substack{d\in\loc\\Y^{e^{-s}}<d\le Y}}\frac{B_d}{d}
+                          &\ll J r s &&(s>0).\label{eq:massY}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For a finite positive measure of mass \(L\) on the line, the set of
+endpoints \(w\) for which some interval \([w-h,w]\), \(h>0\), has
+mass greater than \(\lambda h\) has length at most \(3L/\lambda\).
+Enlarge each offending interval slightly to an open one retaining the
+strict inequality. For a finite subcover of any compact part of their
+union, select disjoint intervals greedily in decreasing order of length.
+Their concentric triples cover that part, giving the bound.
+
+Put the weights \(1/d\) for \(d\ge2\) at \(\log\log d\), first for
+\(\loc\) and then for \(S\cap[1,x]\). Use the bound at \(w=u\) with
+\(\lambda=100r,100r_0\), respectively. For the two lists of weights
+\(B_d/d\), use it at \(w=u-5\log T=\log\log Y\), with
+\(\lambda=C_t Jr\) for a sufficiently large constant by~\eqref{eq:lift}.
+Translation preserves length. Each of the four excluded sets has length
+at most \(3T/100\), so some \(u\) works for all four.
+The relevant interval lengths are \(5\log T\),
+\(-\log(1-e^{-s})\le2e^{-s}\) for \(s\ge1/2\), and \(s\), respectively.
+\end{proof}
+
+We now take \(n\in(M/3,2M/3]\) on each progression. All \(n+s_j\)
+through \(H\) lie between 1 and \(M\). We will lower the cutoff \(Y\)
+as far as \(Y^{e^{-T/4}}\). Even this cutoff exceeds \(Z\), since
+its double logarithm is \(u-5\log T-T/4\), whereas
+\(\log\log Z=\log\log T+T/(10^4J)=o(T)\).
+
+
+\section{The cost of avoiding divisors}\label{sec:model}
+
+Call a divisor \emph{supported} if it belongs to \(S\). At each of the
+first \(J\) positions we want to retain the supported divisors of
+\(g_j\) while excluding all others up to a cutoff \(y\).
+We work on one progression at a time. For \(Y^{e^{-T/4}}\le y\le Y\)
+let \(E(y)\) be the event that the following conditions hold at every
+\(j\le J\).
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt,topsep=4pt]
+\item No prime in \((D,Z]\) divides \(n+s_j\).
+\item No \(d\in\loc\) with \(d\le y\) divides \(n+s_j\).
+\end{enumerate}
+After (i), the part of \(n+s_j\) supported on primes through \(Z\)
+is exactly \(g_j\). Thus under \(E(Y)\) the supported divisors up to
+\(Y\) at position \(j\) are exactly the supported divisors of \(g_j\).
+This is where the restriction to \(\mathcal G(J,Z)\) enters. A divisor
+using any larger prime has small part dividing \(g_j\le J^3\).
+
+To estimate the cost of (ii) we will add the forbidden divisors one
+at a time. First calculate with independent uniform residues of \(n\) at primes
+\(\ell>D\), to the highest power needed at each prime. This is a finite
+model, with residues at \(\ell\le D\) already fixed by the progression.
+Write \(V(y)\) for the probability of \(E(y)\) in this model.
+Write \(\mathcal A_j(d)\) for the event
+\(d\mid n+s_j\). We say that \(\ell\) \emph{hits} a position \(j\) if \(\ell\mid n+s_j\).
+Unless otherwise stated we count hits only among
+the \(J\) early arguments. Since \(\ell>D>J\), the \(J\) roots are
+distinct modulo \(\ell\). Thus the probability of no hit is \(1-J/\ell\).
+
+\subsection{Deleting the primes of one divisor}\label{sec:delete}
+
+Avoiding one divisor can make another more likely. For example, if a
+prime misses the first of two consecutive integers, its probability of
+dividing the second increases from \(1/\ell\) to \(1/(\ell-1)\).
+The next observation controls this effect no matter how many divisors
+we have already excluded.
+
+\begin{lemma}\label{lem:delete}
+Let \(E\) consist of any of the exclusions above, and let \(U\) be
+a finite set of primes above \(D\). In all the divisibility tests for
+\(E\), set the valuations at primes in \(U\) to zero. Denote the relaxed
+event by \(E^{-U}\). In the residue model,
+\begin{equation}\label{eq:remove}
+        \Pr(E^{-U})\prod_{\ell\in U}(1-J/\ell)
+                                \ \le\ \Pr(E)\ \le\ \Pr(E^{-U}).
+\end{equation}
+Consequently, for a positive integer \(v\) with all prime factors in \(U\),
+\[
+        \Pr\big(\mathcal A_j(v)\mid E\big)
+                       \le \frac1v\prod_{\ell\in U}(1-J/\ell)^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Deleting hits can only help avoidance. When all the primes of \(U\)
+miss every early argument, the two tests agree. This last event is
+independent of \(E^{-U}\), proving~\eqref{eq:remove}.
+Also \(E^{-U}\) is independent of the event \(v\mid n+s_j\), which has
+probability \(1/v\). Intersect with \(E^{-U}\) in place of \(E\) in
+the numerator of the conditional probability, and use the lower bound
+in~\eqref{eq:remove} for the denominator.
+\end{proof}
+
+For \(d\ge1\) write
+\[
+          Q(d)=\prod_{\substack{\ell\mid d\\\ell>D}}(1-J/\ell)^{-1},
+          \qquad \omega(d)=\#\{\ell:\ell\mid d\}.
+\]
+For positions after the first \(J\) we can afford a modest loss, since
+the weights are then exponentially small in \(J\). In the first \(J\)
+positions the intermediate prime exclusions give a much better bound.
+For \(\omega(d)\le T\log T\),
+\begin{equation}\label{eq:price}
+  Q(d)\le e^{J/5},\qquad
+  Q(d)=1+o(1)\quad\text{if no prime in }(D,Z]\text{ divides }d .
+\end{equation}
+Indeed, \(\log Q(d)\le 2J\sum_{\ell\mid d,\ \ell>D}1/\ell\).
+The sum is at most
+\[
+       \sum_{D<\ell\le T(\log T)^2}\frac1\ell+\frac{1}{\log T}=o(1)
+\]
+by Mertens' formula. In the second case it is at most \(T\log T/Z\).
+The remaining integers cost very little in aggregate. Since
+\(Q(d)\le(3/2)^{\omega(d)}\), for some absolute \(c_1>0\),
+\begin{equation}\label{eq:many}
+  \sum_{\substack{d\le M\\\omega(d)>T\log T}}\frac{Q(d)}d
+  \le (3/4)^{T\log T}\sum_{d\le M}\frac{\tau(d)}d
+  \le (3/4)^{T\log T}(1+\log M)^2
+  \le e^{-c_1 T\log T}.
+\end{equation}
+Here \(2^{\omega(d)}\le\tau(d)\), and summing over factor pairs
+gives the second inequality.
+
+\subsection{Lowering the cutoff}
+
+\begin{lemma}\label{lem:model}
+Uniformly in \(0\le s\le T/4\), the model satisfies
+\begin{equation}\label{eq:ratios}
+ V(Y)\ge e^{-.002T},\qquad
+ \frac{V(Y^{e^{-s}})}{V(Y)}
+                  \le \exp\!\big(O(Jrs)+o(1)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first exclusions have probability \(\prod_{D<\ell\le Z}(1-J/\ell)\).
+Its negative logarithm is at most
+\[
+  2J\big(\log\log Z-\log\log D+o(1)\big)
+      = 2J\big(T/(10^4J)+o(1)\big)\le .001T .
+\]
+This factor is common to both cutoffs.
+
+Now impose the second exclusions, one pair \((d,j)\) at a time.
+A \(d=h v\in\loc\) with \(h\nmid g_j\) cannot divide \(n+s_j\)
+after the first exclusions. Otherwise the condition to exclude is
+\(v\mid n+s_j\). Whatever earlier exclusions have been imposed,
+Lemma~\ref{lem:delete} bounds its probability by \(Q(v)/v\).
+This is less than \(1/2\), since every factor
+\((\ell^{v_\ell(v)}(1-J/\ell))^{-1}\) is at most \(1/(Z-J)\)
+and \(v>1\).
+
+Thus each exclusion costs at most \(2Q(v)/v\) in negative log probability.
+For \(\omega(d)\le T\log T\) the sum of these costs over the positions
+for \(d\) is at most \((2+o(1))B_d/d\), by~\eqref{eq:price}.
+All other \(d\)'s together cost \(o(1)\) by~\eqref{eq:many}, since
+\(h\le J^3\) and there are \(J\) positions. The full cost of the
+second exclusions is \(O(JR_*)+o(1)=o(T)\) by~\eqref{eq:lift}.
+For the ratio, impose the exclusions through \(Y^{e^{-s}}\) first.
+Only the cost for the intervening divisors remains, and
+\eqref{eq:massY} bounds it by \(O(Jrs)+o(1)\).
+\end{proof}
+
+\section{From residues to actual integers}\label{sec:transfer}
+
+To use Lemma~\ref{lem:model} we need a counting error smaller than
+the probability of survival. We also need the estimate on the shorter
+progression left after imposing one divisibility condition. The following
+form of truncated inclusion--exclusion works for both purposes.
+The exclusions include composites, but the progression fixes the
+small prime powers. Recording the remaining prime powers through
+\(y\) at each position therefore determines every test.
+
+\begin{lemma}\label{lem:transfer}
+Let \(Y^{e^{-T/4}}\le y\le Y\) and take any collection of primes
+in \((D,y]\). Choose a term uniformly from a progression of \(N\)
+consecutive terms whose step is coprime to each of these primes,
+where
+\[
+                         \log N\ge \tfrac12 T^5\log y .
+\]
+At each prime record which of the first \(J\) arguments it hits, if any,
+and the valuation truncated at the largest exponent with
+\(\ell^v\le y\). For any event determined by these records, its probability
+differs from that in independent uniform residues by \(O(e^{-T^2})\).
+\end{lemma}
+
+\begin{proof}
+Call a specified prime, position and positive truncated valuation a
+category. There are at most \(Jy\) categories, by counting prime powers.
+Two different categories at the same prime are mutually exclusive.
+For any \(k\) distinct primes, the probability of an intersection of
+specified categories differs from the model by at most \(2^k/N\).
+Indeed an exact valuation is the difference of two congruence tests,
+and a valuation at the truncation point needs only one. Each resulting
+simultaneous congruence gives a single class of the term index by the
+Chinese remainder theorem.
+
+Let \(U_k\) be the sum of intersection probabilities over unordered
+sets of \(k\) categories, with a superscript \({\rm mod}\) for the model.
+Independence across primes and Mertens' estimate give
+\[
+ U_k^{\rm mod}\le\frac1{k!}
+         \biggl(\sum_{D<\ell\le y}\frac J\ell\biggr)^k
+       \le\frac{(O(JT))^k}{k!}.
+\]
+The sum of the absolute discrepancies of the individual intersections
+is at most \((2Jy)^k/N\).
+
+To pass to an arbitrary event, take \(K=\lceil T^3\rceil\).
+Outcomes with at least \(K\) hits cost at most \(U_K\) in the respective
+law. For each specified set of fewer than \(K\) hits we also need
+\emph{no other hits}. Expand this last requirement by inclusion--exclusion,
+stopping at total size \(K-1\). The Bonferroni error is at most the sum
+of probabilities of the size-\(K\) intersections extending the specified set.
+On summing over all permitted exact sets, each such intersection occurs
+at most \(2^K\) times, once for each possible subset. Likewise an
+intersection of size \(k<K\) occurs at most \(2^k\) times.
+Thus the total error is
+\[
+      O\biggl(2^K\frac{(O(JT))^K}{K!}
+                    +\sum_{k\le K}\frac{(4Jy)^k}{N}\biggr)
+                              =O(e^{-T^2}).
+\]
+For the first term use \(JT=O(T^2)\) and \(K!\ge(K/e)^K\).
+For the second, \(\log y\gg\log J\) and \(K=o(T^5)\).
+\end{proof}
+
+
+\subsection{Testing one divisor among the survivors}
+
+From now on probabilities refer to the uniform choice of \(n\) on
+one of the two progressions in \((M/3,2M/3]\). Its length in terms is
+\(M/(3W)+O(1)\). Lemmas~\ref{lem:model} and~\ref{lem:transfer} give
+\begin{equation}\label{eq:survival}
+        \Pr(E(Y))=V(Y)+O(e^{-T^2})=(1+o(1))V(Y).
+\end{equation}
+For \(d<M\) write
+\[
+      \sigma(d)=-\log\!\left(1-\frac{\log d}{\log M}\right),\qquad
+      M_0=M^{1-e^{-T/4}}.
+\]
+Thus \(\log(M/d)=e^{-\sigma(d)}\log M\). Below \(M_0\) there is
+still room to apply the transfer lemma. Above \(M_0\) we will count
+directly.
+
+\begin{lemma}\label{lem:one}
+For \(j\le H\) and \(d\le M_0\), put \(g=(d,W)\). Then
+\begin{equation}\label{eq:one}
+     \Pr\big(\mathcal A_j(d)\mid E(Y)\big)
+               \ll \frac{g}{d}\,Q(d)\exp\!\big(O(Jr \sigma(d))\big).
+\end{equation}
+If divisibility is possible then \(g\mid g_j\). For \(j\le J\) it is
+also necessary that \(d\) have no prime factor in \((D,Z]\).
+\end{lemma}
+
+Each factor in~\eqref{eq:one} has a separate source. The progression
+itself gives the factor \(g/d\). Fixing divisibility by \(d\) also fixes
+residues at primes that the sieve uses. The factor \(Q(d)\) bounds the
+cost of dropping those primes from the tests. The exponential bounds the
+cost of lowering the cutoff on the shorter progression.
+
+\begin{proof}
+The necessary conditions follow from the progression and the first
+exclusions. Suppose the divisibility condition is compatible with the
+progression. It retains one term index modulo \(d/g\).
+Since \(\log(M/d)\ge e^{T/4}\) and \(\log W\le .01T\), its probability
+before the exclusions is at most \(2g/d\), and the remaining progression
+has at least \(M/(6Wd)\) terms.
+
+On this progression retain the exclusions only up to
+\[
+                      y=(M/d)^{1/T^5}=Y^{e^{-\sigma(d)}} .
+\]
+We have \(\sigma(d)\le T/4\). In addition, delete all hits at the primes in
+\(U=\{\ell>D:\ell\mid d\}\) from the tests for \(E(y)\).
+Both changes relax the requirements. The new step is
+\(\operatorname{lcm}(W,d)\), coprime to every remaining test prime.
+The logarithm of the new length is at least
+\(\tfrac12\log(M/d)=\tfrac12 T^5\log y\).
+Thus Lemma~\ref{lem:transfer} bounds the conditional probability of
+surviving, given this divisibility, by the model probability of
+\(E(y)^{-U}\) plus \(O(e^{-T^2})\). By~\eqref{eq:remove} this is at most
+\[
+                        V(y)Q(d)+O(e^{-T^2}).
+\]
+Multiply by \(2g/d\), divide by~\eqref{eq:survival} and apply
+Lemma~\ref{lem:model}. The error is negligible even relative to \(V(Y)\).
+\end{proof}
+
+\section{Finishing the comparison}\label{sec:finish}
+
+We show that among the survivors on either progression the mean absolute
+error in the prescribed reading tends to zero. In particular each
+progression supplies at least one reading with small error.
+
+\subsection{The last divisors and the cost of the lowered cutoff}
+
+Fix any \(j\le H\). For \(M_0<d\le M\), count the multiples of \(d\)
+in the entire shifted interval, ignoring even the progression.
+There are at most \(M/d+1\le2M/d\). The number of survivors is
+\(\gg M V(Y)/W\). Hence the conditional expected number of supported
+divisors in this range is at most
+\begin{equation}\label{eq:end}
+       O\!\left(\frac{W}{V(Y)}\mu_0(M_0,M)\right)
+              \ll e^{.012T} r_0 e^{-T/4}=o(1).
+\end{equation}
+Here we used~\eqref{eq:massM} with \(s=T/4\) and
+\(R_0\le e^{J/5}\), \(J\le10^{-6}T\).
+
+For \(d\le M_0\), use Lemma~\ref{lem:one}. The total contribution from
+\(\omega(d)>T\log T\) is \(o(1)\), uniformly in \(j\), by~\eqref{eq:many}.
+Indeed \(g\le g_j\ll_t(H+1)^{5/2}\) for possible divisors, and the
+exponential in~\eqref{eq:one} is at most \(\exp(o(T))\) since \(Jr=o(1)\).
+It remains to sum that exponential against \(1/d\) for the other divisors.
+Here the joint choice of \(M\) and \(Y\) pays off. Each unit increase in
+\(\sigma(d)\) reduces our upper bound on the available mass by a factor
+\(e\), while the cost of lowering the cutoff grows by a factor of only
+\(\exp(O(Jr))=1+o(1)\).
+
+For any fixed \(C_1>0\),
+\begin{align}
+ \sum_{\substack{d\in\loc\\Y<d\le M_0}}
+       \frac{\exp(C_1Jr \sigma(d))}{d} &=o(1),\label{eq:earlysum}\\
+ \sum_{\substack{d\in S\\d\le M_0}}
+       \frac{\exp(C_1Jr \sigma(d))}{d} &\ll R_0+1.\label{eq:latesum}
+\end{align}
+For \(\sigma(d)<1\) the exponential is bounded. In~\eqref{eq:earlysum}
+we then pay \(O(r\log T)=o(1)\) by~\eqref{eq:massMY} and
+\(J\ge10\log T\). In~\eqref{eq:latesum} we pay \(O(R_0)\).
+For \(k\le \sigma(d)<k+1\), \(k\ge1\), we have \(d\ge M^{1-e^{-k}}\).
+By~\eqref{eq:massM}, letting \(s\) increase to \(k\) from below to include the endpoint, the corresponding contributions are
+\[
+        \ll r e^{-k+C_1Jr(k+1)}
+             \quad\text{and}\quad
+        \ll r_0 e^{-k+C_1Jr(k+1)}
+\]
+respectively. The geometric series are \(O(r)\) and \(O(r_0)\), since
+\(Jr\to0\). This is the compensation described in
+Section~\ref{sec:strategy}. The loss in both sums involves the smaller
+quantity \(r\), since only divisors from \(\loc\) were being excluded.
+
+\subsection{The three ranges of positions}
+
+\emph{The first \(J\) positions.}
+Under \(E(Y)\), all supported divisors at position \(j\le J\) other
+than the divisors of \(g_j\) lie in \(\loc\) and exceed \(Y\).
+For them we may use the second bound of~\eqref{eq:price} after discarding
+the negligible contribution of many prime factors. Combining
+\eqref{eq:growth}, \eqref{eq:one}, \eqref{eq:end} and~\eqref{eq:earlysum},
+the expected number of extra supported divisors is at most
+\(o(1)(j+1)^{5/2}\) uniformly. Each contributes at most \(C\) in absolute
+value. Thus
+\begin{equation}\label{eq:early}
+ \E\biggl[\sum_{j=1}^J b^{-j}|F(n+s_j)-F(g_j)|\,\biggm|\,E(Y)\biggr]=o(1).
+\end{equation}
+
+\emph{Positions \(J<j\le H\).}
+We now allow every supported divisor and pay the first bound
+\(e^{J/5}\) in~\eqref{eq:price}. By~\eqref{eq:latesum} and the same
+estimates the expected weighted absolute contribution is
+\[
+       \ll (1+R_0)e^{J/5}\sum_{j>J}b^{-j}(j+1)^{5/2}=o(1).
+\]
+Indeed \(R_0\le e^{J/5}\) and \(2/5<\log 2\), so the geometric decay suffices even at base two.
+
+\emph{Positions beyond \(H\).}
+For \(H<j\le M\) average over all integers through \(2M\) before
+dividing by the number of survivors. The elementary count
+\(\sum_{k\le z}\tau(k)\le z(1+\log z)\) gives the bound
+\[
+                 \ll \frac W{V(Y)}\,b^{-H}\log M
+                         \ll e^{.012T} b^{-T^2} e^T=o(1).
+\]
+For \(j>M\) use \(|F(n+s_j)|\le C(M+j)\) pointwise.
+
+Each progression supplies an integer \(U(n)\) within \(o(1)\) of
+\(q\sum_{j\le J}b^{-j}F(g_j)\). By~\eqref{eq:growth}, subtracting the
+two integers contradicts~\eqref{eq:separation}. This proves
+Theorem~\ref{thm:loc} and hence Theorem~\ref{thm:mass}.
+\hfill\(\square\)
+
+\subsection{The logarithm in the denominator}
+
+Suppressing a tail of size \(T\) takes about \(\log T\) positions.
+Each supported divisor has \(J\) chances to occur. The resulting factor
+\(J\) in~\eqref{eq:lift} enters the exponent in~\eqref{eq:ratios}, so we
+need \(Jr=o(1)\), or \(R_*=o(T/J)\). Can one remove the factor
+\(\log T\) in Theorem~\ref{thm:mass}?
+
+\section*{Verification}
+
+In the extracted \texttt{reciprocal-mass-checks.zip}, run
+\texttt{python3 checks/check.py}. It tests the example in
+Section~\ref{sec:examples}, 531,939 prime-power comparisons, 2,400 lift
+averages, 49,152 exclusion families, 54 inclusion--exclusion truncations
+and 15,552 regroupings in~\eqref{eq:dilation}.
+
+Another AI model independently reviewed the mathematics and exposition
+of the 15 and 16 December 2026 drafts. It proposed \(A_0\) in
+Section~\ref{sec:examples}, reproduced the numerical checks and found no proof gap.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+\setlength{\parsep}{0pt}
+\bibitem{Bloom} T.~F. Bloom,
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem \#257},
+\emph{Erd\H{o}s Problems}.
+\bibitem{Cook} W.~Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Irrationality criteria for Lambert subseries},
+preprint, 30 September 2026.
+\bibitem{Companion} W.~Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf}{Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems},
+preprint, 30 September 2026.
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+\bibitem{E68} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1969-09.pdf}{On the irrationality of certain series},
+\emph{Math. Student} \textbf{36} (1968), 222--226, issued 1969.
+\bibitem{E88} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{Mertens} F.~Mertens,
+\href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen Zahlentheorie},
+\emph{J. Reine Angew. Math.} \textbf{78} (1874), 46--62.
+\href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0078/LOG_0005.pdf\#page=8}{G\"ottingen scan}.
+\bibitem{Ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein constant and the digits of Lambert series},
+Hexagon 2612.01141v1 (2026).
+\bibitem{TT} T.~Tao and J.~Ter\"av\"ainen,
+\href{https://arxiv.org/abs/2512.01739v2}{Quantitative correlations and some problems on prime factors of consecutive integers},
+arXiv:2512.01739v2.
+\bibitem{Sparse} twinheterodox,
+\href{https://hexagonmath.org/2611.01392v1}{Rational relations among sparse Lambert sums},
+Hexagon 2611.01392v1 (2026).
+\bibitem{Prime} twinheterodox,
+\href{https://hexagonmath.org/2611.01468v1}{Prime Lambert sums at powers of one base},
+Hexagon 2611.01468v1 (2026).
+\bibitem{Three} twinheterodox,
+\href{https://hexagonmath.org/2612.01341v1}{Every infinite Lambert subseries with at most three prime factors per exponent is irrational},
+Hexagon 2612.01341v1 (2026).
+\bibitem{Villarino} M.~B. Villarino,
+\href{https://arxiv.org/abs/math/0504289v3}{Mertens' proof of Mertens' theorem},
+arXiv:math/0504289v3 (2005).
+\end{thebibliography}
+\end{document}
