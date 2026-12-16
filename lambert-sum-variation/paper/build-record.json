@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-16",
+  "entry_point": "paper/lambert-sum-variation.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 21,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/lambert-sum-variation.tex": "453201ab723d7950e592a4d9cb92c345224f9d45fcc1216a7d419c360c7fb7f0",
+    "output/pdf/lambert-sum-variation.pdf": "11496c7a900599a1f21d278895f9676c897f79022d2e37c7ebaccc2c1b89eb6f",
+    "output/pdf/lambert-sum-variation-checks.zip": "0d1646291d5f813271ad0a83d4e1d3fbe2c6e69a68cf1eadf986ab1e7688a7f5"
+  }
+}

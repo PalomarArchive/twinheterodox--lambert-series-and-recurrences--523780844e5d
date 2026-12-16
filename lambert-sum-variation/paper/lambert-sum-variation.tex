@@ -1,0 +1,1690 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.10in,top=.93in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,booktabs,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Variation of the coefficients of a rational Lambert sum},
+ pdfsubject={Necessary conditions for a counterexample to Erdős problem 257}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\vx}{\mathcal V}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\mass}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{16.5}{20}\selectfont\bfseries Variation of the coefficients of a rational Lambert sum\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+\begin{abstract}
+Let \(b\ge2\) be an integer and \(f\) a bounded sequence of nonnegative
+integers with infinite support. Suppose that \(\sum_{n\ge1} f(n)/(b^n-1)\) is rational.
+We prove that for some \(\delta>0\) and every sufficiently large \(X\),
+each integer \(1\le h\le X^\delta\) gives at least \(X^\delta\) changes
+\(f(n+h)\ne f(n)\) with \(n+h\le X\).
+For all but a bounded number of primes \(p\le X^\delta\), we prove
+that \(f(pn)-f(n)\) is nonzero at least \(X^\delta\) times and itself
+changes at least \(X^\delta\) times under every such shift, with all
+arguments at most \(X\). Thus a counterexample to Erd\H{o}s problem 257
+must change membership frequently under both translation and multiplication.
+For \(b=2\) and \(f\) taking values zero and one, we also give a finite
+coloring of all but finitely many primes. Each color has a common
+sequence \(Y\to\infty\) along which, for every fixed \(Q>1\) whose prime
+divisors have that color, \(Y^{1-o(1)}\) integers \(n\le Y/Q\) have
+\(\sum_{d\mid Q,\ (d,Q/d)=1} f(nd)\) odd.
+\end{abstract}
+
+\section{How often must a selection change?}\label{sec:start}
+
+Erd\H{o}s and Graham asked whether
+\[
+                 \sum_{n\in A}\frac1{2^n-1}
+\]
+is irrational for every infinite set \(A\) of positive integers
+\cite[p.~62, (iii)]{EG}, \cite[p.~105]{E88}. This is Erd\H{o}s problem~257~\cite{Bloom}.
+Consider the following selection. Take two consecutive integers, skip
+two, take four, skip four, take four, skip four, and continue.
+At stage \(j\) we take \(2^j\) integers and skip \(2^j\) integers,
+repeating this pair \(j\) times.
+The set has density one half. At the end of each pair exactly half
+the integers so far have been taken, and a pair in stage \(j\) has
+length \(O(1/j)\) times the length of the preceding stages.
+Yet the decision to take or skip changes only \(O((\log X)^2)\) times
+through \(X\). We prove that this alone forces irrationality.
+
+For a fixed integer \(b\ge2\), put
+\[
+     L_b(f)=\sum_{n\ge1}\frac{f(n)}{b^n-1},\qquad
+     \Delta_h f(n)=f(n+h)-f(n),\qquad D_q f(n)=f(qn)-f(n).
+\]
+Throughout, \(0\le f(n)\le C\) is integral and its support is infinite.
+In particular \(A\) is infinite whenever \(f=\ind_A\).
+Write \(v_p(n)\) for the exponent of a prime \(p\) in \(n\).
+
+\begin{theorem}\label{th:main}
+Suppose \(L_b(f)\in\Q\). There are \(\delta>0\) and an integer \(B\)
+such that at every sufficiently large \(X\) the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=3pt]
+\item For every integer \(1\le h\le X^\delta\),
+\[
+       \#\{n>X^\delta:n+h\le X,\ \Delta_h f(n)\ne0\}\ge X^\delta .
+\]
+\item With at most \(B\) exceptional primes \(p\le X^\delta\), for
+every \(q=p^r\le X^\delta\), \(r\ge1\), we have
+\[
+ \#\{n>X^\delta: qn\le X,\ v_p(n)<(b-1)r,\ D_q f(n)\ne0\}
+       \ge X^\delta .
+\]
+\item Outside the same exceptions, for every such \(q\) and every
+integer \(1\le h\le X^\delta\),
+\[
+  \#\{n>X^\delta:q(n+h)\le X,\ \Delta_h D_q f(n)\ne0\}
+        \ge X^\delta .
+\]
+\end{enumerate}
+\end{theorem}
+
+The exceptional primes may change with \(X\). At a given \(X\) they are
+chosen once for all the powers and shifts. For \(b=2\) and \(r=1\),
+part~(ii) counts changes on introducing a prime \emph{for the first time}.
+Part~(iii) compares two changes,
+\[
+             f(qn)-f(n)\quad\hbox{and}\quad f(qn+qh)-f(n+h).
+\]
+There is no restriction on \(v_p(n)\) in this comparison.
+
+For fixed powers we also locate the changes in part~(ii).
+For all but finitely many primes \(p\), every fixed power \(q=p^r\)
+gives \(X^{1-o(1)}\) changes along some sequence of cutoffs,
+possibly depending on \(q\) (Section~\ref{sec:fixed}).
+
+For example, suppose that multiplying by any prime on some infinite list
+leaves membership in \(A\) unchanged, with arbitrary decisions on the
+integers free of those primes. The sum is irrational even if the primes on
+the list grow arbitrarily fast. Indeed, choose \(B+1\) of them and let
+\(X\) grow. Part~(ii) still gives a contradiction if the number of
+exceptions through \(X\) at each fixed prime is \(O_{p,\eps}(X^\eps)\)
+for every \(\eps>0\). Part~(iii) allows the differences themselves to
+be frequent, provided they repeat with some period depending on the prime,
+apart from \(O_{p,\eps}(X^\eps)\) failures for every \(\eps>0\).
+
+\subsection{When every fixed shift gives many changes}
+
+In the opening example the shift \(h=1\) suffices. What do we gain
+by letting \(h\) grow with \(X\)?
+
+Put \(X_0=0\) and \(X_j=2^{j!}\) for \(j\ge1\). On each interval
+\((X_{j-1},X_j]\) start afresh. Take \(j\) integers, skip \(j\), and
+repeat, cutting off the last run at the endpoint. Through
+\(X_4=16\,777\,216\), shifting by one gives \(4\,194\,309\) changes.
+Shifting by eight gives just \(38\) (see \texttt{checks/check.py} in
+the verification archive). Indeed, every starting position beyond
+\(X_3=64\) agrees with its translate by eight whenever both lie in
+the fourth stage.
+
+In general, at \(X=X_j\) the shift \(2j\) gives at most
+\(X_{j-1}=X_j^{1/j}\) changes for \(j\ge2\).
+Both \(2j\) and this bound are smaller than \(X_j^\delta\) for every
+fixed \(\delta>0\) once \(j\) is large enough. Theorem~\ref{th:main}(i)
+therefore proves irrationality at every integer base \(b\ge2\).
+
+Yet every fixed shift \(h\ge1\) gives \(X^{1-o(1)}\) changes through
+\(X\). To see this, let \(X_{j-1}<X\le X_j\) and \(j>h+1\).
+In either of the last two stages, each complete period of starting
+positions whose translates stay in that stage through \(X\) gives
+exactly \(2h\) changes, one for each of the last \(h\) positions of
+each run. Such periods cover \(X-X_{j-2}-O(j)\) positions. Since
+\(X_{j-2}=o(X)\) and \(j=X^{o(1)}\), this gives \(\gg_h X/j\)
+changes. The set again has density one half, since incomplete
+periods contribute a total discrepancy of only \(O(j^2)\).
+
+\subsection{Earlier criteria}
+
+Luca and Tachiya proved irrationality for every nonzero periodic
+integer sequence, including signed sequences
+\cite[Theorem~1.1]{LT}, \cite[Theorem~A]{LTR}. Finite modifications
+change a Lambert sum by a rational number. Theorem~\ref{th:main}(i)
+allows the proposed period to grow with \(X\), and permits many changes
+of pattern between intervals. Our proof uses nonnegativity to detect an extra
+divisor in Section~\ref{sec:signal}. With signed coefficients even
+exact cancellation is possible, as \(L_b(\mu)=1/b\) for the
+M\"obius function by summing over divisors.
+
+By our earlier Theorem~1 in \cite{Mass}, rationality requires
+\(\sum_{n\le X,\,f(n)\ne0}1/n\gg\log\log X/\log\log\log X\)
+at all large \(X\). Both examples of density one half have reciprocal mass
+\((\tfrac12+o(1))\log X\) by partial summation. More generally, every
+set of positive density lies outside the direct support criteria of
+Cook \cite[Theorems 1.2, 3.1 and 4.1]{Cook} and Ringer
+\cite[Theorem~9.6]{Ringer} considered here. Indeed, Ringer's condition
+(9.2) forces the upper density of integers divisible by some selected
+\(d>R\) to tend to zero with \(R\). The indicator of this event is at
+most any positive power of the number of such divisors.
+For the cover part of Cook's criterion the same conclusion follows by
+summing the mean bounds for the covering sets in the tail of the cover.
+Explicitly, each finite set has an indicator of divisibility majorized
+by \(\sum_{d\mid n}c_d\), with \(c_d\ge0\), and the costs
+\(\sum c_d/d\) are summable over the cover. The weighted part has
+density zero too. For each bounded value of the part supported on the
+fixed finite prime list, the selected integers have convergent reciprocal
+sum. The upper density on which that part exceeds \(H\) is at most
+\(\sum_{u>H}1/u\) over integers supported on the list, which tends to
+zero by a finite Euler product.
+
+\subsection{Several primes at once}\label{sec:blocks}
+
+For a finite set \(U\) of primes, choose powers \(q_p=p^{r_p}\) with
+\(r_p\ge1\), and write
+\[
+       Q_S=\prod_{p\in S} q_p,\qquad
+       D_U f(n)=\sum_{S\subseteq U}(-1)^{|U|-|S|}f(nQ_S).
+\]
+Thus \(D_U\) is the composition of the commuting operators \(D_{q_p}\),
+and \(D_\varnothing f=f\). We call \(U\) with these powers a block.
+The largest argument in the sum is \(nQ_U\).
+
+\begin{theorem}\label{th:blocks}
+Suppose \(L_b(f)\in\Q\). There are \(B,P_0,\delta>0\), with \(B\) integral,
+such that at every sufficiently large \(X\) the following hold for any
+\(B+1\) pairwise disjoint blocks of primes greater than \(P_0\)
+with \(Q_U\le X^\delta\) in each block. In (i) all blocks must be
+nonempty. In (ii) the empty block may occur any number of times.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=4pt]
+\item Some block gives at least \(X^\delta\) integers \(n>X^\delta\)
+with \(nQ_U\le X\), \(D_U f(n)\ne0\) and
+\(v_p(n)<(b-1)r_p\) for every \(p\in U\).
+\item Some block gives, for \emph{every} \(1\le h\le X^\delta\),
+at least \(X^\delta\) integers \(n>X^\delta\) with
+\((n+h)Q_U\le X\) and \(\Delta_h D_U f(n)\ne0\).
+\end{enumerate}
+The two blocks found can differ.
+\end{theorem}
+
+Take all blocks empty in (ii) for the additive assertion.
+For the other assertions of Theorem~\ref{th:main}, choose a failing
+power at each failing prime and use singleton blocks. Count the primes
+through \(P_0\) and both sets of exceptions in the final bound.
+There is no separate bound on the number of primes per block.
+
+\subsection{Parity on products of primes}
+
+Suppose \(f=\ind_A\). If \(n,npq\in A\) and \(np,nq\notin A\)
+for two distinct primes \(p,q\), the alternating sum is two.
+Can we force an \emph{odd} number of members in such a rectangle?
+More generally, call the \(2^{|U|}\) integers \(nQ_S,\ S\subseteq U\),
+the corners of a cube with base \(n\). Write
+\[
+    C_X(U)=\#\left\{n:nQ_U\le X,\quad
+             \sum_{S\subseteq U}\ind_A(nQ_S)\equiv1\pmod2\right\}.
+\]
+The powers in \(C_X(U)\) are part of the choice of \(U\).
+For example, with powers \(p^2,q\) the corners are \(n,np^2,nq,np^2q\).
+In general \(Q_S\) runs through the divisors \(d\) of \(Q_U\)
+with \((d,Q_U/d)=1\), since each prime power is either taken whole
+or omitted.
+
+\begin{theorem}\label{th:colour}
+Suppose \(L_2(\ind_A)\in\Q\). There are \(\theta>0\) and a bound on
+the number of colors with the following property. From any unbounded
+sequence of cutoffs one can extract \(X_i\to\infty\), discard finitely
+many primes and color the remaining primes so that for each color \(c\)
+there are scales \(X_i^\theta\le Y_{i,c}\le X_i\) for which
+\begin{equation}\label{eq:colour}
+                      C_{Y_{i,c}}(U)=Y_{i,c}^{1-o(1)}
+\end{equation}
+for every fixed nonempty finite set \(U\) in that color and every fixed
+choice of powers. At \(X_i\) each such test eventually has at least
+\(X_i^{\theta/2}\) successful bases \(n>X_i^\theta\).
+
+For any one prescribed assignment \(p\mapsto r_p\) we can require both
+conclusions also with \(v_p(n)<r_p\) for all \(p\in U\) for that assignment,
+allowing a refinement of the coloring and separate intermediate scales.
+\end{theorem}
+
+The choice of the scales precedes the choice of the finite test within
+each color. The rate in~\eqref{eq:colour} may depend on that test.
+In particular any infinite list of primes contains an infinite sublist
+on which one sequence works at every fixed order.
+
+\begin{corollary}\label{cor:period}
+Suppose that for infinitely many primes \(p\) there is an \(r_p\ge1\)
+such that the indicator of disagreement between \(n\in A\) and
+\(p^{r_p}n\in A\) agrees with a periodic sequence apart from
+\(O_p(X^{1-\eps_p})\) exceptions through \(X\), for some \(\eps_p>0\).
+Then \(L_2(\ind_A)\) is irrational.
+\end{corollary}
+\begin{proof}
+Otherwise fix \(p\) in an infinite monochromatic sublist and let \(l\)
+be the period. Choose a different prime \(q>l\) in that sublist and
+take \(s\ge1\) with \(q^s\equiv1\bmod l\). The two disagreement bits
+at \(n\) and \(q^s n\) agree except at \(O_{p,q,s}(X^{1-\eps_p})\) inputs
+through \(X\), since both maps are injective. Their sum modulo two is
+the parity for the rectangle with sides \(p^{r_p},q^s\).
+This contradicts~\eqref{eq:colour}.
+\end{proof}
+
+\paragraph{Selecting integers by pairs of primes.}
+Mark any collection of unordered pairs of distinct primes. Select \(n\)
+if it contains an odd number of marked pairs, counting each pair once
+whenever both primes divide \(n\). Every infinite selection obtained
+this way gives an irrational sum at base two.
+
+Indeed, take three distinct primes of one color in Theorem~\ref{th:colour}.
+Each marked pair ignores at least one of the three directions, so its
+contributions to the eight corners cancel modulo two. This contradicts
+\eqref{eq:colour}. The same proof with \(d+1\) directions works for
+sums modulo two of terms each depending on at most \(d\) prime valuations,
+provided only finitely many terms contribute at any integer.
+In either case we may change \(O(X^{1-\eps})\) decisions through \(X\)
+for a fixed \(\eps>0\), provided the resulting selection is infinite.
+Each corner of a fixed cube is an injective function of the base, so
+these changes affect only \(O(X^{1-\eps})\) bases.
+
+
+\section{Reading a rational sum at different positions}\label{sec:plan}
+
+Assume from now on that \(L_b(f)\) is rational.
+Write \(F(y)=\sum_{d\mid y}f(d)\) and choose an integer \(L\ge1\) with
+\(L L_b(f)\in\Z\). Expanding each geometric series, multiplying by
+\(L b^m\) and removing the integral prefix gives
+\begin{equation}\label{eq:integer}
+        T(m)=L\sum_{j\ge1} b^{-j}F(m+j)\in\Z\qquad(m\ge0).
+\end{equation}
+These rearrangements converge absolutely since \(F(y)\le C\tau(y)\),
+where \(\tau\) counts positive divisors. We call \(j\) the depth.
+Erd\H{o}s used the divisor expansion and congruences at consecutive
+arguments for the full series \cite[pp.~63--64]{E48} and the restricted
+count for subsums \cite[pp.~222--223]{E68}.
+
+\subsection{Making one position detectable}
+
+Suppose first that \(b=2\) and \(f=\ind_A\). If \(p\) occurs exactly
+once in \(y\), its divisors come in pairs \(d,pd\), \(d\mid y/p\).
+Whenever membership agrees within each pair, \(F(y)\) is even.
+Two independent pairings with agreement in both directions give
+divisibility by four. At depth \(j\) we want divisibility by \(2^j\),
+because then that entire term in~\eqref{eq:integer} is integral.
+
+There will be exceptions, especially at small divisors. The useful
+distinction is between divisors we can list before choosing \(m\) and
+those involving a prime we have left free. We will ensure that the latter
+primes are large. If there are too few disagreements, the divisors we
+cannot list contribute zero modulo \(2^j\) with high probability.
+This leaves the first \(K\) residues predictable. But we can still
+choose whether to insert a product of primes at depth \(K+1\). We will
+make the effect of that choice visible in the fractional part of the
+first \(K\) terms. This contradiction proves the multiplicative assertion.
+
+\subsection{Comparing nearby arguments}
+
+Few changes between consecutive integers do not imply agreement
+between \(d\) and \(pd\). We need a different pairing.
+Following Tao and Ter\"av\"ainen \cite[\S\S5.1--5.2]{TT}, consider
+several starting points \(m_i\) such that at an early depth
+\[
+                 p_i(m_i+j)=p_k(m_k+j)=y
+\]
+for two distinct primes \(p_i,p_k\), each occurring once in \(y\).
+The divisors of the two quotients match by replacing \(p_k\) with \(p_i\)
+when present. For example, when \(y=101\cdot103\cdot v\) with
+\((v,101\cdot103)=1\), the comparison for \(u\mid v\) is between
+\(101u\) and \(103u\). A failure of agreement forces a change somewhere
+in this short relative interval. If the two primes are congruent
+modulo \(h\), we can walk across the interval in steps of \(h\).
+
+A different group of rows will share each numerator at each depth.
+Our earlier work on prime pairs \cite[\S\S4--7]{Pairs} and on at most
+three prime factors \cite[Lemma~2 and \S\S4--6]{Three} arranged sharing
+to reduce the number of possible early contributions. Here a divisor
+can have arbitrarily many prime factors. We use closeness of the two
+labels to compare all its possible cofactors, and a bound for the
+\emph{full} divisor count to control the tail.
+If a prime block is also prescribed at the same depth, the very same
+walk compares multiplicative differences. This is why we take the
+additive difference last.
+
+The counting argument behind the proof is simple. If we can
+make \(N\) independent binary choices at depth \(K+1\) and can
+recover most of them by looking only at the preceding \(K\) residues
+in each row, the early residues must have exponentially many possible
+patterns. Sharing the numerators will give too few.
+
+We first give the sampling and separation arguments common to both
+proofs. Sections~\ref{sec:pure} and~\ref{sec:parity} use one reading
+of~\eqref{eq:integer}. Sections~\ref{sec:add} and~\ref{sec:walk} use
+many readings of the same sum. The only prime-pattern input is proved
+in Section~\ref{sec:prime}.
+
+\section{Sampling on a progression}\label{sec:sieve}
+
+Congruences will prescribe part of each argument of \(F\).
+We want the remaining prime factors to be large at the first few
+depths. Farther along we can allow smaller primes since the factor
+\(b^{-j}\) is already small. The following version of the simultaneous
+sieve of \cite[\S6, Lemma~3]{Pairs} and \cite[\S6]{Three} uses cutoffs
+whose logarithms decrease polynomially with depth. This keeps the
+expected number of divisors polynomial in \(j\), even with a varying
+progression. All logarithms without a subscript are natural.
+
+\begin{lemma}\label{lem:sieve}
+Fix \(N\ge1\). In \(Y<n\le2Y\), take any progression
+\(n=a+Wu\), \(1\le W\le Y^{1/16}\). Prescribe at most \(N\) integer
+shifts \(s_i(j)\) at each depth \(1\le j\le\sqrt Y\), with
+\(1\le y=n+s_i(j)\le3Y\) throughout the progression. Put
+\[
+   \rho_j=\frac{1}{2^{20}N(j+1)^3},\qquad z_j=Y^{\rho_j},\qquad
+   J=\lceil100\log\log Y\rceil.
+\]
+For \(Y\) sufficiently large in terms of \(N\), there is a subset of
+relative size at least \(\exp(-O_N((\log\log Y)^2))\) on which, at
+every \(j\le J\), each prime factor of \(y\) outside \(W\) is at most
+\(2Nj\) or exceeds \(z_j\).
+Under uniform sampling from this subset,
+\begin{align}
+ \Prob(u\equiv c\bmod d)&\ll 2^{\omega(d)}/d+Y^{-2/3},\label{eq:class}\\
+ \E\,\omega_W(y)&\ll \log(2Nj),\label{eq:omega}\\
+ \E\,\tau(y/g)&\ll (2Nj)^A\exp\left(A\sum_{p\mid g}1/p\right),
+           \qquad g=(a+s_i(j),W),\label{eq:tau}
+\end{align}
+where the last two bounds are for \(j\le J\). For \(j>J\) we have
+\(\E\tau(y/g)\ll(1+\log Y)^2\ll e^{j/20}\).
+Here \(\omega\) counts distinct prime factors, \(\omega_W\) omits
+primes dividing \(W\), and \(A\) and the implied constants in
+\eqref{eq:class}--\eqref{eq:tau} are absolute.
+\end{lemma}
+
+\begin{proof}
+Use the bands \(z_{k+1}<p\le z_k\) for \(1\le k<J\), putting
+all \(p\le z_J\) in band \(J\). For \(p\nmid W\) in band \(k\),
+exclude the residues
+of \(u\) giving \(p\mid n+s_i(j)\) at depths
+\(j\le\min(k,\lfloor p/(2N)\rfloor)\).
+Thus we exclude \(\nu_p\le\min(Nk,p/2)\) classes. For \(j\le J\)
+a prime \(2Nj<p\le z_j\) would have been excluded.
+
+First give the primes independent uniform residues.
+The mean number of hits in band \(k<J\) satisfies
+\(\mu_k=\sum\nu_p/p\le8Nk\). Indeed,
+\(\sum_{p\le z}(\log p)/p\le2\log z\) by counting multiples in
+\(\lfloor z\rfloor!\), and \(\log z_k/\log z_{k+1}\le27/8\).
+For the last band, \(\mu_J\le NJ^2\), since
+\(\sum_{p\le Y}1/p\le e\log\zeta(1+1/\log Y)\le e\log(1+\log Y)\le J\).
+The probability \(V_k\) of no hits is at least \(e^{-2\mu_k}\).
+Consequently \(V=\prod V_k\ge\exp(-O(N(J+1)^2))\).
+
+The independent model uses a separate random residue for each prime.
+In the actual progression they all come from a single \(u\).
+We only need independence on products small enough to count with
+a negligible rounding error. The following truncations give a
+\emph{relative} estimate even for this small probability.
+Truncate inclusion--exclusion in each band at the even order
+\(l_k=1000N(k+1)\) for \(k<J\), \(l_J=1000N(J+1)^2\) in
+the last band, and at the preceding odd orders \(l_k-1\).
+The upper polynomial \(U_k\)
+is nonnegative, and the gap \(G_k\) between the bounds has mean
+at most
+\[
+      \mu_k^{l_k}/l_k!\le(e\mu_k/l_k)^{l_k}\le2^{-k-6}V_k.
+\]
+Pointwise the joint indicator lies between \(\prod U_k\) and
+\(\prod U_k-\sum_k G_k\prod_{l\ne k}U_l\), by telescoping the
+difference from the upper product. Independence gives model means
+between \(0.9V\) and \(2V\). The same estimates hold after omitting
+any primes and adjusting \(V\).
+
+Each term, expanded into specified residues, has the independent
+probability up to \(O(W/Y)\) by the Chinese remainder theorem.
+Counting with multiplicities, there are at most
+\[
+  (J+1)\prod_{k\le J}(1+Nkz_k)^{l_k}\le Y^{1/16+o(1)}
+\]
+terms. Indeed \(\sum l_k\rho_k<1/16\), and the other logarithms cost
+\(O(N(J+1)^2\log(2NJ))=o(\log Y)\) for fixed \(N\).
+Thus at least \(V/2\) of the progression survives.
+To bound the numerator of~\eqref{eq:class}, omit the primes dividing
+\(d\) and impose the class modulo \(d\) as well. The main term
+is at most \(2V\,2^{\omega(d)}/d\), since each omitted factor costs
+at most two. The rounding error is unchanged, which proves~\eqref{eq:class}.
+
+For \(j\le J\) the allowed primes outside \(W\) through \(3Y\) have reciprocal sum
+\(O(\log(2Nj))\). Use the harmonic sum through \(2Nj\), then sum
+over intervals \((z^{1/2},z]\) starting at \(3Y\) until reaching
+\(z_j\) or 2. Each costs at most four by the factorial estimate,
+and the number required is \(O(1+\log(1/\rho_j))\).
+Sum~\eqref{eq:class} over the permitted primes up to \(\sqrt{3Y}\)
+and allow one larger factor to obtain~\eqref{eq:omega}.
+
+Finally, \(y/g\) is affine in \(u\) with coprime coefficients.
+Divisibility by \(d\) is impossible or specifies one class.
+Count its divisors through \(\sqrt{3Y}\) and double. The rounding
+terms sum to \(O(Y^{-1/6})\). A prime from \(W\) that divides \(y/g\)
+also divides \(g\), so the main sum is bounded by a constant times
+\[
+           \prod_{p\ {\rm allowed}}\left(1+\frac{2}{p-1}\right),
+\]
+including the primes of \(g\). This proves~\eqref{eq:tau}.
+Beyond \(J\) just use \(2^{\omega(d)}\le\tau(d)\) and
+\(\sum_{d\le 3Y}\tau(d)/d\le(1+\log(3Y))^2\).
+\end{proof}
+
+At a fixed depth where the valuations at all primes in \(W\) are exact
+and \(W\) includes all primes through \(2Nj\), the remaining factor has
+all prime divisors greater than \(z_j\). It is squarefree with probability
+\(1-o(1)\). Indeed, sum~\eqref{eq:class} at \(d=p^2\) over
+\(z_j<p\le\sqrt{3Y}\), at cost \(O(1/z_j+Y^{-1/6})\).
+We can also avoid any bounded list of primes outside \(W\) with that
+probability. The primes on the list may vary with \(Y\).
+
+\section{Choosing the contribution at a single depth}\label{sec:signal}
+
+Suppose we know the first \(K\) terms in~\eqref{eq:integer} modulo one.
+By integrality we then know the distance of the remaining sum to the
+nearest integer. Can we tell from this distance whether we inserted a
+chosen product of primes at depth \(K+1\)?
+
+To see the sizes involved, write the remaining sum as
+\[
+  Lb^{-(K+1)}\left(F(m+K+1)+\sum_{s\ge1}b^{-s}F(m+K+1+s)\right).
+\]
+Inside the parentheses the sum over \(s\) will usually be at most
+\(b^{o(K)}\). Without the chosen primes the first term will usually be
+that small too. With them we want
+\[
+             b^{(K-1)/2}\le F(m+K+1)\le b^{3K/4}.
+\]
+The lower bound makes the change stand out above the later terms.
+A threshold of \(b^{K/4}\) inside the parentheses would easily separate
+the two sizes. But we see only the distance to the nearest integer.
+A contribution of exactly one to \(T(m)\) would be invisible.
+The upper bound keeps the contribution at most
+\(Lb^{-1-K/4}<1/4\) for large \(K\), leaving room for the later terms.
+We can therefore read the choice from this distance using a threshold
+of order \(b^{-3K/4}\).
+
+The difficulty is that prescribing a prime can introduce many selected
+divisors at once. We first find products giving the lower bound.
+Additional prime factors can only increase \(F\), so we require the
+upper bound to hold even with room for \(\lceil\sqrt K\rceil\) extra
+primes that may occur by chance.
+
+\subsection{A supply of selected divisors}
+
+We use the following observation from the averaging argument for thin
+sets \cite[pp.~222--223]{E68}, \cite[Appendix A]{Cook}.
+Summing over the next multiples of each divisor gives
+\begin{equation}\label{eq:positivity}
+  \frac{T(m)-T(0)}L
+    =\sum_{d\ge1} f(d)\frac{b^{m\bmod d}-1}{b^d-1}\ge\frac1L
+                 \qquad(m\ge1).
+\end{equation}
+The difference of the integers is strictly positive because some
+\(d>m\) is selected.
+
+Two versions of the supply will be useful.
+In the \emph{fixed} version we use arbitrary finite sets of primes,
+avoiding any prescribed finite list. In the \emph{varying} version we
+are given a sequence \(X=X_\ell\) with \(\ell\to\infty\) and
+\(\log X\ge\ell^{40}\). The primes must exceed \(X^{1/\ell}\), and we
+may pass to a subsequence. Write \(v(V)=\prod_{p\in V}p\).
+
+\begin{lemma}\label{lem:supply}
+In either version there is a fixed \(a\ge1\) and there are arbitrarily
+large fixed integers \(K\) with an associated integer \(t\) and a list
+of boundedly many excluded primes such that the following hold.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item There are arbitrarily many disjoint nonempty sets \(V\), each of
+size at most \(t\), avoiding the list, with
+\(F(av(V))\ge b^{(K-1)/2}\).
+\item For every \(V\) avoiding the list with
+\(|V|\le t+\lceil\sqrt K\rceil\), one has \(F(av(V))\le b^{3K/4}\).
+\end{enumerate}
+In the varying version (a) holds with \(v(V)\le X^\gamma\) for any
+fixed \(\gamma>0\), and (b) is required only for \(v(V)\le X^{1/u_0}\)
+for some fixed integer \(u_0\ge2\). In (a) the maximum size of a
+disjoint family tends to infinity along the subsequence. The list in
+(b) may vary with \(\ell\). All primes used are coprime to \(a\).
+\end{lemma}
+
+\begin{proof}
+The extra contribution in~\eqref{eq:positivity} cannot always
+come from the tail. We use this to find a selected divisor
+of the form \(a v(V)\) with
+\(a\) and \(|V|\) bounded. Apply Lemma~\ref{lem:sieve} with one
+shift \(j\) per depth and \(m\) a multiple of \((2M+2)!\)
+in \((Y,2Y]\), for a large fixed \(M\).
+The gcd in~\eqref{eq:tau} divides \(j\). Thus
+\(\E F(m+j)\ll_C(1+j)^{O(1)}\) through \(J\). Between \(J\)
+and \(\sqrt Y\) the same bound with an extra \(e^{j/20}\) holds
+by \(\tau(m+j)\le\tau(g)\tau((m+j)/g)\). Afterwards use \(C(2Y+j)\).
+Choose \(M\) so the expected tail after \(M\) in \(T(m)/L\)
+is below \(1/(4L)\) for large \(Y\). This choice is possible
+because the polynomial bound is independent of \(M\).
+
+For \(j\le M\) the part of \(m+j\) supported on the factorial
+is exactly \(j\). All other primes exceed \(Y^{\rho_M}\) and,
+with probability tending to one, occur to the first power and avoid
+any bounded list. Take a sample with these properties and tail
+below \(1/L\). By~\eqref{eq:positivity} some \(F(m+j)>F(j)\)
+for \(j\le M\). Thus \(f(a v(V))>0\) for a divisor \(a\mid j\) and a
+nonempty set \(V\) of at most \(2/\rho_M\) remaining primes.
+
+In the fixed version let \(Y\) tend to infinity. In the varying
+version use \(Y=X^{1/(2u)}\) for any fixed integer \(u\ge2\).
+Eventually \(Y^{\rho_M}>X^{1/\ell}\) and \(3Y<X^{1/u}\).
+Avoiding an arbitrary bounded list gives arbitrarily many disjoint
+sets, by successively excluding the primes already used. One value
+of \(a\le M\) suffices, simultaneously for every fixed \(u\) after
+extraction. Indeed pass diagonally so that each maximum disjoint
+family size for each \(a,u\) stays bounded or tends to infinity.
+The nonempty sets of successful \(a\)'s decrease as \(u\) increases.
+
+Fix this \(a\). To allow for the extra primes, we look for a size \(t\)
+at which increasing the number of available factors by about \(\sqrt K\)
+causes only a small relative increase in the logarithm of the count.
+Let \(D(t)\) be the largest integer threshold for
+\(F(av(V))\) attained or exceeded by arbitrarily many disjoint
+nonempty sets of size at most \(t\), taking zero if none exist.
+In the varying version require this at every fixed cutoff \(X^{1/u}\),
+\(u\ge2\), along the same subsequence. Make the preceding diagonal
+extraction also for \(t,u\) and all integer thresholds. Clearly
+\(D(t)\le C\tau(a)2^t\). Also \(D(t)\gg t\) for large \(t\).
+Take unions of \(\lfloor t/\lceil2/\rho_M\rceil\rfloor\) disjoint
+witnesses just found. For a union of \(s\) witnesses at cutoff
+\(X^{1/u}\), take each product at most \(X^{1/(us)}\) in the varying
+version. Their selected divisors are distinct.
+
+For \(d(t)=\log_b\max(1,D(t))\), choose arbitrarily large \(t\) at
+which \(d(t)/t^2\) is maximal on the tail starting there. Such maxima
+exist since this positive ratio tends to zero. Set \(K=\lceil2d(t)\rceil\).
+Then \(K\to\infty\), \(\sqrt K=o(t)\), and
+\[
+  d(t+\lceil\sqrt K\rceil)
+      \le (1+\lceil\sqrt K\rceil/t)^2d(t)\le 3K/4 .
+\]
+At this larger size the family exceeding \(b^{3K/4}\) has bounded
+disjoint matching size, in the varying case at some cutoff \(X^{1/u_0}\).
+The union of a maximal disjoint family meets every such set.
+Exclude its primes and the primes of \(a\). This costs only boundedly
+many witnesses at size \(t\). The empty set satisfies (b) for large \(K\).
+\end{proof}
+
+
+\subsection{The readings and their common numerator}\label{sec:readings}
+
+Fix \(K,t,a\) as in Lemma~\ref{lem:supply}. We put the choice at
+\(\kappa=K+1\). There will be \(N\) readings, or rows, with
+\(\log N=O(\log^3 K)\). Set
+\[
+       H=(N+t+K+a+10)^{10},\qquad \rho=\rho_H .
+\]
+The value of \(H\) gives ample room for the contribution of the
+prescribed primes to the far tail. We use either of two settings.
+\begin{itemize}[leftmargin=*]
+\item For multiplication alone use the fixed version, \(Y=X/4\),
+\(N=1\), and \(p_1=\alpha=1,\ c_1=0\). This row requires no prime label.
+\item For additive shifts use the varying version,
+\(Y=X^{1/(2u_0)}\), with \(N\) distinct prime labels \(p_i\) and
+integers \(c_i\) of absolute size \(Y^{o(1)}\). The labels tend to
+infinity. We give their construction in Section~\ref{sec:add}.
+\end{itemize}
+Here and below we fix \(K\) first, then take \(X\) sufficiently large
+for the estimates at that \(K\). Thus even \(H\) is eventually smaller
+than the sieve depth \(J=\lceil100\log\log Y\rceil\). When using the varying version we take
+\(X\) along the extracted sequence.
+
+The two prime indices have different roles. A label \(p_i\) identifies
+a row, whereas a prime \(p\in E_j\) controls a multiplicative difference
+at depth \(j\) in every row. With one row we omit the label congruence
+in (c) below. At depths \(1\le j\le K\) we can specify finite disjoint
+sets \(E_j\) of primes above \(2NH\), with positive exponents \(e_p\) and
+\[
+        B_j=\prod_{p\in E_j}p^{e_p+1},\qquad
+        M_j=\prod_{p\in E_j}p^{e_p},\qquad
+        \prod_{j\le K}B_j\le Y^{\rho/16}.
+\]
+Empty sets are allowed. In the fixed version take all these primes
+above those in a chosen witness \(V_1\) from Lemma~\ref{lem:supply}(a).
+In the varying version they are below all labels, which in turn are below
+\(X^{1/\ell}\). Choose disjoint witnesses \(V_i\) in that version
+so small that \(\prod_i v(V_i)^2\le Y^{\rho/16}\), possible by taking
+\(\gamma\) sufficiently small in the lemma. All witness primes exceed
+\(2NH\), by avoiding a further fixed list if needed.
+
+We prescribe \(n\) in \((Y,2Y]\) and read at
+\[
+   m_i=\frac{n-c_i}{p_i},\qquad
+   s_i(j)=jp_i-c_i,\qquad y_i(j)=n+s_i(j)=p_i(m_i+j).
+\]
+Let \(I_i(j)=\{k:s_k(j)=s_i(j)\}\). We list the requirements on the
+labels so that the arithmetic part of the proof can be checked now.
+For each prime \(p\le2NH\) put \(a_p=v_p(a)\) and choose
+\[
+ d_p=\begin{cases}p+1&p\mid a,\\3&p=2,\ p\nmid a,\\2&\text{otherwise}.\end{cases}
+\]
+Let \(W_0\) be the product of powers \(p^{J_p}\) greater than \(H\)
+and than every \(|p^{a_p}+d_p(j-\kappa)|\) for \(1\le j\le H\).
+We require
+\begin{align}
+ p_i&\equiv\alpha,\quad c_i\equiv0\pmod{W_0\prod_{j\le K}B_j},
+               \qquad (\alpha,W_0\prod_{j\le K}B_j)=1,
+                      \label{eq:modlabels}\\
+ |s_i(j)-s_k(j)|&<\min_l p_l\quad(1\le j\le H),\qquad
+       |I_i(j)|=1\quad(\kappa\le j\le H).\label{eq:separate}
+\end{align}
+In particular shifts at different depths through \(H\) are distinct
+by reduction modulo \(W_0\). For one row all these conditions hold.
+
+Choose independent fair bits \(\xi_i\). The congruences have three
+jobs. Small primes fix the factor \(a\) at the chosen depth.
+The primes in \(E_j\) supply the divisibility used at earlier depths.
+The labels arrange that division by \(p_i\) removes exactly one factor.
+
+We want the part of \(m_i+\kappa\)
+supported on prescribed primes to be \(a v(V_i)^{\xi_i}\). At all
+other depths through \(H\) the prescribed parts should be independent
+of the bits. Use the Chinese remainder theorem as follows.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item At \(p\le2NH\) prescribe
+\(n\equiv\alpha(-\kappa+p^{a_p}/d_p)\pmod{p^{J_p}}\).
+Here division uses a unit. The small-prime part \(h_j\) of \(y_i(j)\)
+is fixed through \(H\), independent of the row. It equals \(a\) at
+\(\kappa\). For all \(j\ge1\) the gcd with \(W_0\) divides
+\begin{equation}\label{eq:smallpart}
+ |(2u+1)(3u+1)\prod_{p\mid a}(d_p u+p^{a_p})|,\qquad u=j-\kappa.
+\end{equation}
+No factor vanishes, and the expression is \(O_a((j+K+1)^{O_a(1)})\).
+Grouping the primes with the same linear factor keeps this independent of \(N\).
+\item For \(p\in E_j\) prescribe
+\(n+j\alpha\equiv p^{e_p}\pmod{p^{e_p+1}}\).
+This gives the exact valuation in every row at \(j\), with the prime
+absent elsewhere through \(H\).
+\item For a prime label \(p_i\), prescribe \(n\equiv c_i\bmod p_i^2\).
+Then \(m_i\) is integral, and \(v_{p_i}(y_i(j))=1\) through \(H\).
+The strict inequality in~\eqref{eq:separate} makes \(p_i\) absent in
+other rows at this depth unless their shifts agree.
+\item For \(p\in V_i\), if \(\xi_i=1\), prescribe
+\(n+s_i(\kappa)\equiv p\bmod p^2\). Otherwise choose a class modulo
+\(p^2\) avoiding all shifts through \(H\) modulo \(p\).
+There are at most \(NH\) shifts. In the varying case \(p>X^{1/\ell}\)
+and we will have \(\max_{i,j\le H}|s_i(j)|=o(X^{1/\ell})\),
+an additional size requirement on the labels. Hence the prescribed
+divisibility occurs only at the designated position. For one row,
+all differences of the shifts through \(H\) are smaller than \(p\).
+\end{enumerate}
+
+Let \(W\) be the product of these moduli. For large \(X\), \(W\le
+Y^{\rho/4}\). In the fixed case only the \(B_j\) can grow. In both
+cases the modulus is independent of the bits. After choosing the bits
+sample \(n\) by Lemma~\ref{lem:sieve} in the resulting progression.
+The size hypothesis on shifts through \(\sqrt Y\) follows from the
+subpower size of \(p_i,c_i\). In particular \(m_i\ge0\).
+For \(1\le j\le H\) we have
+\begin{equation}\label{eq:decomp}
+ y_i(j)=h_j\left(\prod_{k\in I_i(j)}p_k\right)
+ \begin{cases}
+   M_j& j\le K,\\
+   v(V_i)^{\xi_i}& j=\kappa,\\
+   1&\kappa<j\le H
+ \end{cases}
+ \ \cdot w_i(j),\qquad (w_i(j),W)=1 .
+\end{equation}
+Every prime of \(w_i(j)\) exceeds \(Y^\rho\).
+Rows with a common numerator have the same \(w_i(j)\).
+
+\subsection{Recovering the choices}\label{sec:read}
+
+\begin{lemma}\label{lem:read}
+For sufficiently large \(K\) from Lemma~\ref{lem:supply} and then
+sufficiently large \(X\), the array
+\begin{equation}\label{eq:residues}
+        \big(F(m_i+j)\bmod b^j\big)_{i\le N,\ j\le K}
+\end{equation}
+cannot lie with probability at least \(3/4\) in any list of size at most
+\(\exp(N/16)\) fixed before choosing the bits and sampling \(n\).
+\end{lemma}
+\begin{proof}
+First fix a single row. With probability \(1-o(1)\) as \(X\) grows,
+\(w_i(\kappa)\) is squarefree and avoids the exclusion list.
+In the varying case its primes exceed \(X^{1/\ell}\) for large \(\ell\).
+By~\eqref{eq:omega}, the probability of more than \(\lceil\sqrt K\rceil\)
+distinct factors is \(O(\log(2N\kappa)/\sqrt K)=o_K(1)\).
+On the remaining event Lemma~\ref{lem:supply} applies, since the entire
+argument is at most \(3Y\), and \(3Y\le X^{1/u_0}\) in the varying
+case. Put \(\eps_K=b^{-3K/4}\). At depth \(\kappa\) the contribution
+to~\eqref{eq:integer} satisfies
+\begin{align*}
+  \xi_i=0:\quad& Lb^{-\kappa} F(m_i+\kappa)
+       \le Lb^{-\kappa} C\tau(a)2^{\lceil\sqrt K\rceil}=o_K(\eps_K),\\
+  \xi_i=1:\quad& 4\eps_K\le Lb^{-\kappa} b^{(K-1)/2}
+       \le Lb^{-\kappa} F(m_i+\kappa)
+       \le Lb^{-\kappa} b^{3K/4}<1/4 .
+\end{align*}
+The lower bound uses \(F(d)\le F(e)\) when \(d\mid e\).
+
+We check that the rest of the tail cannot usually hide this distinction.
+For \(\kappa<j\le H\) the prescribed part of \(y_i(j)\) is \(h_j p_i\).
+Dividing by the label removes it exactly. Equations~\eqref{eq:tau}
+and~\eqref{eq:smallpart} give
+\[
+      \E F(m_i+j)\ll_{a,C} \big(2N(j+K+1)\big)^{O_a(1)} .
+\]
+Here \(\sum_{p\mid h_j}1/p\le1+\log h_j\), and one more prime
+in~\eqref{eq:tau} costs a constant. After weighting by \(Lb^{-j}\)
+the sum in this range is \(b^{-K+o(K)}\).
+
+Take \(Y\) large enough that \(J>H\).
+For \(H<j\le\sqrt Y\), the label and witness squares in \(W\)
+contribute at most \(3^{N(1+t)}\) to the divisor count of
+\(g=(y_i(j),W)\). A bound by the size of \(W\) would fail here.
+For each earlier depth \(l\) the entire part of \(g\) from \(B_l\)
+divides \((j-l)^2\). In fact \(y_i(j)-y_i(l)=(j-l)p_i\).
+If \(p\in E_l\) and \(v_p(j-l)<e_p\) the smaller valuation is exact.
+Otherwise the gcd uses at most \(e_p+1\le2v_p(j-l)\) copies.
+Thus \(\prod_{l\le K}(j-l)^2\le j^{2K}\) bounds all these parts,
+irrespective of the number of prescribed primes. Using
+\(\tau(y_i(j))\le\tau(g)\tau(y_i(j)/g)\) in Lemma~\ref{lem:sieve},
+including its weaker bound past \(J\), we obtain
+\[
+ \E F(m_i+j)\ll_{a,C}
+    \exp\!\big(j/20+O_a(N(1+t)+(K+1)\log(2Nj))\big).
+\]
+The term inside the \(O_a\) is \(o(j)\) uniformly for \(j>H\)
+as \(K\to\infty\), by the choice of \(H\). This leaves geometric
+decay even at \(b=2\).
+Finally, use \(C(3Y+j)\) beyond \(\sqrt Y\).
+The expected tail after \(\kappa\) is therefore \(o_K(\eps_K)\)
+for sufficiently large \(X\) at each \(K\).
+
+From the early residues predict a one if
+\[
+       \dist\left(L\sum_{j\le K} b^{-j} F(m_i+j),\Z\right)>2\eps_K,
+\]
+and zero otherwise. By~\eqref{eq:integer} this is the distance of the
+tail starting at \(\kappa\) to the nearest integer. When the bounds
+at \(\kappa\) hold and the later terms sum to less than \(\eps_K\),
+the tail is below \(2\eps_K\) for a zero and between \(4\eps_K\)
+and \(1/2\) for a one. Markov's inequality therefore gives error
+probability \(o_K(1)\) per row, uniformly in the bits.
+Hence with probability \(1-o_K(1)\) at most \(N/4\) predictions
+are wrong. For any fixed prediction the number of agreements with the
+fair bits has the binomial law. The probability of at least \(3N/4\)
+agreements is at most \(e^{-N/8}\), by the exponential moment bound
+\(\cosh(u/2)\le e^{u^2/8}\) at \(u=1\) for each centered bit.
+After taking the union over the list this gives \(e^{-N/16}\).
+For \(N\ge16\) this is below \(1/2\). For \(N<16\) the probability
+of any prediction error is \(o_K(1)\), and the probability of guessing
+the entire vector with a fixed list is at most
+\(\lfloor e^{N/16}\rfloor/2^N\le1/2\). Either bound contradicts
+the proposed probability \(3/4\).
+\end{proof}
+
+
+\section{Changes under multiplication}\label{sec:pure}
+
+\subsection{Divisibility from missing coordinates}
+
+Consider a rectangular array of integers, with each coordinate running
+from \(0\) to \(s-1\). Write \(\nabla_U\) for taking one forward
+difference in each coordinate in \(U\), on the points where all those
+steps stay inside the array.
+
+\begin{lemma}\label{lem:box}
+If \(\nabla_U G\) vanishes everywhere for each of \(j\) disjoint
+nonempty sets \(U\) of coordinates, then \(s^j\) divides the sum of
+the array \(G\).
+\end{lemma}
+\begin{proof}
+Let \(Z_p\) set coordinate \(p\) to zero. Expand
+\[
+            G=\prod_p\big(Z_p+(1-Z_p)\big)G .
+\]
+In each term let \(S\) consist of the coordinates where \(1-Z_p\)
+was chosen. The term is independent of all other coordinates.
+If \(S\) contains any one of the given blocks \(U\), the term vanishes.
+Indeed \(\prod_{p\in U}(1-Z_p)G\) is a sum of the unit differences
+\(\nabla_U G\), by telescoping from zero in each direction.
+Every surviving term therefore omits at least one coordinate from
+each block. Summing in those \(j\) coordinates gives the factor \(s^j\).
+\end{proof}
+
+For instance, on four binary coordinates suppose the difference in
+directions 1 and 2 vanishes, and so does the difference in directions
+3 and 4. A surviving term can use coordinates 1 and 3, but then the
+sum repeats it four times. No individual direction has to give a
+constant function.
+
+\subsection{Proof of Theorem~\ref{th:blocks}\textup{(i)}}
+
+Use the fixed setting of Section~\ref{sec:readings}, with \(K\)
+large enough for Lemma~\ref{lem:read}. Fix the witness \(V_1\), and
+take \(P_0\) above \(2H\) and all its primes. Put
+\[
+ R=1+2+\cdots+K,\qquad 0<\delta<\rho/(100bR).
+\]
+Suppose \(R\) disjoint blocks fail at some sufficiently large \(X\).
+Give \(j\) of them to each depth \(j\le K\), let \(E_j\) be their
+union and put \(e_p=br_p-1\). This uses
+\(\prod B_j\le X^{bR\delta}\le Y^{\rho/16}\).
+
+Write \(y=n+j=h_j M_j w\) as in~\eqref{eq:decomp}. The divisors of
+\(h_j M_j\) give a fixed contribution to \(F(y)\). For every
+\(d\mid h_j\) and \(v\mid w,\ v>1\), we have to sum
+\[
+               f\left(dv\prod_{p\in E_j}p^{z_p}\right),
+                 \qquad 0\le z_p<br_p .
+\]
+Split according to the residues of \(z_p\) modulo \(r_p\). In each
+resulting box the side length is \(b\), and a unit step in coordinate
+\(p\) multiplies the argument by \(q_p\). If the sum is nonzero
+modulo \(b^j\), Lemma~\ref{lem:box} gives one of the assigned blocks
+\(U\) and an argument \(n_0\) with
+\[
+    D_U f(n_0)\ne0,\qquad n_0 Q_U\mid y,\qquad
+    v_p(n_0)<(b-1)r_p\quad(p\in U).
+\]
+The valuation bound expresses exactly the room for a further step.
+Since \(v>1\), \(n_0>Y^\rho>X^\delta\), and \(y\le X\).
+
+For each block there are fewer than \(X^\delta\) possible \(n_0\).
+Before sieving, the probability of \(n_0\mid n+j\) is \(O(W/n_0)\),
+by counting all multiples through \(3Y\) and dividing by the progression
+size. The sieve costs at most \(Y^{o(1)}\) by Lemma~\ref{lem:sieve}.
+Consequently, uniformly in the bit, the probability of any such
+occurrence is
+\begin{equation}\label{eq:rare}
+          \ll R X^\delta W Y^{-\rho+o(1)}=o(1).
+\end{equation}
+Otherwise all the early residues are the fixed ones from the divisors
+of \(h_j M_j\). This contradicts Lemma~\ref{lem:read} with a list of
+size one. The proof gives \(B=R-1\) for this part. \(\square\)
+
+
+\subsection{Where the changes occur for fixed blocks}\label{sec:fixed}
+
+For fixed blocks we can distinguish changes caused by a proper
+divisor of the free part \(w\) from those using \(w\) itself. A proper
+divisor still leaves room for a sieve. The whole of \(w\), on the
+other hand, forces the base to be comparable to \(X\).
+
+\begin{proposition}\label{prop:fixed}
+Fix \(R\) disjoint blocks above \(P_0\) as in the preceding proof,
+including their powers. Let \(\mathcal B_U(X)\) be the set of bases
+counted in Theorem~\ref{th:blocks}\textup{(i)} for \(U\).
+There are constants \(c,C_1>0\), allowed to depend on these data,
+such that for every sufficiently large \(X\) some block satisfies
+\[
+     \sum_{n_0\in\mathcal B_U(X)}\frac1{n_0}\ge c
+   \quad\text{or}\quad
+     \#\big(\mathcal B_U(X)\cap[cX,X]\big)
+                   \ge X\exp(-C_1(\log\log X)^2).
+\]
+\end{proposition}
+\begin{proof}
+Now \(W\) is fixed. By Lemma~\ref{lem:read}, with probability greater
+than \(1/4\) some early residue differs from its prescribed contribution.
+As above, this gives \(n_0=d'v\) for an assigned block, with
+\(d'\mid h_j M_j\) and \(1<v\mid w\).
+
+If \(v<w\) then \(v\le 3Y^{1-\rho}\), and every prime of \(v\)
+exceeds \(Y^\rho\). For any such \(v\) coprime to \(W\), we claim
+that the probability of \(v\mid n+j\) after sieving is \(O(1/v)\).
+In Lemma~\ref{lem:sieve} omit the first \(k_0\) bands, with \(k_0>H\)
+fixed so large that
+\(\sum_{k>k_0}l_k\rho_k<\rho/4\) for all sufficiently large \(Y\).
+This is possible by convergence of the series for the ordinary
+bands and \(l_J\rho_J=O(1/J)\). The omitted bands cost only a
+constant in the model density. Every remaining prime is coprime to
+\(v\). In the upper truncation impose also the single class modulo
+\(v\). The main term before conditioning is \(O(V/v)\), and the
+total error is \(O(WY^{-1+\rho/4+o(1)})=o(V/v)\).
+Dividing by at least \(V/2\) proves the claim. The finitely many
+possibilities for \(d'\) thus give cost \(O(1/n_0)\) per base.
+
+If \(v=w\), then \(n_0=d'(n+j)/(h_j M_j)\gg X\).
+Each such base determines \(n\) up to boundedly many choices.
+For either bit the sample has size at least
+\(X\exp(-O((\log\log X)^2))\). The two bounds on probabilities
+and the fixed number of blocks give the alternatives.
+\end{proof}
+
+In particular, for all but finitely many primes \(p\), for every
+fixed \(r\) the count in Theorem~\ref{th:main}(ii) reaches
+\(X^{1-o(1)}\) along some sequence of scales. Otherwise fix \(R\)
+such primes above \(P_0\) and one offending power at each. The
+corresponding counts would all be \(O(X^{1-\epsilon})\) for a
+common \(\epsilon>0\). For bases in \((D,2D]\), apply this count at
+cutoff \(2D Q_U\). Since \(Q_U\) is fixed and \(\delta<1\), the lower
+cutoff \((2D Q_U)^\delta\) is less than \(D\) for all large \(D\).
+Thus the reciprocal sum in this interval is \(O(D^{-\epsilon})\).
+Summing over \(D=2^k X^\delta\), \(k\ge0\), gives
+\(O(X^{-\delta\epsilon})\), contradicting the first alternative.
+The power saving excludes the second as well.
+
+\section{Odd numbers of selected corners}\label{sec:parity}
+
+Now \(b=2\) and \(f=\ind_A\). The difference of two opposite sums on
+a rectangle can be two. To detect odd parity we must keep more of the
+information in the divisor count. In particular we use the supports
+of several monomials together.
+
+\subsection{From a weight to a covering}
+
+A Boolean function \(G\) on a binary cube with coordinate set \(E\)
+has a unique representation over \(\Ftwo\) by a sum of squarefree
+monomials \(x_S=\prod_{p\in S}x_p\). Indeed the value at \(\ind_T\)
+is the sum of the coefficients for \(S\subseteq T\), a triangular
+system. Summing the values at \(\ind_T\) for \(T\subseteq S\) recovers
+the coefficient at \(S\) modulo two. Thus each monomial present records
+odd parity on the face obtained by setting the other coordinates to zero.
+
+\begin{lemma}\label{lem:cover}
+If the integer weight \(\sum_x G(x)\) is not divisible by \(2^j\),
+one can choose at most \(j\) monomials present in \(G\) so that the
+union of their supports misses at most \(j-1\) coordinates of \(E\).
+\end{lemma}
+\begin{proof}
+The usual weight divisibility bound uses the maximum degree
+\cite[pp.~179--180]{Carlet}. We keep the actual sets of variables
+in the elementary product for parity. If \(\mathcal M\) is the
+family of supports, then pointwise
+\[
+           G(x)=\frac{1-\prod_{S\in\mathcal M}(1-2x_S)}{2}.
+\]
+Choosing \(h\ge1\) factors with union \(T\) contributes
+\((-2)^{h-1}2^{|E|-|T|}\) to the weight. At least one term must
+have \(h-1+|E|-|T|<j\).
+\end{proof}
+
+This also gives a version with a growing number of directions, at
+every sufficiently large cutoff.
+
+\begin{corollary}\label{cor:growing}
+Suppose \(L_2(\ind_A)\in\Q\). There are constants \(c,\eta>0\)
+such that for every sufficiently large \(X\) some set \(U\) of
+\(\lfloor c\log X/\log\log X\rfloor\) primes gives odd parity with
+all \(r_p=1\) at at least \(X^\eta\) bases \(n>X^\eta\) coprime to
+\(Q_U\), with \(nQ_U\le X\).
+\end{corollary}
+\begin{proof}
+Keep the fixed parameters of Section~\ref{sec:pure} in base two.
+Put \(k=\lfloor c\log X/\log\log X\rfloor\), and allocate \(Kk\)
+distinct primes to each \(E_j\), disjoint across depths, all above
+\(P_0\) and below \((\log X)^2\). The prime number theorem
+\cite{PNT} supplies these. Put \(e_p=1\). Then
+\(\prod B_j\le X^{4K^2 c}\le Y^{\rho/16}\) for small enough \(c\).
+
+For \(d\mid h_j\), \(v\mid w,\ v>1\), the divisor array is now
+binary. A weight nonzero modulo \(2^j\) gives by Lemma~\ref{lem:cover}
+a monomial of size at least \(k\), since \(K(k-1)+K-1<Kk\).
+Partition its odd face into parallel \(k\)-dimensional faces. Some
+one of them is odd. Its base \(n_0\) contains \(v\), is coprime
+to its \(k\) directions and divides \(n+j\).
+There are at most \(K2^{Kk}=X^{o(1)}\) choices of directions.
+If each had fewer than \(X^\eta\) such bases, the estimate
+\eqref{eq:rare} with \(\eta=\rho/4\) and this many choices would
+again make all early residues predictable.
+\end{proof}
+
+\subsection{A common family of tests}
+
+We prove Theorem~\ref{th:colour}. The preceding corollary lets the
+directions vary with \(X\). To keep them fixed we track the sum of
+reciprocals of successful bases. For fixed blocks, before sieving,
+the probability that a given base \(n_0\) divides \(n+j\) at a specified
+depth is at most a constant times \(1/n_0\). Conditioning on the sieve
+costs only \(X^{o(1)}\), so a power saving in the reciprocal sum would
+make the probability of seeing any successful base tend to zero.
+
+There is a second reason to use these weights. Multiplying every
+base by a fixed integer divides the total weight by that integer.
+Thus, if the weight has no power saving, it still has none after
+this change of base. We will use a single interval of successful bases
+for a large cube to get a common cutoff for many smaller tests.
+
+Take the same fixed parameters and put \(\theta=\rho/2\).
+For a nonempty finite set \(S\) and powers \(\mathbf r=(r_p)_{p\in S}\)
+put
+\begin{equation}\label{eq:mass}
+ \mass_X(S,\mathbf r)=
+ \sum_{\substack{n>X^\theta,\ nQ_S\le X\\
+           \sum_{T\subseteq S} f(nQ_T)\ \text{odd}}}\frac1n .
+\end{equation}
+Include also a restricted version of~\eqref{eq:mass} for the prescribed
+assignment in the theorem by imposing \(v_p(n)<r_p\) for \(p\in S\).
+
+From the given unbounded sequence extract a subsequence tending to
+infinity along which
+\[
+           -\frac{\log(X^{-1}+\mass_X(S,\mathbf r))}{\log X}
+\]
+has a limit for every test of either kind. There are countably many
+tests, and the harmonic sum bound puts every limit in \([0,1]\).
+Call \(S\) good if the limit is zero for every choice of powers.
+For the restricted version define goodness separately, using just
+the prescribed assignment. Declare the empty set good in both versions.
+
+Two elementary operations explain the use of these definitions.
+\begin{enumerate}[leftmargin=*,label=\textup{(\alph*)}]
+\item An odd cube splits into two parallel faces when one coordinate
+is dropped. At least one face is odd, at base \(n\) or \(nq_p\).
+Both maps of bases are injective, and any valuation restrictions on
+the remaining primes persist. This proves heredity of goodness,
+since the mass at the original bases is bounded by \(1+q_p\)
+times the mass for the smaller test.
+\item A side \(p^{ur}\) splits into \(u\) successive steps \(p^r\).
+Interior faces occur twice and cancel modulo two. If the long test
+is odd, a shorter one is odd at \(np^{lr}\) for some \(0\le l<u\).
+Thus a positive limit for one test implies a positive limit when its
+exponents are replaced by multiples. For one replacement the mass
+for the long side is at most \((\sum_{l<u,\,l\ge0}p^{lr})\) times
+that for the short one. We use this only without restrictions.
+\end{enumerate}
+Both operations keep the top corner within the original cutoff and
+increase the base weakly.
+
+Call a finite set of primes above \(P_0\) coverable if at most \(K\)
+good subsets cover it apart from at most \(K-1\) primes. We claim
+there cannot be \(K\) pairwise disjoint noncoverable sets, in either
+version. Otherwise assign one such set \(E_j\) to each depth.
+For every bad subset of \(E_j\) choose exponents witnessing a
+positive limit. By (b) we can use a common assignment on \(E_j\)
+by taking least common multiples at each prime. In the restricted
+case we simply use the prescribed assignment. All these sets and
+powers are fixed. Thus for some fixed \(\lambda>0\) every bad
+subset has mass \(O(X^{-\lambda})\) along the subsequence.
+
+Use \(e_p=2r_p-1\) and split the divisor sums as in
+Section~\ref{sec:pure}, again with \(v>1\). Each box is now a cube
+based at \(n_0=dv\prod_{p\in E_j}p^{z_p}\), \(0\le z_p<r_p\).
+If its weight is nonzero modulo \(2^j\), Lemma~\ref{lem:cover}
+provides a covering except for at most \(j-1\) primes. At least one
+support \(S\) in that covering is bad. Its face at zero has odd
+parity. Thus \(n_0>Y^\rho>X^\theta\) contributes to~\eqref{eq:mass}
+for \(S\), even with the prescribed restrictions if in force.
+
+Here \(W\) is fixed, so summing the divisibility probability
+\(O(W/n_0)\) over the finitely many bad tests and their bases
+costs \(O_W(X^{-\lambda})\) before the sieve. After sieving it
+still tends to zero. This contradicts Lemma~\ref{lem:read} just
+as in~\eqref{eq:rare}, proving the claim.
+
+\subsection{Choosing the colors and scales}
+
+Take a maximal disjoint collection of noncoverable sets. Delete its
+finite union and the primes through \(P_0\). Every finite subset of
+the remaining primes is coverable. Color each initial segment using
+\(K\) colors for good sets and one discard color used at most \(K-1\)
+times. Overlaps in a cover cause no problem by heredity. Stabilize
+the color of each prime in turn by diagonal extraction. In the limit
+every finite monochromatic subset in an ordinary color is good,
+and at most \(K-1\) primes are discarded. If both versions are
+wanted, intersect the two partitions after both deletions, giving
+at most \(K^2\) colors.
+
+For every fixed test in a color the mass is at least \(X^{-o(1)}\).
+Each summand is at most \(X^{-\theta}\), giving the assertion at
+the common cutoffs. To obtain the stronger count at intermediate
+scales, take at stage \(i\) the first \(i\) primes in each color
+(or all if fewer), calling this set \(S\). Use exponent \(i!\)
+throughout \(S\), or the prescribed exponents for the restricted
+version. Go sufficiently far along the subsequence to take a common
+\(X_i\) with all these masses at least \(X_i^{-1/i}\).
+Require also \(Q_S\le X_i^{1/i}\), and that the total number of
+maps of bases needed in (a) and (b) to reach any subset and powers
+at most \(i\) be at most \(X_i^{1/i}\). These are finite requirements
+at this stage. Only (a) is needed for the prescribed assignment.
+
+In each color some dyadic interval \((D,2D]\) carries mass
+\(\gg X_i^{-1/i}/\log X_i\). Each base contributes at most \(1/D\),
+so there are \(\gg D X_i^{-1/i}/\log X_i\) successes. Put
+\(Y=Y_{i,c}=\min(X_i,2D Q_S)\). The top corners are at most \(Y\),
+and \(Y>X_i^\theta\). Since \(D\ge Y/(2Q_S)\), replacing \(D\)
+by \(Y\) costs at most a factor \(2X_i^{1/i}\). Passing to a smaller
+test by (a) and (b) costs at most another \(X_i^{1/i}\), since each
+map is injective. Thus the number of successes for that test is
+\[
+            \gg \frac{Y X_i^{-3/i}}{\log X_i}=Y^{1-o(1)} .
+\]
+Every fixed test is reached eventually.
+This proves~\eqref{eq:colour} and Theorem~\ref{th:colour}. \(\square\)
+
+
+\section{Many readings with few early values}\label{sec:add}
+
+We turn to Theorem~\ref{th:blocks}(ii). At each early depth we
+will arrange that many rows have the same numerator. If a proposed
+translation rarely changes the coefficient, almost all the divisors
+of the corresponding quotients will contribute equally across those
+rows, up to the precision needed. We should then be able to record
+one residue per group of rows. At depth \(\kappa\), however, we
+want a separate choice for \emph{every} row. We first construct the
+pattern of coincidences, then realize it with primes.
+
+\subsection{The parameters in a putative failure}
+
+If the assertion is false, take the proposed constants to be
+\(B=\ell-1,\ P_0=\ell,\ \delta=1/\ell^4\). We obtain a sequence
+\(\ell\to\infty,\ X=X_\ell,\ \log X\ge\ell^{40}\) and, for each
+\(\ell\), a list of \(\ell\) disjoint failing blocks. Put
+\[
+                    P=X^{1/\ell^2},\qquad Z=X^{1/\ell^4}.
+\]
+For each block \(U\) we have \(Q_U\le Z\) and a shift \(1\le l_U\le Z\)
+for which
+\begin{equation}\label{eq:bad}
+ \#\{d>Z:(d+l_U)Q_U\le X,\quad
+            D_U f(d+l_U)\ne D_U f(d)\}<Z .
+\end{equation}
+The point of the two different powers is that \(Z=P^{o(1)}\).
+We can afford to pay for every change in~\eqref{eq:bad} if we save
+a fixed power of \(P\) on each one.
+
+Apply the varying version of Lemma~\ref{lem:supply}, passing to its
+subsequence. Take \(K\) large, \(Y=X^{1/(2u_0)}\), and use
+Section~\ref{sec:readings}. All estimates with \(K\) fixed will
+hold for sufficiently large \(\ell\) on this subsequence. Assign
+one failing block \(U_j\) to each \(j\le K\), and put
+\[
+       l_j=l_{U_j},\qquad E_j=U_j,\qquad
+       e_p=r_p b^j-1\quad(p\in E_j),\qquad B_j=Q_{U_j}^{b^j}.
+\]
+In Section~\ref{sec:pure} we used \(j\) disjoint blocks of side
+length \(b\) to get divisibility by \(b^j\) while keeping the base
+valuations small. Here the valuations are unrestricted. We can use
+one block of side length \(b^j\) because we compare every entry of
+the box across the same two rows. The purely additive case has all
+blocks empty.
+
+\subsection{A reflection in each digit}
+
+We seek pairs of integers \((u_i,v_i)\) with all \(u_i\) distinct.
+Their projections \(ju_i-v_i\) should take very few distinct values
+for \(1\le j\le K\) and become injective at \(j=\kappa\).
+For a single digit of size \(R\) take the pairs
+\[
+         (R-x,\ x^2-\kappa x),\qquad 0\le x\le R .
+\]
+Their projections are \(jR+(\kappa-j)x-x^2\).
+For example, at \(j=\kappa-3,\ R=4\), subtracting \(jR\) gives
+\(0,2,2,0,-4\). The pairs \(0,3\) and \(1,2\) merge.
+At \(\kappa\) the five values are all different.
+
+Use each size \(R=1,2,4,\ldots,2^{\lceil\log_2 K\rceil}\) in
+\(J_0=\lceil64\log(K+1)\rceil\) independent places. Take all
+possible strings, numbering them by \(i=1,\ldots,N\). Then
+\(\log N=J_0\sum_R\log(R+1)=O(\log^3 K)\), so we can now fix
+\(H\) and \(\rho\). Form the pairs \((u_i,v_i)\) by concatenating
+the two entries using the same integer radix, greater than every
+absolute one-place difference of first entries and of projections
+through \(H\). Equality of concatenated projections is then equivalent
+to equality in each place, by reducing modulo the radix successively.
+
+For \(j\ge\kappa\) each projected digit decreases strictly in \(x\).
+For \(j<\kappa\) set \(d=\kappa-j\) and take the least size \(R\ge d\).
+Reflection \(x\mapsto d-x\) on \([0,d]\) loses
+\(\lfloor(d+1)/2\rfloor\) out of \(R+1\) possible values, at least
+one eighth of them. The copies at this one size alone give
+\begin{equation}\label{eq:groups}
+        \#\{ju_i-v_i:1\le i\le N\}
+           \le N(7/8)^{J_0}\le N(K+1)^{-8}\qquad(1\le j\le K).
+\end{equation}
+The number of places controls the ratio in~\eqref{eq:groups}.
+The radix affects only the sizes of the resulting integers, which
+are fixed before \(\ell\) tends to infinity.
+
+\subsection{Prime labels}
+
+We use the following special case of the relative hypergraph method.
+We give its proof in Section~\ref{sec:prime} to check uniformity in the
+modulus.
+\begin{lemma}\label{lem:labels}
+Let \(u_1,\ldots,u_k\) be distinct fixed integers, \(k\ge3\).
+If \(P\to\infty\) and \(Q\ge1\) is an integer with \(Q=P^{o(1)}\),
+then for all sufficiently large \(P\) there are integers \(\alpha,\Delta\)
+with \(Q\mid\Delta\), \(0<|\Delta|\le P^{1/3}\), such that all the
+\(\alpha+\Delta u_i\) are primes in \([P,2P]\).
+\end{lemma}
+
+Use \(k=N\) and
+\[
+ Q=W_0\prod_{j=1}^K (l_j B_j)=P^{o(1)},\qquad
+ p_i=\alpha+\Delta u_i,\qquad c_i=\Delta v_i.
+\]
+Indeed \(W_0\) is fixed and \(l_j B_j\le Z^{1+b^j}\).
+All primes in the blocks are eventually above \(2NH\) and at most
+\(Z<P\). The labels are units modulo \(Q\), and satisfy
+\eqref{eq:modlabels}. The shifts are
+\[
+                  s_i(j)=j\alpha+\Delta(ju_i-v_i).
+\]
+Through \(H\) their differences at one depth are \(O_K(P^{1/3})\)
+with all the row data fixed. We get~\eqref{eq:separate}, and the
+shifts themselves are \(O_K(P)=o(X^{1/\ell})\). The construction of
+Section~\ref{sec:readings} therefore applies, including the size
+bound on \(\prod B_j\). We used the shifts \(l_j\) to constrain
+\(\Delta\) only. They impose no congruences on the sampled integer
+\(n\) and may have common factors with any \(B_j\).
+
+
+\section{What a change can affect}\label{sec:walk}
+
+\subsection{Comparing the divisors in one group}
+
+Fix \(j\le K\) and a group \(I\) with a common shift \(s\) at depth
+\(j\). Formula~\eqref{eq:decomp} reads
+\[
+        n+s=g w,\qquad
+        g=h_j M_j\prod_{i\in I}p_i,\qquad (w,W)=1.
+\]
+The term \(F(m_i+j)\) is \(F(gw/p_i)\).
+Subtract \(F(g/p_i)\), which is known in advance. We will show that
+the remaining sums are equal modulo \(b^j\) across \(I\) with high
+probability.
+
+Take two rows \(i,k\in I\). Common divisors of the two quotients
+cancel, and the rest correspond by exchanging \(p_i,p_k\).
+For \(v\mid w,\ v>1\), and
+\(d_0\mid h_j\prod_{\nu\in I\setminus\{i,k\}}p_\nu\),
+write \(A=d_0p_k,\ B=d_0p_i\), interchanging the rows so \(A<B\).
+The comparison is
+\begin{equation}\label{eq:comparison}
+  \sum_{0\le z_p<r_p b^j\ (p\in U_j)}
+  \left[
+  f\left(Av\prod_{p\in U_j}p^{z_p}\right)-
+  f\left(Bv\prod_{p\in U_j}p^{z_p}\right)
+  \right].
+\end{equation}
+Split into boxes by reducing each \(z_p\) modulo \(r_p\).
+If~\eqref{eq:comparison} is nonzero modulo \(b^j\), use
+Lemma~\ref{lem:box} with one block and side length \(b^j\).
+At some internal position, multiplying \(A,B\) by the same
+\(\prod p^{z_p}\) gives \(A',B'\) with
+\[
+              D_{U_j} f(A'v)\ne D_{U_j} f(B'v).
+\]
+For an empty block this follows directly with \(A'=A,\ B'=B\).
+
+The endpoints differ by a multiple of \(l_j\), since \(l_j\mid\Delta\).
+Also \(A'v\ge v>Y^\rho>Z\) and \(B'vQ_{U_j}\le X\), since the
+last corner divides one of the quotients. Walking between the endpoints
+in steps of \(l_j\) must encounter a change \(d\) in~\eqref{eq:bad}.
+Consequently
+\begin{equation}\label{eq:interval}
+              d/B'<v\le d/A',\qquad
+              B'/A'=1+O_K(P^{-1/2}).
+\end{equation}
+Here \(|p_i-p_k|\ll_K P^{1/3}\). No estimate for the number of
+steps in the walk is needed.
+
+\subsection{Two ways to count the exceptional divisors}
+
+Fix one change \(d\) and one pair \(A',B'\). First count on the
+progression before the sieve, for any fixed choice of bits.
+We bound the event described by~\eqref{eq:interval} together with
+the required lower bound on prime factors of \(w\).
+
+If \(1<v<w\), then
+\[
+                    Y^\rho<v\le3Y^{1-\rho},
+\]
+since both \(v\) and \(w/v\) contain a prime exceeding \(Y^\rho\).
+For \(v\) coprime to \(W\), the condition \(v\mid n+s\) costs at
+most \(1/v+O(W/Y)\). In the short interval~\eqref{eq:interval}
+the reciprocal sum is \(O_K(P^{-1/2}+Y^{-\rho})\), by integrating
+\(1/x\) and allowing one endpoint. All the rounding errors together
+cost \(O(WY^{-\rho})\).
+
+If \(v=w\), there is no omitted prime to give the upper bound on \(v\).
+Instead \(v=(n+s)/g\) exactly. Clip~\eqref{eq:interval} at \(3Y/g\)
+and multiply the interval by \(g\). Its length is \(O_K(YP^{-1/2})\)
+regardless of the size of \(g\). The probability is therefore
+\(O_K(P^{-1/2}+W/Y)\).
+
+There are \(Z=P^{o(1)}\) or fewer changes per depth. The number
+of rows and depths is fixed, and so is the number of choices of
+\(d_0\) up to a bound independent of \(\ell\). The number of additional
+multipliers in a box comparison is at most
+\(\tau(M_j)\le B_j=P^{o(1)}\), even when a block grows. The cost of
+conditioning on the sieve is
+\[
+            \exp(O_N((\log\log Y)^2))=P^{o(1)},
+\]
+since \(\ell^2(\log\log X)^2/\log X\to0\). Using \(W\le Y^{\rho/4}\),
+the total probability of even one discrepancy tends to zero.
+
+Thus one residue modulo \(b^j\) per group determines all the early
+residues except on an event of probability \(o(1)\).
+By~\eqref{eq:groups} the logarithm of the number of possible arrays
+so described is at most
+\[
+              \sum_{j=1}^K j(\log b)\,N(K+1)^{-8}
+                       =O_b(NK^{-6})<N/16
+\]
+for sufficiently large \(K\). The fixed contributions \(F(g/p_i)\)
+are independent of both the bits and the sample, so this is a list
+of the kind excluded by Lemma~\ref{lem:read}. This proves
+Theorem~\ref{th:blocks}(ii). Taking the smaller exponent and the
+larger bounds in its two parts proves the whole theorem and hence
+Theorem~\ref{th:main}. \(\square\)
+
+\subsection{The direction of a change}
+
+At base two there is another way to use the comparison.
+For \(f=\ind_A\) and \(r_p=1\) write
+\(W_U(n)=\sum_{S\subseteq U} f(nQ_S)\).
+Compare the two tables at bases \(n\) and \(n+h\). An entry goes
+up if it changes from zero to one and down in the reverse case.
+
+\begin{corollary}\label{cor:transition}
+Suppose \(L_2(f)\in\Q\). With suitable constants \(B,P_0,\delta\)
+as in Theorem~\ref{th:blocks}(ii), there is a fixed integer \(K_0\ge1\)
+such that some block \(U\) from any such list with all \(r_p=1\)
+satisfies, for every \(1\le h\le X^\delta\),
+\[
+ \#\{n>X^\delta:(n+h)Q_U\le X,\quad
+             W_U(n+h)\not\equiv W_U(n)\pmod{2^{K_0}}\}\ge X^\delta .
+\]
+For each such shift and \(1\le k\le |U|/K_0\), there are a fixed
+\(k\)-dimensional face and a fixed direction, up or down, such that
+at least \(X^{\delta/2}\) of these comparisons have an odd number
+of changes in that direction on that face.
+\end{corollary}
+\begin{proof}
+If the first assertion fails, repeat the contradiction sequence
+with proposed \(K_0=\ell\) and failure of the displayed count.
+Prescribe \(e_p=1\) at depth \(j\) for \(p\in U_j\).
+Then~\eqref{eq:comparison} equals \(W_{U_j}(Av)-W_{U_j}(Bv)\).
+If it is nonzero modulo \(2^j\), it is nonzero modulo \(2^\ell\)
+since \(j\le K\le\ell\). The same walk forces a change modulo
+\(2^\ell\) and the same interval estimates give the contradiction.
+
+The difference of the weights is the number going up minus the number
+going down. At least one of these two counts is nonzero modulo \(2^{K_0}\).
+Apply Lemma~\ref{lem:cover} to that transition indicator. Since
+\(|U|\ge K_0 k\), some monomial has size at least \(k\).
+As in Corollary~\ref{cor:growing}, there is an odd \(k\)-face.
+There are at most \(2\cdot3^{|U|}=X^{o(1)}\) choices of direction
+and face, since \(|U|!\le Q_U\le X^\delta\). Pigeonholing proves
+the result.
+\end{proof}
+
+
+\section{Finding primes with a common congruence}\label{sec:prime}
+
+We prove Lemma~\ref{lem:labels}. The Green--Tao theorem~\cite{GT} gives long prime progressions.
+For a fixed modulus one can get the narrow patterns needed here
+from Tao and Ziegler \cite[Theorem~5]{TZ}, with polynomials
+\(Q u_i x\) and the primes in \([P,2P]\) as the dense subset. For an arithmetic
+progression Shao \cite[Theorem~1.1]{Shao} gives a polylogarithmic
+bound on the step. Here the step must be divisible by a prescribed
+integer that can itself exceed every power of \(\log P\). We allow
+a much longer step and check where the growing modulus enters the
+relative removal argument of Conlon, Fox and Zhao~\cite{CFZ}.
+
+\subsection{A family of equal values}
+
+Put
+\[
+  M=Q\prod_{p\le\log\log P}p\prod_{i<j}|u_i-u_j|,\qquad
+  D=M/\varphi(M),\qquad J=\lfloor P^{1/4}\rfloor .
+\]
+Thus \(M=P^{o(1)}\). For an integer \(t\in[1.1P,1.9P]\) coprime
+to \(M\), and \(x_1,\ldots,x_k\) in the integer interval
+\(\mathcal I=[-J,J]\cap\Z\), take the forms
+\[
+       \psi_j=t+M\sum_i(u_j-u_i)x_i
+          =\left(t-M\sum_i u_i x_i\right)+u_j M\sum_i x_i .
+\]
+Each lies in \([P,2P]\) and omits \(x_j\). Regard the \(k\) copies
+of \(\mathcal I\) as vertex classes, and the coordinates other than
+\(j\) as specifying an edge of type \(j\). We want a tuple with all
+forms prime and \(\sum x_i\ne0\). When \(\sum x_i=0\), all forms are
+equal. These easy solutions force the existence of a solution off
+that diagonal.
+
+The removal lemma we will use says roughly that if there are very
+few complete tuples, we can destroy them all by deleting a small
+weight of edges. A sparse set of primes needs a normalization for
+this statement. We give a prime weight of order \((\log P)/D\)
+and bound it by a divisor sum whose products we can average.
+
+Choose a real smooth function \(\chi\) supported in \([-1,1]\) with
+\(\chi(0)=1\). Set
+\[
+ c_\chi=\int_0^\infty|\chi'(v)|^2\,dv,\qquad R=P^\xi,\qquad
+             0<\xi<1/(100 k2^k).
+\]
+On edges of type \(j\) use the weights
+\[
+  g_j=\frac{\log R}{D c_\chi}\ind_{\psi_j\ {\rm prime}},\qquad
+  \nu_j=\frac{\log R}{D c_\chi}
+         \left(\sum_{d\mid\psi_j}\mu(d)
+                 \chi\left(\frac{\log d}{\log R}\right)\right)^2 .
+\]
+Here \(0\le g_j\le\nu_j\) because each prime tested exceeds \(R\).
+In the next subsection we check the linear forms condition
+\cite[Definition~2.8]{CFZ}, uniformly in \(t\).
+
+The diagonal \(\mathcal D=\{x\in\mathcal I^k:\sum x_i=0\}\)
+has size \(\gg_k|\mathcal I|^{k-1}\), by taking the first \(k-1\)
+coordinates of absolute value at most \(J/k\). We can choose \(t\)
+such that
+\begin{equation}\label{eq:diagonal}
+          |\mathcal I|^{1-k}\sum_{x\in\mathcal D}g_1(x)\ge c_0>0
+\end{equation}
+with \(c_0\) independent of \(P,Q\). Indeed average over the
+\(\asymp P/D\) permissible \(t\), counting complete periods modulo
+\(M\). For each fixed diagonal tuple every prime in \([1.2P,1.8P]\)
+gives such a \(t\), since the translation is \(P^{1/4+o(1)}\)
+and a multiple of \(M\). By the prime number theorem~\cite{PNT}
+there are \(\gg P/\log P\) such primes. Multiplication by the
+weight gives~\eqref{eq:diagonal} on average.
+
+For this \(t\), one edge of any given type extends to at most one
+diagonal tuple, and its weight there is the common weight \(g_1\).
+Thus deleting sets of edges of normalized \(g_j\)-weight at most
+\(c_0/(2k)\) per type cannot destroy every diagonal tuple of positive
+weight. The relative hypergraph removal lemma
+\cite[Theorem~2.12]{CFZ}, by contraposition, gives
+\[
+             \E_{x\in\mathcal I^k}\prod_j g_j(x)\gg 1.
+\]
+The diagonal contributes \(O_k((\log P)^k/J)=o(1)\).
+Any off-diagonal positive term gives the required
+\(\alpha=t-M\sum_i u_i x_i\) and \(\Delta=M\sum_i x_i\), with
+\(0<|\Delta|\le kMJ\le P^{1/3}\).
+
+\subsection{The linear forms estimate with a varying modulus}
+
+We include details of the smooth divisor calculation of Tao~\cite{Tao}
+and Conlon, Fox and Zhao \cite[Proposition~8.3 and \S\S8--9]{CFZexp}
+in this setting. Take two independent copies of each coordinate,
+and for each edge type all \(2^{k-1}\) choices of copies on that edge.
+We must prove that the expectation of the product of any \(m\)
+distinct resulting weights \(\nu_j\) is \(1+o(1)\).
+For \(p\nmid M\) all displayed nonzero coefficients are units modulo
+\(p\). Any two distinct forms have different supports in the doubled
+coordinates, so their linear parts are independent over \(\Z/p\Z\).
+One divisibility test costs \(1/p\) and any two or more distinct
+ones together cost at most \(1/p^2\). For \(p\mid M\) all forms
+are units.
+
+Expand the \(m\) squares. Each of the \(2m\) divisors is at most
+\(R\), and their least common multiple is at most \(R^{2m}\).
+Replacing the box average by uniform residues modulo this least
+common multiple costs \(O_k(R^{2m}/J)\) per tuple, by comparing each
+coordinate separately. The total error, including normalization,
+is \(O_{k,\chi}(R^{4m}(\log R)^m/J)=o(1)\) since \(m\le k2^{k-1}\).
+
+Write
+\[
+       \chi(v)=\int_{\mathbb R}\vartheta(s)e^{-(1+is)v}\,ds,
+                \qquad z=\frac{1+is}{\log R},
+\]
+with \(\vartheta\) rapidly decreasing by Fourier inversion of
+\(e^v\chi(v)\). In the residue model extend the divisor sums to all
+positive integers using the support of \(\chi\), and insert this
+identity, with \(z_l,z'_l\) for the two divisors in square \(l\).
+The Chinese remainder theorem gives an Euler product. Absolute
+values before summation give factors \(1+O_k(p^{-1-1/\log R})\),
+so the absolute product is at most a fixed power of \(\log R\)
+by the zeta pole. This justifies the interchange and truncation
+at \(|s|\le\sqrt{\log R}\) in each variable with error \(o(1)\)
+even after normalization.
+
+At \(p\nmid M\) terms involving a single form give
+\((-p^{-z_l}-p^{-z'_l}+p^{-z_l-z'_l})/p\) for that form.
+All other nonconstant terms together are \(O_k(p^{-2})\).
+Thus the factor is
+\[
+       (1+O_k(p^{-2}))\prod_{l=1}^m
+       \frac{(1-p^{-1-z_l})(1-p^{-1-z'_l})}
+            {1-p^{-1-z_l-z'_l}} .
+\]
+The errors multiply to \(1+o(1)\) since every prime through
+\(\log\log P\) divides \(M\). At \(p\mid M\) the actual factor is
+one. Completing the displayed product to all primes therefore
+introduces a multiplier \(D^m(1+o(1))\). To see uniformity, the
+logarithmic error in replacing the missing factors by their values
+at zero is
+\[
+       \ll_k (\log R)^{-1/2}\sum_{p\mid M}\frac{\log p}{p}
+             \ll_k \frac{1+\log\log(3M)}{\sqrt{\log R}}=o(1).
+\]
+Split at \(\log(3M)\), using the factorial estimate in
+Lemma~\ref{lem:sieve} below the split and \(\sum_{p\mid M}\log p\le\log M\)
+above it.
+
+The pole of \(\zeta\) at one now gives for each pair, including
+its factor \(D\),
+\[
+  D\,\frac{\zeta(1+z_l+z'_l)}{\zeta(1+z_l)\zeta(1+z'_l)}
+     =(1+o(1))\frac D{\log R}
+         \frac{(1+is_l)(1+is'_l)}{2+i(s_l+s'_l)} .
+\]
+The relative errors are uniform, and the last fraction has polynomial
+growth. Its integral against \(\vartheta(s_l)\vartheta(s'_l)\)
+is \(c_\chi\). Indeed write the reciprocal denominator as the integral
+of \(e^{-(2+i(s_l+s'_l))v}\) over \(v>0\), and differentiate the
+Fourier formula in each factor. This cancels the normalization of
+every square and proves the required \(1+o(1)\). The proof of
+Lemma~\ref{lem:labels} is complete. \(\square\)
+
+\section{Scope and verification}\label{sec:verify}
+
+These results constrain any infinite selection with a rational sum.
+They give no explicit exponent for Theorem~\ref{th:main}. A selection
+may have frequent changes and odd faces of every order, and the
+arguments here do not decide Erd\H{o}s problem~257 for such a selection.
+
+The accompanying verification archive contains a Python program using
+only the standard library. From the root of the extracted archive run
+\texttt{python3 checks/check.py}. It checks both selections in Section~\ref{sec:start} on
+finite prefixes, the box divisibility argument on small arrays and the covering
+lemma for all \(65\,812\) Boolean tables in dimensions one through four.
+It also checks the two directions of change, projection coincidences,
+divisor comparisons with prescribed valuations and distinctness
+of the supports of the doubled forms in small dimensions. The limiting estimates and the application of relative removal rely
+on the proofs and references above.
+
+On 16 December 2026 another AI model independently audited the
+mathematics and exposition of the 20-page draft. It found no proof
+gap and reproduced all the finite checks in that draft.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+\setlength{\parsep}{0pt}
+\bibitem{Bloom} T.~F. Bloom,
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem \#257},
+\emph{Erd\H{o}s Problems}.
+\bibitem{Carlet} C.~Carlet,
+\href{https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf}{Boolean functions for cryptography and coding theory},
+author's online text.
+\bibitem{CFZ} D.~Conlon, J.~Fox and Y.~Zhao,
+\href{https://arxiv.org/abs/1305.5440v2}{A relative Szemer\'edi theorem},
+arXiv:1305.5440v2.
+\bibitem{CFZexp} D.~Conlon, J.~Fox and Y.~Zhao,
+\href{https://arxiv.org/abs/1403.2957v4}{The Green--Tao theorem: an exposition},
+arXiv:1403.2957v4.
+\bibitem{Cook} W.~Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Irrationality criteria for Lambert subseries},
+preprint, 30 September 2026.
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+\bibitem{E68} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1969-09.pdf}{On the irrationality of certain series},
+\emph{Math. Student} \textbf{36} (1968), 222--226, issued 1969.
+\bibitem{E88} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Old and new problems and results in combinatorial number theory},
+Monographies de l'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\bibitem{GT} B.~Green and T.~Tao,
+\href{https://doi.org/10.4007/annals.2008.167.481}{The primes contain arbitrarily long arithmetic progressions},
+\emph{Ann. of Math.} \textbf{167} (2008), 481--547.
+\bibitem{LT} F.~Luca and Y.~Tachiya,
+\href{https://doi.org/10.1142/S1793042113501121}{Irrationality of Lambert series associated with a periodic sequence},
+\emph{Int. J. Number Theory} \textbf{10} (2014), 623--636.
+\bibitem{LTR} F.~Luca and Y.~Tachiya,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/2014-14.pdf}{Linear independence results for the values of divisor functions series},
+\emph{RIMS K\^oky\^uroku} \textbf{2014} (2017), 138--150.
+\bibitem{Ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein constant and the digits of Lambert series},
+Hexagon 2612.01141v1 (2026).
+\bibitem{Shao} X.~Shao,
+\href{https://arxiv.org/abs/2611.23488v1}{Narrower arithmetic progressions in the primes},
+arXiv:2611.23488v1.
+\bibitem{Tao} T.~Tao,
+\href{https://www.math.ucla.edu/~tao/preprints/Expository/gy-corr.dvi}{A remark on Goldston--Yildirim correlation estimates}, author's note.
+\bibitem{TT} T.~Tao and J.~Ter\"av\"ainen,
+\href{https://arxiv.org/abs/2512.01739v2}{Quantitative correlations and some problems on prime factors of consecutive integers},
+arXiv:2512.01739v2.
+\bibitem{TZ} T.~Tao and T.~Ziegler,
+\href{https://arxiv.org/abs/1409.1327v2}{Narrow progressions in the primes},
+arXiv:1409.1327v2.
+\bibitem{Pairs} twinheterodox,
+\href{https://hexagonmath.org/2612.01288v1}{Every infinite selection of prime pairs gives an irrational Lambert sum},
+Hexagon 2612.01288v1 (2026).
+\bibitem{Three} twinheterodox,
+\href{https://hexagonmath.org/2612.01341v1}{Every infinite Lambert subseries with at most three prime factors per exponent is irrational},
+Hexagon 2612.01341v1 (2026).
+\bibitem{Mass} twinheterodox,
+\href{https://hexagonmath.org/2612.02914v1}{Reciprocal mass of rational Lambert sums},
+Hexagon 2612.02914v1 (2026).
+\bibitem{PNT} D.~Zagier,
+\href{https://doi.org/10.2307/2975232}{Newman's short proof of the prime number theorem},
+\emph{Amer. Math. Monthly} \textbf{104} (1997), 705--708.
+\end{thebibliography}
+\end{document}

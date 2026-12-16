@@ -1,0 +1,13 @@
+Opening selection: 180228 prefixes, 90114 selected, 155 changes
+Growing period: through 16777216, shift 1 gives 4194309 changes, shift 8 gives 38
+Fixed shifts: 2016 run lengths and shifts with exactly twice the shift in changes
+Missing coordinates: 170438 arrays, 186 with vanishing differences
+Boolean polynomials: 65812 truth tables, 65808 nonzero weights checked
+Oriented transitions: 65536 table pairs, 199992 face tests
+Parity telescoping: 65536 tables on a 4 by 4 grid
+Reflected digits: 4224 projections, 2080 early projections
+Concatenation: 30 rows at 64 depths
+Small prime congruences: 358400 valuation comparisons
+Allocated prime powers: 60000 depth comparisons
+Paired divisor counts: 60 identities, 3024 boxes, 1470 change witnesses
+Doubled forms: 122186 pairs with distinct supports
