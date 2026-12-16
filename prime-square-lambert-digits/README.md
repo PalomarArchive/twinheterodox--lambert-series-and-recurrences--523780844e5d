@@ -16,9 +16,9 @@ Run `make check` with Python 3.9 or newer and NumPy. The two programs independen
 
 ## Lean formalization
 
-[Hexagon 2611.01509v1](https://hexagonmath.org/2611.01509v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/529e949b5678f768c842f99e5d6d0c7071282673/prime-square-lambert-digits/lean/README.md)
+[Hexagon 2611.01509v1](https://hexagonmath.org/2611.01509v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/fe57d8f1756beee94b53f66a8a3508d471c5d2dd/prime-square-lambert-digits/lean/README.md)
 
-Lean proves the digit laws for coprime exponents and signed weights, the shift limit and positive limiting frequencies for every binary word in the prime-square example. The numerical interval for ones uses four explicit finite estimates. The [proof guide](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/529e949b5678f768c842f99e5d6d0c7071282673/prime-square-lambert-digits/lean/README.md#numerical-scope) lists them.
+Lean proves Theorems 1–3 and the shift limit. The [numerical proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/fe57d8f1756beee94b53f66a8a3508d471c5d2dd/prime-square-lambert-digits/lean/README.md#numerical-scope) also verifies the finite calculation for the frequency of ones, using primes through 30,000. The programs above reproduce the paper’s original calculation.
 
 ## License
 
