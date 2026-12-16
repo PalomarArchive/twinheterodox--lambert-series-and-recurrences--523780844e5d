@@ -345,14 +345,13 @@ At \(A=21,r=3\) it checks all eleven coefficients after clearing for
 analytic estimates cited above.
 
 \section*{Lean}
-The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/847d42f10870f4ab0ebb10a0170f815d46f16873/weighted-even-lucas-reciprocals/higher/lean/README.md}{Lean formalization} proves the quadratic-rate
-independence criterion and checks the inversion and integer descent at
-the two real embeddings. Given the residue presentations, reciprocal
-identity, simultaneous polynomial clearing and growth estimates of
-Sections~2 and~3, it proves the rank bound, the independent triple, the
-asymptotic lower bound and the conclusions for every positive Lucas
-stride. The construction of the forms and the cyclotomic and analytic
-estimates remain external inputs.
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/d7adc1a5db78e1057b097d5b9b1891093c771418/weighted-even-lucas-reciprocals/higher/lean/README.md}{Lean formalization} proves both theorems, including
+the conclusions for every positive Lucas stride. It also proves absolute
+convergence and the rank bound~\eqref{eq:rank}. The proof constructs
+integer linear forms using a different rational function with poles at
+odd powers of \(q\). It bounds the coefficients and the tail directly,
+then uses the quadratic-rate criterion of Section~4 to obtain the stated
+dimension bounds.
 
 \begin{thebibliography}{9}
 \small

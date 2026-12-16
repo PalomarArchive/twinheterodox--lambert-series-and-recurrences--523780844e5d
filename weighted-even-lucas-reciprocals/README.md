@@ -4,9 +4,9 @@
 
 Write $B_j=\sum_{m\ge1}m^{2j-1}/L_{2m}$. For some $2\le j\le10$, the numbers $1,B_1,B_j$ are linearly independent over $\mathbb Q$. The family contains an infinite linearly independent subfamily. Both conclusions hold with $L_{2am}$ in the denominator for every fixed positive integer $a$.
 
-[Read the paper (PDF)](output/pdf/higher-weight-lucas-sums.pdf) · [LaTeX source](paper/higher-weight-lucas-sums.tex) · [Exact coefficient checker](checks/check_higher_weight_forms.py) · [Hexagon 2611.00942v1](https://hexagonmath.org/2611.00942v1) · [Lean proof and hypotheses](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/847d42f10870f4ab0ebb10a0170f815d46f16873/weighted-even-lucas-reciprocals/higher/lean/README.md)
+[Read the paper (PDF)](output/pdf/higher-weight-lucas-sums.pdf) · [LaTeX source](paper/higher-weight-lucas-sums.tex) · [Exact coefficient checker](checks/check_higher_weight_forms.py) · [Hexagon 2611.00942v1](https://hexagonmath.org/2611.00942v1) · [Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/d7adc1a5db78e1057b097d5b9b1891093c771418/weighted-even-lucas-reciprocals/higher/lean/README.md)
 
-Lean proves the rank criterion, inversion and integer descent. The higher-weight conclusions assume the residue presentations, polynomial identities and growth estimates listed in the proof guide.
+Lean proves both theorems for all the stated parameters, including every positive Lucas stride. The proof constructs a different family of integer forms and proves its own growth estimates. The guide explains how they yield the paper’s rank bound.
 
 Run `python3 -B checks/check_higher_weight_forms.py` from this paper’s directory to check five cases by exact arithmetic at both quadratic embeddings. [Build instructions](README.txt) · [Expected output](checks/higher-weight-expected.json)
 
