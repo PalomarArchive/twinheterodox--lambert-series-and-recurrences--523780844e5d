@@ -26,11 +26,9 @@ with bounded nonzero integer weights. Here $E$ is any infinite set of composite 
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/e55fc6afba19da174595af851ea7f69f2c30e57e/ordered-prime-lambert-sums/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/ccb6f0e7ae511351a5a24dac88c8b9b85c39e50a/ordered-prime-lambert-sums/lean/README.md) · [Current project](lean/README.md)
 
-Lean constructs twelve signed rows per four depths and proves cancellation and separation for any number of blocks. It isolates the top mark coefficient by inclusion and exclusion.
-
-The polynomial identity takes a finite monomial expansion in the binomial basis with bounded total degree. The conversion from words to that expansion, the prime sampling and tail estimates and the resulting independence theorems remain outside the proof.
+Lean proves linear independence for ordered prime colors and the rationality criterion for signed subseries. It includes the consecutive pairs, the residue class examples and the lower bound for fractional moments in Section 1.
 
 ## Reproduce the paper
 
