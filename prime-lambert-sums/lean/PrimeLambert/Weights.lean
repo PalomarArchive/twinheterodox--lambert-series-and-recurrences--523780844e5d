@@ -1,6 +1,7 @@
 module
 
-public import PrimeLambert.Criterion
+public import PrimePowersLambert.Powers
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
 public import PrimeLambert.Partition
 
 @[expose] public section
@@ -9,33 +10,40 @@ namespace PrimeLambert
 open Real Finset
 
 
-theorem weighted (h : ClassEstimates) (w : ℕ → ℤ) (J : ℝ) (hw : ∀ p, |(w p : ℝ)| ≤ J)
-    (hc : ContainsClass w) : Irrational (series (fun p => (w p : ℝ))) := by
-  rw [irrational_iff_ne_rational]
-  intro a b hb hq
-  let v := fun p => b * w p
-  have hv : ∀ p, |(v p : ℝ)| ≤ |(b : ℝ)| * J := by
-    intro p; unfold v
-    rw [Int.cast_mul, abs_mul]
-    exact mul_le_mul_of_nonneg_left (hw p) (abs_nonneg _)
-  obtain ⟨d,r,hd,hr,he⟩ := hc
-  have hc' : ContainsClass v :=
-    ⟨d,r,hd,hr,fun p hp hm => mul_ne_zero hb (he p hp hm)⟩
-  apply nonintegral v _ hv (h v ⟨_,hv⟩ hc')
-  use a
-  have bb : (b : ℝ) ≠ 0 := by exact_mod_cast hb
-  have hh : series (fun p => (v p : ℝ)) = (b : ℝ) * series (fun p => (w p : ℝ)) := by
-    simp only [series, v, Int.cast_mul, mul_assoc, tsum_mul_left]
-  rw [hh, hq]; field_simp
+open PrimePowersLambert in
+/-- The exponent-one specialization of the prime-power theorem. -/
+theorem infinite_support (w : ℕ → ℤ) (J : ℝ) (hw : ∀ p, Nat.Prime p → |(w p : ℝ)| ≤ J)
+    (hs : ∀ N : ℕ, ∃ p > N, Nat.Prime p ∧ w p ≠ 0) :
+    Irrational (series (fun p => (w p : ℝ))) := by
+  have e : series (fun p => (w p : ℝ)) = powers 2 {1} (fun _ => w) := by
+    rw [powers, sum_singleton, atPower, series]
+    apply tsum_congr
+    intro p
+    by_cases hp : p.Prime <;> simp [kernel, primePart, hp, div_eq_mul_inv]
+  rw [e, Irrational]
+  rintro ⟨q,hq⟩
+  obtain ⟨N,hN⟩ := (rational_powers 2 {1} (fun _ => w) J le_rfl (by simp)
+    (fun _ _ => hw)).mp ⟨q,hq.symm⟩
+  obtain ⟨p,hp,hpr,hn⟩ := hs N
+  exact hn (hN p hp hpr 1 (by simp))
 
-theorem signs (h : ClassEstimates) (ε : ℕ → ℤ) (he : ∀ p, Nat.Prime p → ε p = 1 ∨ ε p = -1) :
+theorem weighted (w : ℕ → ℤ) (J : ℝ) (hw : ∀ p, |(w p : ℝ)| ≤ J)
+    (hc : ContainsClass w) : Irrational (series (fun p => (w p : ℝ))) := by
+  refine infinite_support w J (fun p _ => hw p) ?_
+  obtain ⟨d,a,hd,ha,h⟩ := hc
+  obtain ⟨ha,hc⟩ := mem_filter.mp ha
+  intro N
+  obtain ⟨p,hp,hpr,he⟩ := Nat.forall_exists_prime_gt_and_modEq N hd.ne' hc
+  exact ⟨p,hp,hpr,h p hpr ((show p % d = a % d from he).trans (Nat.mod_eq_of_lt (mem_range.mp ha)))⟩
+
+theorem signs (ε : ℕ → ℤ) (he : ∀ p, Nat.Prime p → ε p = 1 ∨ ε p = -1) :
     Irrational (series (fun p => (ε p : ℝ))) := by
   let v := fun p => if Nat.Prime p then ε p else 0
   have eq : series (fun p => (ε p : ℝ)) = series (fun p => (v p : ℝ)) := by
     apply tsum_congr; intro p
     by_cases hp : p.Prime <;> simp [v, hp, kernel]
   rw [eq]
-  apply weighted h v 1
+  apply weighted v 1
   · intro p
     by_cases hp : p.Prime
     · rcases he p hp with e|e <;> norm_num [v, hp, e]
@@ -60,7 +68,7 @@ theorem clearing (s : Finset ℕ) (c : ℕ → ℚ) :
   choose v hv using hex
   exact ⟨b,v,hb,hv⟩
 
-theorem classes (h : ClassEstimates) (d : ℕ) (hd : 0 < d) : Free d := by
+theorem classes (d : ℕ) (hd : 0 < d) : Free d := by
   intro c u he
   have hz : ∀ a ∈ reduced d, c a = 0 := by
     intro a ha
@@ -77,7 +85,7 @@ theorem classes (h : ClassEstimates) (d : ℕ) (hd : 0 < d) : Free d := by
       intro p; unfold w; split
       next hm => exact single_le_sum (f := fun i => |(v i : ℝ)|) (by intros; positivity) hm
       next => rw [Int.cast_zero, abs_zero]; positivity
-    apply (weighted h w _ hw hc).ne_rat (b * u)
+    apply (weighted w _ hw hc).ne_rat (b * u)
     rw [on_classes] at he
     rw [Rat.cast_mul, Rat.cast_natCast, ← he, series, series, ← tsum_mul_left]
     apply tsum_congr; intro p

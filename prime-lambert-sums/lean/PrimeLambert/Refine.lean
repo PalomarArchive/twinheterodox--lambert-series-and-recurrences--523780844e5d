@@ -9,13 +9,13 @@ open Finset
 
 
 theorem rational_iff {ι : Type} [Fintype ι] (d a : ι → ℕ) (c : ι → ℚ)
-    (D : ℕ) (hD : 0 < D) (hd : ∀ i, d i ∣ D) (hf : Free D) (u : ℚ) :
+    (D : ℕ) (hD : 0 < D) (hd : ∀ i, d i ∣ D) (u : ℚ) :
     (∑ i, (c i : ℝ) * classSum (d i) (a i)) = (u : ℝ) ↔
       (∀ b ∈ reduced D, weight d a c b = 0) ∧ u = exceptional D (weight d a c) := by
   rw [refinement d a c D hD hd, ← eq_sub_iff_add_eq, ← Rat.cast_sub]
   constructor
   · intro h
-    obtain ⟨h₁,h₂⟩ := hf _ _ h
+    obtain ⟨h₁,h₂⟩ := classes D hD _ _ h
     exact ⟨h₁,sub_eq_zero.mp h₂⟩
   · rintro ⟨h,rfl⟩
     rw [sub_self, Rat.cast_zero]

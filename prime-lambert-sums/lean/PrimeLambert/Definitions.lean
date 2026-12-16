@@ -105,9 +105,6 @@ def Estimates (w : ℕ → ℤ) : Prop :=
 def ContainsClass (w : ℕ → ℤ) : Prop :=
   ∃ d a, 0 < d ∧ a ∈ reduced d ∧ ∀ p, Nat.Prime p → p % d = a → w p ≠ 0
 
-def ClassEstimates : Prop :=
-  ∀ w : ℕ → ℤ, (∃ J : ℝ, ∀ p, |(w p : ℝ)| ≤ J) → ContainsClass w → Estimates w
-
 def Free (d : ℕ) : Prop :=
   ∀ (c : ℕ → ℚ) (u : ℚ), (∑ a ∈ reduced d, (c a : ℝ) * classSum d a) = (u : ℝ) →
     (∀ a ∈ reduced d, c a = 0) ∧ u = 0

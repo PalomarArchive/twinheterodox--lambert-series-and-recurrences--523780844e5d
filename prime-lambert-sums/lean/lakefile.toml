@@ -14,6 +14,14 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 
+[[require]]
+name = "sparse-lambert-sums"
+path = "../../sparse-lambert-sums/lean"
+
+[[require]]
+name = "prime-lambert-sums-at-powers"
+path = "../../prime-lambert-sums-at-powers/lean"
+
 [[lean_lib]]
 name = "PrimeLambert"
 

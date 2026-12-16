@@ -1,9 +1,10 @@
 version: v0.4
 project:
   name: Signed prime Lambert sums and independence in arithmetic progressions
-  description: Binary tails, prime dilation, centered interpolation and phase cancellation
-    for signed prime Lambert series, a reduction of irrationality and independence to finite
-    sampling estimates, and exact refinement with exceptional prime terms.
+  description: Signed prime Lambert sums are irrational. For every positive modulus, the reduced
+    class sums and one are rationally independent. Lean proves infinite dimension across moduli,
+    the rationality criterion with its finite correction and irrationality for bounded integer weights
+    of infinite prime support.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -25,6 +26,24 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
+- title: Prime Lambert sums at powers of one base
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01468v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The alternative proof specializes Theorem 1 to base two and a single exponent multiplier
+    equal to one.
+- title: Rational relations among sparse Lambert sums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01392v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The imported proof of the prime criterion uses the sparse result when the reciprocal sum
+    converges.
 - title: 'On the irrationality of certain series: problems and results'
   authors:
   - P. Erdős
@@ -46,8 +65,8 @@ sources:
   id: https://arxiv.org/abs/2512.01739v2
   type: paper
   relationship: background
-  note: Prime cube, binary dilation strategy and correlation input. The construction and the
-    correlation theorem are outside the verified statements.
+  note: Prime cube, binary dilation strategy and correlation input. The construction and the correlation
+    theorem are outside the verified statements.
 - title: Improved bounds for the two-point logarithmic Chowla conjecture
   authors:
   - C. Pilatte
@@ -71,11 +90,9 @@ sources:
   relationship: background
   note: Related independence theorem on all positive integers.
 status:
-  scope: Nineteen targets. Includes the binary expansion, integral tails, prime dilation, interpolation,
-    finite covariance bounds, variance, moment transfer, exponential tilting, model decay and
-    the exact common-modulus decomposition. The signed irrationality and class independence
-    conclusions are conditional on ClassEstimates. The general rationality test takes independence
-    at the common modulus as input.
+  scope: Twenty-five targets cover Theorem 1, the two bounded-weight criteria, infinite dimension
+    and Corollary 3 with its rational value. These conclusions require no sampling hypothesis. Supporting
+    targets retain the finite phase argument and the binary tail calculations.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -88,30 +105,30 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.2-Astra max
-    tool_setup: Under human direction Codex developed the proof, manuscript and finite checks.
-      Two AI collaborators checked independence and refinement. A separate audit derived the
-      bounded-weight criterion and the result for signs. See https://hexagonmath.org/2611.01221v1#provenance
+    tool_setup: Under human direction Codex developed the proof, manuscript and finite checks. Two
+      AI collaborators checked independence and refinement. A separate audit derived the bounded-weight
+      criterion and the result for signs. See https://hexagonmath.org/2611.01221v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+    tool_setup: Codex developed the Lean formalization, specialized the later prime-power theorem
+      and reviewed coverage with Mathlib, Lean and Comparator. The two imported proof packages are
+      identified under related_formalizations.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers
-    the subsequent Lean formalization.
+  notes: The first entry concerns mathematical research and manuscript preparation. The second concerns
+    the subsequent Lean formalization. The separate mathematical checks were AI-assisted. The Lean
+    review is self-assessed.
 fidelity:
-  divergences: The finite criterion uses angles scaled by twice pi and a symmetric residue
-    law. ClassEstimates asks for a prime sample and independent model with small discarded
-    and square terms, small moment discrepancies, bounded individual angles and explicit variance
-    bounds for every bounded integer weight supported on at least a whole reduced class. Establishing
-    these estimates, including the Tao and Teräväinen inputs, the analytic removal of large
-    primes, the CRT comparison and the Williams estimates, remains outside the project. The
-    general positive-density extension and the infinite-dimensional consequence are omitted.
-    Refinement works for any positive common multiple. Only the separate statement file has
-    placeholders.
+  divergences: The proof uses a later theorem about prime Lambert sums, formalized in a sibling
+    package. The irrationality result only needs infinite prime support. The density criteria use
+    natural cutoffs. The class theorem works at every positive modulus and refinement at any positive
+    common multiple. The auxiliary nonintegral theorem retains explicit finite estimates. The main
+    results do not use this implication or assume those estimates. The original correlation argument,
+    prime cube construction and asymptotic sampling estimates are outside the proof.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently
-    of the proof library.
+  notes: The independent Challenge imports only Mathlib. The two sibling projects use the same pinned
+    Lean and Mathlib. Only the Challenge uses placeholders.
 alignment:
   namespace: PrimeLambert
   statements:
@@ -171,11 +188,11 @@ alignment:
     lean: PrimeLambert.nonintegral
     module: PrimeLambertSolution
     status: proved
-  - source: Theorem 1(i) given ClassEstimates
+  - source: Theorem 1(i)
     lean: PrimeLambert.signs
     module: PrimeLambertSolution
     status: proved
-  - source: Theorem 1(ii) given ClassEstimates
+  - source: Theorem 1(ii)
     lean: PrimeLambert.classes
     module: PrimeLambertSolution
     status: proved
@@ -183,7 +200,7 @@ alignment:
     lean: PrimeLambert.refinement
     module: PrimeLambertSolution
     status: proved
-  - source: Corollary 3, rationality test given independence
+  - source: Corollary 3, rationality test
     lean: PrimeLambert.rational_iff
     module: PrimeLambertSolution
     status: proved
@@ -191,4 +208,37 @@ alignment:
     lean: PrimeLambert.correction
     module: PrimeLambertSolution
     status: proved
+  - source: Section 1, bounded integer weights under the weaker hypothesis of infinite prime support
+    lean: PrimeLambert.infinite_support
+    module: PrimeLambertSolution
+    status: proved
+  - source: Section 1, positive share of the prime reciprocal sum
+    lean: PrimeLambert.positive_share
+    module: PrimeLambertSolution
+    status: proved
+  - source: Section 4, lower bound for the squared weights divided by the primes
+    lean: PrimeLambert.square_mass
+    module: PrimeLambertSolution
+    status: proved
+  - source: Theorem 1(ii), independent family of reduced class sums
+    lean: PrimeLambert.independent_classes
+    module: PrimeLambertSolution
+    status: proved
+  - source: Section 1, exact number of independent sums at powers of two
+    lean: PrimeLambert.binary_count
+    module: PrimeLambertSolution
+    status: proved
+  - source: Section 1, infinite dimension across moduli
+    lean: PrimeLambert.infinite_dimension
+    module: PrimeLambertSolution
+    status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/c59132e66e927c7ff1f9212ff48e9878950023d9/prime-lambert-sums-at-powers/lean
+  relationship: builds-on
+  note: Direct Lake dependency. We specialize PrimePowersLambert.rational_powers to a singleton.
+    The proof uses no result from the present project.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean
+  relationship: builds-on
+  note: The prime-power proof imports the sparse Lambert criterion and estimates. Both sibling packages
+    build from this repository.

@@ -20,7 +20,13 @@
     "PrimeLambert.classes",
     "PrimeLambert.refinement",
     "PrimeLambert.rational_iff",
-    "PrimeLambert.correction"
+    "PrimeLambert.correction",
+    "PrimeLambert.infinite_support",
+    "PrimeLambert.positive_share",
+    "PrimeLambert.square_mass",
+    "PrimeLambert.independent_classes",
+    "PrimeLambert.binary_count",
+    "PrimeLambert.infinite_dimension"
   ],
   "definition_names": [],
   "permitted_axioms": [

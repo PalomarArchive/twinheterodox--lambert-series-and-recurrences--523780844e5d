@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.Analysis.Calculus.Taylor
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -105,9 +107,6 @@ def Estimates (w : ℕ → ℤ) : Prop :=
 def ContainsClass (w : ℕ → ℤ) : Prop :=
   ∃ d a, 0 < d ∧ a ∈ reduced d ∧ ∀ p, Nat.Prime p → p % d = a → w p ≠ 0
 
-def ClassEstimates : Prop :=
-  ∀ w : ℕ → ℤ, (∃ J : ℝ, ∀ p, |(w p : ℝ)| ≤ J) → ContainsClass w → Estimates w
-
 def Free (d : ℕ) : Prop :=
   ∀ (c : ℕ → ℚ) (u : ℚ), (∑ a ∈ reduced d, (c a : ℝ) * classSum d a) = (u : ℝ) →
     (∀ a ∈ reduced d, c a = 0) ∧ u = 0
@@ -198,11 +197,11 @@ theorem nonintegral (w : ℕ → ℤ) (J : ℝ) (hw : ∀ p, |(w p : ℝ)| ≤ J
     (he : Estimates w) : ¬Integral (series (fun p => (w p : ℝ))) := by
   sorry
 
-theorem signs (h : ClassEstimates) (ε : ℕ → ℤ) (he : ∀ p, Nat.Prime p → ε p = 1 ∨ ε p = -1) :
+theorem signs (ε : ℕ → ℤ) (he : ∀ p, Nat.Prime p → ε p = 1 ∨ ε p = -1) :
     Irrational (series (fun p => (ε p : ℝ))) := by
   sorry
 
-theorem classes (h : ClassEstimates) (d : ℕ) (hd : 0 < d) : Free d := by
+theorem classes (d : ℕ) (hd : 0 < d) : Free d := by
   sorry
 
 theorem refinement {ι : Type} [Fintype ι] (d a : ι → ℕ) (c : ι → ℚ)
@@ -213,12 +212,48 @@ theorem refinement {ι : Type} [Fintype ι] (d a : ι → ℕ) (c : ι → ℚ)
   sorry
 
 theorem rational_iff {ι : Type} [Fintype ι] (d a : ι → ℕ) (c : ι → ℚ)
-    (D : ℕ) (hD : 0 < D) (hd : ∀ i, d i ∣ D) (hf : Free D) (u : ℚ) :
+    (D : ℕ) (hD : 0 < D) (hd : ∀ i, d i ∣ D) (u : ℚ) :
     (∑ i, (c i : ℝ) * classSum (d i) (a i)) = (u : ℝ) ↔
       (∀ b ∈ reduced D, weight d a c b = 0) ∧ u = exceptional D (weight d a c) := by
   sorry
 
 theorem correction : classSum 3 2 - classSum 6 5 = 1/3 := by
+  sorry
+
+theorem infinite_support (w : ℕ → ℤ) (J : ℝ) (hw : ∀ p, Nat.Prime p → |(w p : ℝ)| ≤ J)
+    (hs : ∀ N : ℕ, ∃ p > N, Nat.Prime p ∧ w p ≠ 0) :
+    Irrational (series (fun p => (w p : ℝ))) := by
+  sorry
+
+open Filter in
+theorem positive_share (w : ℕ → ℤ) (J : ℝ) (hw : ∀ p, Nat.Prime p → |(w p : ℝ)| ≤ J)
+    (η : ℝ) (hη : 0 < η)
+    (h : ∀ᶠ x : ℕ in atTop,
+      η * (∑ p ∈ range (x+1), if p.Prime then (1:ℝ) / p else 0) ≤
+        ∑ p ∈ range (x+1), if p.Prime ∧ w p ≠ 0 then (1:ℝ) / p else 0) :
+    Irrational (series (fun p => (w p : ℝ))) := by
+  sorry
+
+open Filter in
+theorem square_mass (w : ℕ → ℤ) (J : ℝ) (hw : ∀ p, Nat.Prime p → |(w p : ℝ)| ≤ J)
+    (η : ℝ) (hη : 0 < η)
+    (h : ∀ᶠ x : ℕ in atTop, η * log (log x) ≤
+      ∑ p ∈ range (x+1), if p.Prime then (w p : ℝ)^2 / p else 0) :
+    Irrational (series (fun p => (w p : ℝ))) := by
+  sorry
+
+theorem independent_classes (d : ℕ) (hd : 0 < d) :
+    LinearIndepOn ℚ (classSum d) (reduced d) := by
+  sorry
+
+theorem binary_count (k : ℕ) :
+    (reduced (2^(k+1))).card = 2^k ∧
+    LinearIndepOn ℚ (classSum (2^(k+1))) (reduced (2^(k+1))) := by
+  sorry
+
+theorem infinite_dimension (U : Submodule ℚ ℝ)
+    (hu : ∀ d : ℕ, 2 ≤ d → ∀ a ∈ reduced d, classSum d a ∈ U) :
+    ¬ Module.Finite ℚ U := by
   sorry
 
 end PrimeLambert
