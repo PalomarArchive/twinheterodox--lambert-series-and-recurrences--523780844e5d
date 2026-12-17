@@ -5,6 +5,12 @@ Prepared with Codex
 
 [Read the paper](output/pdf/lambert-sums-over-power-classes.pdf) · [LaTeX source](paper/lambert-sums-over-power-classes.tex) · [Verification archive](output/pdf/lambert-sums-over-power-classes-checks.zip) · [Exact checks](checks/README.md) · [Sources](sources/README.md) · [Review scope](review/README.md)
 
+## Lean
+
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/22b0a0035954e473ee26e74afac42827c4ba9fe9/lambert-sums-over-power-classes/lean/README.md) · [Current project](lean/README.md)
+
+The two sufficient conditions in Corollary 6 each give a rational relation. If every selected exponent is even, the two signs give equal sums. If the nonzero level polynomials coincide and divide 1 − z^r, the quotient supplies explicit coefficients at powers of the positive base. The coefficient at the negative base is one. Necessity, the independence and quantitative variation theorems, sparse edits, deletion criteria and separate examples remain outside this proof.
+
 Color 2 red and 3 blue. Color every other squarefree positive integer red or blue however you like. Give each integer the color of its squarefree part. Thus 8 and 18 are red, while 12 and 27 are blue.
 
 Sum $1/(2^n-1)$ separately over the red and blue exponents to obtain $R$ and $B$. Can you choose the colors to make $R-B$ rational?
