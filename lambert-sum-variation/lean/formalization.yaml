@@ -1,0 +1,96 @@
+version: v0.4
+project:
+  name: Variation of the coefficients of a rational Lambert sum
+  description: For a Boolean polynomial in squarefree form with integer weight not divisible by 2^j, some nonempty
+    family of its monomials has size plus the number of uncovered coordinates at most j. On at least jk coordinates
+    this forces a face of dimension exactly k with odd weight, for every positive k.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Variation of the coefficients of a rational Lambert sum
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.03007v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The covering lemma and the combinatorial part of the growing directions corollary, proved from the
+    actual parity and integer weight of the polynomial.
+- title: Boolean functions for cryptography and coding theory
+  authors:
+  - C. Carlet
+  id: https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf
+  type: book
+  relationship: background
+  note: Pages 179–180 discuss the degree-based weight divisibility bound. The support-sensitive argument is
+    derived directly.
+status:
+  scope: For a Boolean polynomial in squarefree form with integer weight not divisible by 2^j, some nonempty
+    family of its monomials has size plus the number of uncovered coordinates at most j. On at least jk coordinates
+    this forces a face of dimension exactly k with odd weight, for every positive k. The Lambert series estimates,
+    production of the divisor arrays, quantitative prime and shift results, coloring, examples and applications
+    are outside this proof. Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The contributor directed the investigation of Erdős problem 257, requested independent approaches
+      followed by collaboration, chose this result for a paper and supplied the independent AI audit report.
+      The contributor understands some parts of the paper. All AI work used OpenAI Codex with GPT-6.3-Astra
+      max. The agents developed the arguments independently and then combined them. Codex wrote the manuscript
+      and verification code and revised them following the audit. On 16 December 2026 an independent AI reviewer
+      examined the mathematics and exposition of the 20-page draft. The reviewer found no substantive error
+      or gap in Theorems 1–3 or their corollaries, reproduced the finite checks with separate code and reproduced
+      the PDF byte for byte. The reviewer checked the applications of the prime number theorem and relative
+      hypergraph removal, accepting both as external results. The 21-page revision clarifies two estimates,
+      expands the exposition and adds the reviewer’s example with a growing shift. It received targeted local
+      checks, including a separate count for the new example. The final bibliography uses the published version
+      of reference 20. See https://hexagonmath.org/2612.03007v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: The joint bound strengthens the two separate inequalities of the lemma. The second result proves
+    the finite extraction step for the full range of dimensions allowed by that bound. Labels can be any finite
+    set of natural numbers, including prime coordinates. The Lambert series estimates, production of the divisor
+    arrays, quantitative prime and shift results, coloring, examples and applications are outside this proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: LambertVariation
+  statements:
+  - source: Odd numbers of selected corners, covering lemma
+    lean: LambertVariation.covering
+    module: LambertVariationSolution
+    status: proved
+  - source: Growing directions corollary, extraction of a face
+    lean: LambertVariation.odd_face
+    module: LambertVariationSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

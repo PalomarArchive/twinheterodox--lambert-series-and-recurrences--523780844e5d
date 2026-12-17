@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LambertVariationChallenge",
+  "solution_module": "LambertVariationSolution",
+  "theorem_names": [
+    "LambertVariation.covering",
+    "LambertVariation.odd_face"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
