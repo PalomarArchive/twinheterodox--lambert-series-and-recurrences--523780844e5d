@@ -38,6 +38,12 @@ This includes eventually periodic digits, taking $\ell$ equal to a period, and t
 
 [Erdős problem 257](https://www.erdosproblems.com/257) asks whether every infinite ordinary subsum is irrational. The paper leaves this open. Making negative terms very rare still leaves the question of how late the first one can occur.
 
+## Lean
+
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c2a8cc4ea653203724f292b4105fd09af83a7559/mersenne-subsums/lean/README.md) · [Current project](lean/README.md)
+
+Represent each sufficiently small positive dyadic rational as a sum of terms 1/(2ⁿ − 1), using each term at most twice. Suppose that beyond a fixed cutoff the repeats must lie in one common list E and consecutive repeats must satisfy i′ > i^(1+η) for some fixed η > 0. Even allowing finite sums, E must offer at least (η/2)(log₂ X)² − (3 + 3η/2) log₂ X positions through X for all sufficiently large X. The constructions of sparse binary expansions, representations with repeats and signed differences, the sieve, the reciprocal mass estimate, the Liouville results and the remaining examples and corollaries are outside this proof.
+
 ## Reproduce the files
 
 From this directory, with Python 3.9+, pdfLaTeX including New TX, and Poppler installed, run
