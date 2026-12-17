@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-17",
+  "entry_point": "paper/quadratic-form-lambert-sums.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 9,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/quadratic-form-lambert-sums.tex": "19cfe378dd3037fb0feb805ae8df226869ebb90bc77c2575bb2d96257de74af3",
+    "output/pdf/quadratic-form-lambert-sums.pdf": "9483541d8b07fdea344aa42934d007996a2e2c27eba96141d1f17a0514ccb34f",
+    "output/pdf/quadratic-form-lambert-sums-checks.zip": "fac96b2b2d2f6b95e3166a3da9eb4b03e0c8efb46a11c500268bc46538dc8ee6"
+  }
+}

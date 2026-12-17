@@ -1,0 +1,712 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,booktabs,xcolor}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Rational relations among Lambert sums over quadratic forms},
+ pdfsubject={Binary quadratic forms, linear independence and Erdos Problem 257}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\val}{\mathcal V}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{15.5}{20}\selectfont\bfseries Rational relations among Lambert sums over quadratic forms\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+\begin{abstract}
+For an integer \(b\ge2\), sum \(1/(b^n-1)\) over exponents \(n\) selected
+by which of finitely many integral binary quadratic forms represent them.
+We allow congruence conditions and primitive representations. We prove
+that a rational linear combination of such sums at powers of \(b\) is
+rational exactly when the weights cancel at each exponent over the common
+base \(b\). We also show that after changes at
+\(X^{o(1)}\) exponents up to \(X\), eventual cancellation is necessary and sufficient.
+
+For \(r\) distinct odd primes \(q\), we prove that each of the \(2^r\)
+patterns of representation by \(x^2+qy^2\) occurs on a positive proportion
+of the primes. We establish linear independence over \(\Q\) of \(1\) and
+the sums for all patterns at all positive powers of \(b\). We obtain the
+same independence for the sums over the values of \(x^2+ky^2\) as \(k\)
+ranges over all positive squarefree integers.
+\end{abstract}
+
+\section{Four sums from two questions}
+
+For each positive integer \(n\), ask whether it can be written as \(x^2+3y^2\)
+and whether it can be written as \(x^2+11y^2\), with integer coordinates.
+Put \(1/(2^n-1)\) into one of four sums according to the two answers.
+Count the term once, however many representations there are.
+\[
+\begin{array}{lcccc}
+\toprule
+ &\text{both}&\text{first only}&\text{second only}&\text{neither}\\
+\midrule
+\text{Least exponent}&1&3&11&2\\
+\text{Sum}&A&B&C&D\\
+\bottomrule
+\end{array}
+\]
+Could the two forms give sums that differ by a rational number?
+Their common terms cancel, leaving
+\[
+                 (A+B)-(A+C)=B-C.
+\]
+Even irrationality of each of \(B,C,B+C\) would leave this question open.
+We prove that \(1,A,B,C,D\) are linearly independent over \(\Q\).
+They remain independent when we include all four sums at each of the
+bases \(4,8,16,\ldots\) as well.
+
+Erd\H{o}s and Graham asked whether every infinite selection of exponents
+gives an irrational sum at base two \cite[p.~62, (iii)]{EG}. This is
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem 257}.
+For selections made by combining any finite list of representation
+questions about binary quadratic forms, we determine exactly which
+rational linear combinations are rational. At a fixed base, the only way
+is to cancel the weight of every exponent separately.
+
+The example illustrates two separate issues. Do all four pairs of answers
+occur? Here four small integers settle that. Can the sums cancel in any
+further way? To rule this out we find primes \(p\) such that replacing \(n\) by \(pn\)
+preserves \emph{both} answers for every \(n\). One such prime is
+\[
+             397=17^2+3\cdot6^2=1^2+11\cdot6^2.
+\]
+Any weights assigned to the four columns then repeat under multiplication
+by \(397\). We will find enough such primes to apply a theorem from our
+earlier work \cite[Theorem~3(i)]{Power}. It says that if a Lambert sum
+with bounded integer coefficients is rational and infinitely many
+coefficients are nonzero, multiplication by almost every prime must
+change the coefficient at many exponents.
+
+\subsection{Which exponents may be selected?}
+
+Write \(\N=\{1,2,\ldots\}\). For a set \(S\subseteq\N\) and an integer \(b\ge2\) put
+\[
+             L_b(S)=\sum_{n\in S}\frac{1}{b^n-1}.
+\]
+Write \(\val(Q)\) for the positive values taken on \(\Z^2\) by an integral
+binary quadratic form \(Q(x,y)=ax^2+cxy+dy^2\) of any discriminant.
+
+A \emph{representation test} asks whether \(Q(x,y)=n\) has an integral
+solution. One may require \((x,y)\) to lie in specified residue classes
+modulo a fixed positive integer, and one may require the solution to be
+primitive, meaning \(\gcd(x,y)=1\). These requirements concern the same solution.
+For example \(12=1^2+11\cdot1^2\) passes the second form's primitive
+test, whereas \(3\) fails even the unrestricted test. Multiplication by
+a square can therefore change an answer.
+
+Call a set \(S\) a \emph{selection} if membership is determined by the answers
+to finitely many such tests and by \(n\) modulo a fixed positive integer.
+Any fixed rule for combining these data is allowed. Write \(\ind_S\) for
+the indicator of \(S\).
+
+\begin{theorem}\label{th:main}
+Let \(S_1,\ldots,S_t\) be selections, let \(j_1,\ldots,j_t\) be positive
+integers and let \(c_1,\ldots,c_t\in\Q\). Then
+\begin{equation}\label{eq:exact}
+ \sum_{i=1}^t c_i L_{b^{j_i}}(S_i)\in\Q
+ \quad\Longleftrightarrow\quad
+ \sum_{\substack{1\le i\le t\\ j_i\mid n}} c_i\ind_{S_i}(n/j_i)=0
+                    \quad\text{for every } n\in\N .
+\end{equation}
+The rational value in \eqref{eq:exact} is necessarily zero.
+
+Now add or remove exponents to obtain sets \(A_i\) satisfying, for every \(\eta>0\),
+\begin{equation}\label{eq:edits}
+ \#\big((A_i\mathbin{\triangle} S_i)\cap[1,X]\big)=O_\eta(X^\eta).
+\end{equation}
+Then \eqref{eq:exact} holds with the \(A_i\) in place of the \(S_i\) and
+\emph{every \(n\)} replaced by \emph{all sufficiently large \(n\)}.
+\end{theorem}
+
+The divisibility condition puts all terms over the same denominators.
+For example, \(1/(4^m-1)\) contributes at \(n=2m\).
+At a single base, one failure of \(\sum_i c_i\ind_{S_i}=0\) proves
+irrationality. In particular every nonempty selection is infinite and
+has an irrational sum. Condition~\eqref{eq:edits} permits changes at
+any subset of the powers of two. Even one change can add a nonzero
+rational number, which explains the need for eventual cancellation.
+
+\begin{corollary}\label{cor:cells}
+Partition \(\N\) by the complete list of answers to the tests and the residue
+of \(n\). At any fixed base \(b\), the sums over the nonempty parts, together
+with \(1\), are linearly independent over \(\Q\).
+\end{corollary}
+\begin{proof}
+At an exponent in a given part, only the coefficient of that part occurs
+in \eqref{eq:exact}.
+\end{proof}
+
+There is a distinction between one base and several. For the partition
+by parity, the sum over the even integers at base \(b\) equals
+the sum over \emph{both} parts at base \(b^2\). In Section~\ref{sec:patterns}
+we show why the opening example admits no such relation.
+
+\subsection{Earlier work}
+
+For a residue rule alone the fixed-base conclusion follows from Luca and
+Tachiya \cite[Theorem~1.1]{LT}, \cite[Theorem~A]{LTR}. Duverney and Tachiya
+\cite[Example~1.2]{DT} proved linear independence for sums over the values of
+\(x^2+y^2\) at powers of one base. Their example also allows powers of the
+exponents and negative integer bases.
+
+Our earlier variation theorem \cite[Theorem~1(ii)]{Variation} suffices for
+a single nonempty selection. For signed combinations we use the estimate
+in \cite[Theorem~3(i)]{Power}. We need a positive proportion of primes
+that work for all the forms at once.
+
+\section{Multiplying and dividing by a prime}\label{sec:matrix}
+
+Jongsma \cite[Theorem~1.3]{J} proves base-two irrationality for the values
+of \(x^2+ky^2\) when, for some \(D\), every prime \(p\equiv1\bmod D\)
+is represented by the form. His proof is elementary. He points out that
+\(k=11\) falls outside this hypothesis. Yet the key step in his proof
+works for any single represented prime, even for \(k=11\).
+
+For \(x^2+11y^2\) the equality \(397=1^2+11\cdot6^2\) gives two ways
+to multiply a value by \(397\). The matrices
+\[
+               M_+=\mat{1}{-66}{6}{1},\qquad
+               M_-=\mat{1}{66}{-6}{1}
+\]
+both do this, and their product is \(397I\). For example, \(M_+\) takes
+\((1,1)\) to \((-65,7)\), a representation of \(397\cdot12\).
+Applying \(M_-\) gives \((397,397)\), so we can divide both coordinates
+by \(397\) and recover the original pair.
+
+The difficulty is to start with \emph{any} representation of \(397n\).
+We do not know how it arose. Jongsma's argument \cite[Lemma~3.1]{J} picks a sign
+by factoring a difference of squares modulo the prime. For a general form
+we find the sign by looking at a line in the plane modulo \(p\).
+
+\begin{lemma}\label{lem:matrix}
+Let \(Q(x,y)=ax^2+cxy+dy^2\) have nonzero discriminant
+\(\Delta=c^2-4ad\). Suppose that \(p\nmid 2\Delta\) is a prime and
+\[
+                  p=u^2-\Delta v^2,\qquad u,v\in\Z .
+\]
+Then \(n\in\val(Q)\) if and only if \(pn\in\val(Q)\).
+If \(u\equiv1\) and \(v\equiv0\pmod m\), the equivalence holds for each
+specified residue class of the representing pair modulo \(m\).
+In both assertions one may require primitive representations on both sides.
+\end{lemma}
+
+\begin{proof}
+We want two transformations whose product is \(pI\). Write
+\[
+       T=\mat{-c}{-2d}{2a}{c},\qquad M_\pm=uI\pm vT.
+\]
+The vector \(Tz\) is obtained by turning the gradient of \(Q\) at \(z\)
+through a right angle. Thus \(Q(z+tTz)\) has no linear term in \(t\).
+Direct multiplication gives
+\[
+      T^2=\Delta I,\qquad Q(Tz)=-\Delta Q(z),\qquad
+      \det[z,Tz]=2Q(z).
+\]
+Consequently
+\begin{equation}\label{eq:mult}
+        M_+ M_-=pI,\qquad Q(M_\pm z)=pQ(z).
+\end{equation}
+
+For the forward implication either sign works without primitivity.
+If \(z\) is primitive, no prime other than \(p\) can divide both coordinates
+of \(M_\pm z\), by \eqref{eq:mult}. Also \(p\nmid u\), since otherwise
+\(p\mid v\) and \(p^2\mid p\). As the two images add to \(2uz\),
+at least one is nonzero modulo \(p\). Choose that sign.
+
+Conversely, let \(Q(w)=pn\). If \(w\equiv0\pmod p\), both images are
+divisible by \(p\). Otherwise \(\det[w,Tw]=0\bmod p\) gives \(Tw=\lambda w\)
+over \(\F_p\). Applying \(T\) twice yields \(\lambda^2=\Delta\) in \(\F_p\), so
+\[
+                  (u+v\lambda)(u-v\lambda)=0\quad\text{in }\F_p .
+\]
+In either case we can take \(z=M_\pm w/p\) integral. Then \(Q(z)=n\)
+and \(M_\mp z=w\). Every common divisor of the coordinates of \(z\) divides both coordinates of \(w\). Under the congruence hypotheses both matrices reduce to \(I\)
+modulo \(m\), so the input and output pairs in either direction are congruent.
+\end{proof}
+
+The proof works even when \(p\mid n\). For the other form in the introduction,
+\(397=17^2+12\cdot3^2\) gives the required multiplier for \(\Delta=-12\).
+Both answers therefore repeat under multiplication by \(397\).
+
+\section{Primes that work for every test}\label{sec:primes}
+
+\begin{lemma}\label{lem:primes}
+Fix a finite list of selections and an integer \(h\ge1\).
+There are a constant \(\rho>0\) and a set of primes \(\pr\), all coprime to \(h\),
+such that
+\begin{equation}\label{eq:density}
+     \#(\pr\cap[Z,2Z])\sim\rho Z/\log Z ,
+     \qquad \ind_S(p^2 n)=\ind_S(n)
+     \quad(S\text{ on the list},\ p\in\pr,\ n\ge1).
+\end{equation}
+If the tests all have nonzero discriminant, one may replace \(p^2\) by \(p\).
+\end{lemma}
+
+\begin{proof}
+Take a common multiple \(m\) of all moduli, including those on the coordinates.
+We want \(p\equiv1\bmod m\), and for each nonzero discriminant we want
+\begin{equation}\label{eq:wanted}
+       p=u^2-\Delta v^2,\qquad (u,v)\equiv(1,0)\pmod m .
+\end{equation}
+The pair may depend on the form. The prime must be the same throughout.
+
+First consider the simpler case \(\Delta<0\) with unrestricted coordinates.
+By Cox \cite[Lemma~9.3 and Theorem~9.4]{Cox}, away from the primes dividing
+\(2\Delta\), the norm equation in \eqref{eq:wanted} holds exactly when \(p\)
+splits completely in the ring class field of \(\Z[\sqrt{\Delta}]\).
+These fields are Galois over \(\Q\). A prime splitting completely in their
+compositum splits completely in each of them. This is why different forms
+can share primes even if we do not know a progression of suitable primes.
+
+\paragraph{Prescribing both coordinates.}
+A solution of the norm equation alone need not preserve residues.
+For example, the first matrix in Section~\ref{sec:matrix} sends
+\((1,1)\) to \((-65,7)\), changing both residues modulo \(5\). To arrange that both matrices act as the identity,
+we impose a congruence on the element whose norm is \(p\).
+
+Suppose \(\Delta\) is nonsquare, of either sign. Write \(K=\Q(\sqrt{\Delta})\),
+let \(\OK\) be its ring of integers and put \(f=[\OK:\Z[\sqrt{\Delta}]]\).
+Use the ray class field of \(K\) for the modulus with finite part
+\(mf\OK\) and all real places included. We recall the precise property
+needed here \cite[Definition~21.3]{Artin}, \cite[Section~22.5]{Ray}.
+A prime ideal away from the modulus that splits completely in this field
+has trivial ray class. It is generated by an element \(\alpha\equiv1\bmod mf\OK\)
+positive at every real embedding.
+
+If a rational prime \(p\) splits completely in the Galois closure over \(\Q\)
+of this field, a prime ideal above it in \(K\) has norm \(p\) and splits
+completely in the ray class field. A generator as above is integral because
+the ideal is integral. Its norm is \(+p\), by the sign condition for real \(K\)
+and automatically for imaginary \(K\). The index \(f\) ensures that \(f\OK\subseteq\Z[\sqrt{\Delta}]\). Hence
+\[
+            \alpha\in 1+mf\OK\subseteq 1+m\Z[\sqrt{\Delta}].
+\]
+Writing \(\alpha=u+v\sqrt{\Delta}\) gives exactly \eqref{eq:wanted}.
+
+For \(\Delta=s^2\) with \(s>0\), require \(p\equiv1\bmod 2sm\).
+Then \(u=(p+1)/2\), \(v=(p-1)/(2s)\) satisfy \eqref{eq:wanted}.
+
+\paragraph{One common field.}
+Include a cyclotomic field imposing all the required congruences on \(p\),
+and take its compositum with the finitely many Galois closures just described.
+Call the resulting finite Galois extension \(L/\Q\).
+Take for \(\pr\) the rational primes splitting completely in \(L\), omitting
+those dividing \(2hm\) or any nonzero discriminant. By the Chebotarev
+density theorem in its prime-counting form \cite[p.~2]{Cheb}, the count up to \(Z\)
+is asymptotic to \(Z/([L:\Q]\log Z)\). Subtracting this from the count up
+to \(2Z\) gives \eqref{eq:density} with \(\rho=1/[L:\Q]\). Lemma~\ref{lem:matrix} now preserves every test of nonzero
+discriminant under multiplication by \(p\), hence also by \(p^2\).
+
+\paragraph{Why the square is useful.}
+The values of \(x^2\) are preserved by multiplication by \(p^2\), whereas
+multiplication by \(p\) takes \(1\) out of the set. Every nonzero form of
+discriminant zero becomes \(eX^2\), with \(e\in\Z\setminus\{0\}\), after
+an invertible integral change of coordinates. Indeed it is a rational
+multiple of the square of a primitive integral linear form, which can be
+completed to a unimodular pair. Evaluating at \(X=1\) gives integrality
+of \(e\). The change preserves primitivity and transports residue classes.
+
+Omit the finitely many primes dividing such \(e\). To represent \(p^2n\)
+replace \(X\) by \(pX\), preserving its residue. In the primitive case
+choose the second coordinate \(Y'\equiv Y\bmod m\) coprime to \(pX\).
+Keep \(Y'=Y\) if \(p\nmid Y\). If \(p\mid Y\), then \(p\nmid mX\),
+so \(Y'=Y+mX\) works.
+Conversely \(eX^2=p^2n\) forces \(p\mid X\), and replacing \(X\) by \(X/p\)
+preserves the residue and any primitivity. The zero form never represents
+a positive integer. This proves the lemma.
+\end{proof}
+
+\section{From repeated answers to rational relations}\label{sec:relations}
+
+For a bounded integer sequence \(a\), put
+\[
+ L_b(a)=\sum_{n\ge1}\frac{a(n)}{b^n-1},\qquad
+ E_a(p;Y)=\#\{n\le Y:a(p^2n)\ne a(n)\}.
+\]
+Here the cutoff applies to \(n\). The larger argument can reach \(p^2Y\).
+We use the following special case of our power-classes theorem.
+
+\begin{quote}
+If \(a\) has infinite support and \(L_b(a)\in\Q\), then for every
+\(\eps>0\) there are \(C,\delta>0\) such that, for all sufficiently large \(Z\),
+\begin{equation}\label{eq:analytic}
+ \#\{p\in[Z,2Z]:p\text{ prime},\ E_a(p;Z^C)\le Z^\delta\}
+                      <\eps Z/\log Z .
+\end{equation}
+\hfill\cite[Theorem~3(i), \(r=2\)]{Power}
+\end{quote}
+
+The estimate allows both signs. Its proof adapts Erd\H{o}s's method of
+controlling a block of divisor sums \cite[pp.~63--64]{E48} and uses
+Ringer's change of one prime power \cite[Appendix~F.11.1]{Ringer}
+to compare two such blocks \cite[Sections~5--7]{Power}.
+We use \eqref{eq:analytic} as a theorem. The issue here is whether
+the exceptional primes it permits can include all of \(\pr\).
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Clear denominators so that the \(c_i\) are integers. Put
+\[
+ a_0(n)=\sum_{i:j_i\mid n}c_i\ind_{S_i}(n/j_i),\qquad
+ a(n)=\sum_{i:j_i\mid n}c_i\ind_{A_i}(n/j_i).
+\]
+Both sequences are bounded. Grouping absolutely convergent series gives
+\(\sum_i c_i L_{b^{j_i}}(A_i)=L_b(a)\), and likewise for \(a_0\).
+
+Apply Lemma~\ref{lem:primes} with \(h=\prod_i j_i\). For \(p\in\pr\),
+\(j_i\mid p^2n\) if and only if \(j_i\mid n\). Consequently
+\begin{equation}\label{eq:repeat}
+                     a_0(p^2n)=a_0(n) \qquad(n\in\N).
+\end{equation}
+The set \(F=\{n:a(n)\ne a_0(n)\}\) is contained in the union of the
+dilates \(j_i(A_i\mathbin{\triangle} S_i)\), so
+\(F(X)=\#(F\cap[1,X])=O_\eta(X^\eta)\) for every \(\eta>0\).
+
+Suppose \(L_b(a)\in\Q\) and \(a\) has infinite support. Take
+\(\eps=\rho/2\) in \eqref{eq:analytic}, then fix the resulting \(C,\delta\).
+For \(p\in\pr\cap[Z,2Z]\), each discrepancy requires \(n\in F\) or \(p^2n\in F\).
+Thus
+\[
+ E_a(p;Z^C)\le F(Z^C)+F(4Z^{C+2})=O(Z^{\delta/2}),
+ \qquad \eta=\frac{\delta}{2(C+2)} .
+\]
+Every such prime is counted in \eqref{eq:analytic} for large \(Z\),
+contradicting \eqref{eq:density}. Hence \(a\) vanishes eventually.
+The converse holds because the remaining sum is finite.
+
+For the original selections, a single nonzero \(a_0(n)\) repeats at
+infinitely many \(p^2n\) by \eqref{eq:repeat}. Thus eventual vanishing
+forces identical vanishing.
+\end{proof}
+
+\begin{corollary}\label{cor:stable}
+Any family of sums in Theorem~\ref{th:main} that is linearly independent
+together with \(1\) remains so after changes satisfying \eqref{eq:edits}.
+\end{corollary}
+\begin{proof}
+A dependence uses only finitely many sums. With the notation above some
+\(a_0(n)\) must be nonzero. For \(p\in\pr\cap[Z,2Z]\), the numbers \(p^2n\)
+are distinct and at most \(4nZ^2\). Only \(O_n(Z^{1/2})\) of them can lie in
+\(F\), taking \(\eta=1/4\). The others give nonzero values of \(a\) arbitrarily
+far out, contradicting Theorem~\ref{th:main}.
+\end{proof}
+
+\section{When two forms give a relation}\label{sec:two}
+
+For a positive definite form \(Q\) put \(U_b(Q)=L_b(\val(Q))\).
+If two forms represent different sets of positive integers, even one
+difference can be detected in a rational relation. The classification of
+the exceptional pairs is classical.
+
+\begin{corollary}\label{cor:two}
+For positive definite integral binary forms \(Q,R\), the numbers
+\(1,U_b(Q),U_b(R)\) are linearly independent over \(\Q\) except in the
+following cases, in both of which \(U_b(Q)=U_b(R)\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt]
+\item The forms are equivalent under \(\GL_2(\Z)\).
+\item Up to interchanging the forms and making separate changes of
+variables in \(\GL_2(\Z)\), they are
+\[
+              e(x^2+xy+y^2),\qquad e(x^2+3y^2)
+              \qquad(e\in\N).
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Two distinct nonempty sets have linearly independent indicator functions.
+An exponent belonging to just one of them forces its coefficient to vanish,
+and any member of the other set then forces the remaining coefficient to
+vanish. Theorem~\ref{th:main} thus reduces dependence to equality of the
+positive value sets. Adjoining \(0\) gives the full value sets.
+The Delone--Watson classification, in the form stated by Fouvry and Koymans
+\cite[Theorem~1.1]{FK}, gives precisely the two cases.
+\end{proof}
+
+Here equivalence means a change of the two variables by an integral matrix
+of determinant \(1\) or \(-1\). One can see the exceptional equality directly. Write \(H=x^2+xy+y^2\).
+At least one of \(x,y,x+y\) is even. By interchanging \(x,y\) or using
+\(H(-x-y,y)=H(x,y)\), make the first coordinate even. Now
+\(H(2s,t)=(s+t)^2+3s^2\), and every pair \((s+t,s)\) can occur.
+
+\section{Independence across powers of the base}\label{sec:patterns}
+
+In a relation involving several bases, an exponent \(n\) can receive
+contributions from every index \(j\) dividing \(n\). Our aim is to find
+one exponent with just one contribution. We give two ways to do this.
+
+\subsection{One form from each quadratic field}
+
+\begin{theorem}\label{th:fields}
+Let \(Q_i\) be integral binary quadratic forms, each taking a positive
+value, with nonsquare discriminants \(\Delta_i\). Suppose the fields
+\(\Q(\sqrt{\Delta_i})\) are pairwise distinct. For each \(i\) take \(S_i\)
+to be either all positive values of \(Q_i\) or all its positive values
+at primitive pairs. Then
+\[
+                1,\qquad L_{b^j}(S_i)\quad(i\text{ arbitrary},\ j\ge1)
+\]
+are linearly independent over \(\Q\). The conclusion persists under
+\eqref{eq:edits}.
+\end{theorem}
+
+In particular, for each squarefree \(k\ge1\) let \(S_k\) be the set of
+positive integers represented by \(x^2+ky^2\). The field is \(\Q(\sqrt{-k})\), so distinct squarefree \(k\) give
+distinct fields. We may vary \(k\) and \(j\) independently across the whole
+family.
+
+\begin{proof}
+It suffices to exclude finite relations for the original sets, by
+Corollary~\ref{cor:stable}. Dividing a form by its content \(g\), the positive
+gcd of its coefficients, replaces its index \(j\) by \(jg\) since
+\(L_{b^j}(gS)=L_{b^{jg}}(S)\). The field is unchanged and distinct indices
+for that form remain distinct. We may thus suppose every form has content one.
+
+Suppose a nontrivial finite combination of the sums is rational.
+Omit zero coefficients. Choose one form \(Q_i\) occurring in it, and let \(j_0\)
+be its least remaining index. Write \(h\) for the product of all the indices.
+We will find a value \(w\) of \(Q_i\), coprime to \(h\), such that each competing form is ruled out by some prime dividing \(w\)
+exactly once. The prime may depend on the competing form.
+
+For each other \(Q_k\), choose a distinct odd prime \(\ell_k\) away from
+\(h\) and all the discriminants which splits in \(\Q(\sqrt{\Delta_i})\)
+and is inert in \(\Q(\sqrt{\Delta_k})\). This is possible by Chebotarev
+\cite[p.~2]{Cheb} in the biquadratic compositum of the two fields.
+Equivalently \(\Delta_i\) is a nonzero square modulo \(\ell_k\)
+and \(\Delta_k\) is a nonsquare. Thus \(Q_i=0\) defines two distinct lines
+over \(\F_{\ell_k}\), whereas \(Q_k=0\) has only the zero solution. Thus every value of \(Q_k\) divisible by
+\(\ell_k\) is divisible by \(\ell_k^2\), since both coordinates have to be
+divisible by \(\ell_k\).
+
+Choose a nonzero point on one of the lines for \(Q_i\), and lift it to an
+integer pair \(z\). Only one linear factor vanishes there, so some partial
+derivative \(\partial_s Q_i(z)\) is a unit modulo \(\ell_k\). With \(e_s\)
+the corresponding coordinate vector we have
+\[
+ \frac{Q_i(z+t\ell_k e_s)}{\ell_k}
+ \equiv \frac{Q_i(z)}{\ell_k}+t\,\partial_s Q_i(z)\pmod{\ell_k}.
+\]
+Choose \(t\) to make this residue \(1\). This fixes a pair modulo
+\(\ell_k^2\) at which the value is divisible by \(\ell_k\) exactly once.
+
+For every prime dividing \(h\), choose coordinates where \(Q_i\) is nonzero
+modulo that prime. One of \((1,0),(0,1),(1,1)\) works because the content
+is one. The Chinese remainder theorem combines all these conditions.
+
+We may ensure the value is positive, even for an indefinite form.
+Add to the chosen pair a sufficiently large multiple of the combined
+modulus times a vector at which \(Q_i\) is positive. Finally divide both
+coordinates by their gcd. The gcd is coprime to \(h\) and to every \(\ell_k\),
+so the resulting value \(w\) still has all required properties and comes
+from a primitive pair.
+
+\smallskip
+At \(n=j_0w\) only indices dividing \(j_0\) can contribute in
+\eqref{eq:exact}, since \((w,h)=1\). For \(Q_i\) this leaves just \(j_0\).
+For \(Q_k\) every quotient \(n/j\) under consideration still has exactly
+one factor \(\ell_k\). Hence the coefficient at \(n\) equals the nonzero
+coefficient of the chosen sum, contradicting Theorem~\ref{th:main}.
+\end{proof}
+
+\paragraph{When one prime no longer suffices.}
+Take \(1\le j\le6\). For \(x^2+ky^2\) with \(k=1,2,3\), the primes
+\[
+            29=5^2+2^2,\qquad 11=3^2+2\cdot1^2,\qquad
+            7=2^2+3\cdot1^2
+\]
+each single out the indicated form. The first form misses \(11,7\) modulo \(4\),
+the second misses \(29,7\) modulo \(8\), and the third misses \(29,11\)
+modulo \(3\). For instance, if the first form has least index
+\(4\), take \(n=4\cdot29\). The other forms could contribute at indices
+\(1,2,4\). But \(29\) divides each of \(n,n/2,n/4\) exactly once and
+\(-2,-3\) are nonsquares modulo \(29\).
+
+Now add \(x^2+6y^2\). No prime singles it out. Every prime it represents
+exceeds \(3\) and is a square modulo \(3\). It is therefore \(1\bmod3\)
+and is also represented by \(x^2+3y^2\)
+\cite[\S3.1]{J}. Neither \(11\) nor \(29\) is \(1\bmod3\), yet their
+product singles out the fourth form.
+\[
+                     11\cdot29=319=5^2+6\cdot7^2.
+\]
+The factor \(11\) excludes the first and third forms since \(-1,-3\)
+are nonsquares modulo \(11\). The factor \(29\) excludes the second.
+If \(j_0\) is the least index of the fourth form, both primes still divide
+every integral quotient \(319j_0/j\) exactly once, since \(j_0,j\le6\).
+
+\paragraph{Two forms in the same field.}
+The restriction on fields cannot be dropped. Write \(S=\val(x^2+y^2)\) and
+\(T=\val(x^2+4y^2)\). An integer in \(S\) fails to be in \(T\) precisely
+when it is \(2\bmod4\), since then both coordinates are odd.
+The identity \(2(x^2+y^2)=(x+y)^2+(x-y)^2\) and its inverse on pairs
+of the same parity show that the even members of \(S\) are \(2S\).
+Applying this twice shows that the multiples of four in \(S\)
+are \(4S\). Thus \(\ind_T=\ind_S-\ind_{2S}+\ind_{4S}\), giving
+\[
+                     L_b(T)=L_b(S)-L_{b^2}(S)+L_{b^4}(S).
+\]
+
+\subsection{All answer patterns at once}
+
+Independence of the sums for individual forms does not tell us what
+happens to their intersections. For \(r\) forms the individual sums give
+only \(r\) combinations of the \(2^r\) possible sums. Here is a family
+where we can separate all of them.
+
+\begin{theorem}\label{th:patterns}
+Let \(q_1,\ldots,q_r\) be distinct odd primes. For \(I\subseteq\{1,\ldots,r\}\)
+put
+\[
+    S_I=\big\{n\in\N:\{i:n\in\val(x^2+q_i y^2)\}=I\big\}.
+\]
+The primes in each \(S_I\) have positive relative density.
+The numbers
+\[
+                  1,\qquad L_{b^j}(S_I)\quad(I\subseteq\{1,\ldots,r\},\ j\ge1)
+\]
+are linearly independent over \(\Q\), even after changes satisfying
+\eqref{eq:edits}.
+\end{theorem}
+
+\begin{proof}
+Throughout the prime-counting argument, discard the finitely many primes
+dividing \(2q_1\cdots q_r\).
+Fix the desired set \(I\) of yes answers. For \(i\in I\), take the ring
+class field of \(\Z[\sqrt{-q_i}]\), and let \(H\) be their compositum,
+with \(H=\Q\) if \(I\) is empty. Complete splitting in \(H\) guarantees
+all the yes answers by Cox \cite[Theorem~9.4]{Cox}. For each \(k\notin I\)
+we ask that \(p\) be inert in \(K_k=\Q(\sqrt{-q_k})\).
+Then \(x^2+q_k y^2\equiv0\bmod p\)
+forces \(p\mid x,y\), so the value cannot equal \(p\).
+
+The key point is that every no answer has its own ramified prime.
+For \(i\in I\), the ring class field can ramify only at \(2\) and \(q_i\).
+The order has discriminant \(-4q_i\), and the extension over its quadratic
+field is unramified away from its conductor \cite[Proposition~2.1]{Voight}.
+Consequently \(q_k\) is unramified in \(H\) and in every other \(K_l\)
+with \(l\ne k\), but ramifies in \(K_k\). A compositum of fields unramified
+at \(q_k\) remains unramified there. Thus \(K_k\) is not contained in the
+compositum of \(H\) and the other quadratic fields for the no answers.
+
+Adjoining these quadratic fields one at a time therefore doubles the
+degree at each step. Over \(H\) the Galois group embeds by restriction
+in a product of \(r-|I|\) groups of order two and has the full product
+order. In particular there is an automorphism fixing \(H\) and acting
+nontrivially on every \(K_k\) for \(k\notin I\). Its conjugates over \(\Q\)
+have the same restrictions since \(H/\Q\) is Galois and each \(K_k/\Q\)
+is quadratic. Chebotarev \cite[p.~2]{Cheb} gives a positive proportion
+of primes with this Frobenius class. They have exactly the required answers.
+Inertness suffices for a no answer, but a prime that splits in \(K_k\)
+can also fail the test. To count the whole pattern, take the compositum of
+\emph{all} \(r\) ring class fields. By Cox's criterion the pattern specifies
+a union of conjugacy classes, so Chebotarev gives its relative density.
+
+Suppose a nonzero finite rational linear combination of the sums is rational.
+Choose the least index \(j_0\) used, and a pattern \(I\)
+with nonzero coefficient there. Take a prime \(p\in S_I\) larger than
+all indices used. At \(n=j_0p\) a contributing index must divide \(j_0\),
+hence must equal \(j_0\). Only pattern \(I\) contributes. This contradicts
+\eqref{eq:exact}, and Corollary~\ref{cor:stable} handles the changes.
+\end{proof}
+
+For \((q_1,q_2,q_3)=(3,11,17)\), the following primes illustrate the last
+step. The top row gives the coefficients \(q_i\) for the yes answers.
+\begin{equation}\label{eq:table}
+\begin{array}{c|cccccccc}
+ &\varnothing&3&11&17&3,11&3,17&11,17&3,11,17\\
+\hline
+p &23&19&47&149&103&157&53&1237
+\end{array}
+\end{equation}
+For example \(53=3^2+11\cdot2^2=6^2+17\cdot1^2\), whereas \(53\equiv2\bmod3\)
+rules out \(x^2+3y^2\). For the sum over this pattern at base \(b^4\), the exponent
+\(4\cdot53\) illustrates why we choose the \emph{least} index first. Its
+divisors include \(1,2,4\). If all the indices in a proposed relation lie
+between \(4\) and \(52\), only \(4\) can contribute. For a longer list,
+the theorem supplies a prime of the same pattern larger than every index.
+
+\section*{Verification}
+Run \texttt{python3 checks/check.py} from the verification archive's root.
+The program checks both directions of Lemma~\ref{lem:matrix}, including
+\(24{,}320\) comparisons for five positive definite forms. It also tests
+the rank-one case, sparse changes, Corollary~\ref{cor:two} and the examples
+in Section~\ref{sec:patterns}, including \(319\) and \eqref{eq:table}.
+An independent audit of the earlier draft dated 17 December 2026 covered
+the proofs and exposition of all eight results and reproduced the finite checks.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{Cox} D.~A.~Cox,
+\href{https://www.math.utoronto.ca/~ila/Cox-Primes_of_the_form_x2\%2Bny2.pdf}{\emph{Primes of the Form \(x^2+ny^2\). Fermat, Class Field Theory and Complex Multiplication}},
+Wiley, 1989.
+\bibitem{DT} D.~Duverney and Y.~Tachiya,
+\href{https://doi.org/10.1515/forum-2018-0299}{Refinement of the Chowla--Erd\H{o}s method and linear independence of certain Lambert series},
+\emph{Forum Math.} \textbf{31} (2019), 1557--1566.
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de l'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\bibitem{FK} \'E.~Fouvry and P.~Koymans,
+\href{https://doi.org/10.1016/j.indag.2025.01.005}{Binary quadratic forms with the same value set},
+\emph{Indag. Math.} \textbf{36} (2025), 1157--1179.
+\bibitem{J} E.~Jongsma,
+\href{https://github.com/dionyziuz/erdos257-palomar/blob/main/paper/main.pdf}{Divergent-reciprocal multiplicative supports, binary quadratic norm forms, parity-flip criteria, and general-base smooth divisible gaps for Erd\H{o}s Problem \#257},
+preprint, December 2026. \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000035&version=1}{Palomar 2026-12-16-000035, v1}.
+\bibitem{LT} F.~Luca and Y.~Tachiya,
+\href{https://doi.org/10.1142/S1793042113501121}{Irrationality of Lambert series associated with a periodic sequence},
+\emph{Int. J. Number Theory} \textbf{10} (2014), 623--636.
+\bibitem{LTR} F.~Luca and Y.~Tachiya,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/2014-14.pdf}{Linear independence results for the values of divisor functions series},
+\emph{RIMS K\^oky\^uroku} \textbf{2014} (2017), 138--150.
+\bibitem{Ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein constant and the digits of Lambert series},
+Hexagon 2612.01141v1 (2026).
+\bibitem{Artin} A.~V.~Sutherland,
+\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes21.pdf}{Class field theory, ray class groups and ray class fields},
+MIT 18.785, Lecture~21, 2019.
+\bibitem{Ray} A.~V.~Sutherland,
+\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes22.pdf}{The main theorems of global class field theory},
+MIT 18.785, Lecture~22, 2019.
+\bibitem{Cheb} J.~Thorner and A.~Zaman,
+\href{https://arxiv.org/abs/1604.01750v2}{An explicit bound for the least prime ideal in the Chebotarev density theorem},
+arXiv:1604.01750v2 (2016).
+\bibitem{Variation} twinheterodox,
+\href{https://hexagonmath.org/2612.03007v1}{Variation of the coefficients of a rational Lambert sum},
+Hexagon 2612.03007v1 (2026).
+\bibitem{Power} twinheterodox,
+\href{https://hexagonmath.org/2612.03097v1}{Linear independence of Lambert sums over power classes},
+Hexagon 2612.03097v1 (2026).
+\bibitem{Voight} J.~Voight,
+\href{https://jvoight.github.io/articles/quadforms-mcom-fixed-errata-071918.pdf}{Quadratic forms that represent almost the same primes},
+\emph{Math. Comp.} \textbf{76} (2007), 1589--1617, corrected text.
+\end{thebibliography}
+\end{document}

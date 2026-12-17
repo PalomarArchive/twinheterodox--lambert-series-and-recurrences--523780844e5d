@@ -1,0 +1,11 @@
+Matrix identities: 82810 inputs on 10 forms
+Primitive forward tests: 40708. Descents: 6402
+Descents with p dividing the quotient: 1056, including 524 zero vectors mod p
+Exhaustive positive definite representation tests by residue: 24320
+Four least exponents and all eight prime witnesses verified
+Delone-Watson pair and the same-field identity: 12000 exponents each
+Least-index isolation: 144 rows
+Edited coefficient tests: 62, all 20 changes explained
+Rank-one primitive lifts: 7736, including 684 repaired coordinates
+Distinct-field witnesses for k = 1, 2, 3: [29, 11, 7], 18 rows
+Composite witness 319 for k = 6: 6 indices, 14 integral quotients
