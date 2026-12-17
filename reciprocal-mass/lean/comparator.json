@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ReciprocalMassChallenge",
+  "solution_module": "ReciprocalMassSolution",
+  "theorem_names": [
+    "ReciprocalMass.fresh",
+    "ReciprocalMass.blocks"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

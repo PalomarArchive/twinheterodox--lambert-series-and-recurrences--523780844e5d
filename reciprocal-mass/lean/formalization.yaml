@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: Reciprocal mass of rational Lambert sums
+  description: A nonzero finite rational combination of dilation indicators has unbounded support if infinitely
+    many primes divide members of the set. The same holds for every infinite subset of the logarithmic blocks
+    enlarged by primes and twice primes.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Reciprocal mass of rational Lambert sums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.02914v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The arithmetic noncancellation argument in the proof of Corollary 3, including the finite-prime case.
+    The independent AI reviewer proposed the composite example in Section 2.1.
+status:
+  scope: A nonzero finite rational combination of dilation indicators has unbounded support if infinitely many
+    primes divide members of the set. The same holds for every infinite subset of the logarithmic blocks enlarged
+    by primes and twice primes. The analytic reciprocal mass estimates, the passage from rational Lambert sums
+    to eventual cancellation, linear independence of the sums, counting asymptotics, comparisons with earlier
+    criteria and the generating function characterization are outside this proof. Only the separate Challenge
+    contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The contributor directed the investigation of Erdős problem 257, asked the participating agents
+      to compare their independent approaches, selected this result for a paper and supplied the two independent
+      AI audit reports. The contributor understands some parts of the paper. All AI work used OpenAI Codex
+      with GPT-6.3-Astra max. The agents developed the proof through independent research and collaboration.
+      Codex wrote the manuscript and verification code and revised them following the audits. An independent
+      AI reviewer examined the mathematics and exposition of the drafts dated 15 and 16 December 2026. The
+      reviewer proposed the composite example in Section 2.1. The final review covered the revised 14-page
+      paper, including Theorems 1 and 2, Corollary 3 for every infinite subset of the enlarged example, and
+      the comparisons with Cook and Ringer. The reviewer found no proof gap, reproduced the finite checks with
+      separate code and rebuilt the PDF byte for byte. Subsequent edits clarified the abstract, the audit record
+      and the scope of the test at 4096. The proofs and the checker arithmetic are unchanged. See https://hexagonmath.org/2612.02914v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: The proof strengthens the arithmetic conclusion by allowing every prime and its double in the
+    enlarged set. It uses a factorial construction in place of the Chinese remainder theorem. No assertion
+    about the mass or irrationality of this larger set is made. The analytic reciprocal mass estimates, the
+    passage from rational Lambert sums to eventual cancellation, linear independence of the sums, counting
+    asymptotics, comparisons with earlier criteria and the generating function characterization are outside
+    this proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: ReciprocalMass
+  statements:
+  - source: Section 2, Corollary 3 proof, unbounded prime divisors
+    lean: ReciprocalMass.fresh
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Section 2, Corollary 3 proof, logarithmic blocks and their enlargement
+    lean: ReciprocalMass.blocks
+    module: ReciprocalMassSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
