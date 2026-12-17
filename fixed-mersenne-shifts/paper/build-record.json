@@ -3,7 +3,7 @@
   "entry_point": "paper/fixed-mersenne-shifts.tex",
   "build": "python3 tools/build_paper.py",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
-  "pages": 16,
+  "pages": 17,
   "author": "twinheterodox",
   "clean_builds_byte_identical": true,
   "clean_archive_reproduced": true,
@@ -12,8 +12,9 @@
     "check.py"
   ],
   "sha256": {
-    "paper/fixed-mersenne-shifts.tex": "95ac7ea40612ea261e72300136f8274591a81fbb24a8b08fa6a6311a3ca99655",
-    "output/pdf/fixed-mersenne-shifts.pdf": "d87b15345c0ca894a69561ffd0abf0d3e3f6cdd4e5f3dd44770412d0c54378d2",
+    "paper/fixed-mersenne-shifts.tex": "795e2d6e887032d7bd12c74010c53373c85089d6e8d0edf37b50c143b370891c",
+    "output/pdf/fixed-mersenne-shifts.pdf": "91281ed826bcfc78a8361018dc7c833a218edef8fa3ed63e63ee76653959abdb",
     "output/pdf/fixed-mersenne-shifts-checks.zip": "6ccda9d79611af127969338e27eae5d6e930d21befc857aec87d81d5b6960a0e"
-  }
+  },
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/d1169b09432f8036deacfdedb37ae6ca0dfbc92b/fixed-mersenne-shifts/lean/README.md"
 }
