@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-16",
+  "entry_point": "paper/mersenne-subsums.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 18,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/mersenne-subsums.tex": "4c2865b47baf5654f10654eb4be17dba61ff91c9fe4e0a14fccabc12ed758df6",
+    "output/pdf/mersenne-subsums.pdf": "9ed1b5a52502827c58a530778bbad5c12448e625afd4d6c8b38f61e4383dc368",
+    "output/pdf/mersenne-subsums-checks.zip": "20c69894d41c4b8d5d0d61ee3039489b48fb9df35aaed4f8390d5ec442c14736"
+  }
+}

@@ -1,0 +1,11 @@
+Opening identities, beta bound and three trials at n = 8 passed.
+Prescribed second failures: 1150 trials and 345 word comparisons.
+Fixed inputs at N = 30000: 3603 trials, one failure per row at 60001.
+Signed divisor readings: 46875 identities and 26244 carry paths.
+Ten-prime residues, quotients, arc and three orders passed.
+Marked primes: 109313 109321 109331 109357 109363 107581 107599 107603 107609 107621
+Bonferroni bounds: 1000 cases. Sieve exponents and weighted tail passed.
+Four-digit comparisons: 8160 blocks, 510 matches for shifts 1 to 8.
+Signed target 1: one possible prefix among 6561 words of length eight.
+Nested interval lengths: 712. Signed block changes: 2025.
+All finite checks passed.
