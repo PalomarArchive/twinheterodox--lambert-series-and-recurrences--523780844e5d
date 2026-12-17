@@ -5,6 +5,12 @@ Prepared with Codex
 
 [Read the paper](output/pdf/reciprocal-mass.pdf) · [LaTeX source](paper/reciprocal-mass.tex) · [Verification archive](output/pdf/reciprocal-mass-checks.zip) · [Exact checks](checks/README.md) · [Sources](sources/README.md) · [Review scope](review/README.md)
 
+## Lean
+
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5038cf703c65447c3f91927340098be83f0cd850/reciprocal-mass/lean/README.md) · [Current project](lean/README.md)
+
+A nonzero finite rational combination of dilation indicators has unbounded support if infinitely many primes divide members of the set. The same holds for every infinite subset of the logarithmic blocks enlarged by primes and twice primes. The analytic reciprocal mass estimates, the passage from rational Lambert sums to eventual cancellation, linear independence of the sums, counting asymptotics, comparisons with earlier criteria and the generating function characterization are outside this proof.
+
 [Erdős problem 257](https://www.erdosproblems.com/257) asks whether every infinite selection of the terms $1/(2^d-1)$ has irrational sum. How many exponents would a counterexample need?
 
 **Even a divergent sum of reciprocals can grow too slowly.** For example, put
