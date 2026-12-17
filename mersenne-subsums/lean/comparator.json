@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RareRepeatsChallenge",
+  "solution_module": "RareRepeatsSolution",
+  "theorem_names": [
+    "RareRepeats.hole",
+    "RareRepeats.local_bound",
+    "RareRepeats.total_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

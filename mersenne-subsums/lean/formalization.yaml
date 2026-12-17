@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: Sparse binary digits and rare repetitions in Mersenne subsums
+  description: Represent each sufficiently small positive dyadic rational as a sum of terms 1/(2ⁿ − 1), using
+    each term at most twice. Suppose that beyond a fixed cutoff the repeats must lie in one common list E and
+    consecutive repeats must satisfy i′ > i^(1+η) for some fixed η > 0. Even allowing finite sums, E must offer
+    at least (η/2)(log₂ X)² − (3 + 3η/2) log₂ X positions through X for all sufficiently large X.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A63
+  - 11J72
+sources:
+- title: Sparse binary digits and rare repetitions in Mersenne subsums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.03199v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Both lower bounds of Theorem 4 and the interval estimate of Lemma 11, including its constant.
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  type: paper
+  relationship: background
+  note: Page 251 compares a term with the tail of a series. The proof derives the required gap bound directly.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  id: https://arxiv.org/abs/2406.17593v4
+  type: paper
+  relationship: background
+  note: Remark 4.1 discusses separation of ordinary subsums. The Lean proof compares finite prefixes.
+- title: Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems
+  authors:
+  - W. Cook
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+  type: paper
+  relationship: background
+  note: Theorems 1.8 and 1.11 discuss the ordinary subsum set and the greedy test. Neither theorem is assumed.
+status:
+  scope: Represent each sufficiently small positive dyadic rational as a sum of terms 1/(2ⁿ − 1), using each
+    term at most twice. Suppose that beyond a fixed cutoff the repeats must lie in one common list E and consecutive
+    repeats must satisfy i′ > i^(1+η) for some fixed η > 0. Even allowing finite sums, E must offer at least
+    (η/2)(log₂ X)² − (3 + 3η/2) log₂ X positions through X for all sufficiently large X. The constructions
+    of sparse binary expansions, representations with repeats and signed differences, the sieve, the reciprocal
+    mass estimate, the Liouville results and the remaining examples and corollaries are outside this proof.
+    Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The contributor directed an investigation of Erdős problem 257, asked for independent approaches
+      followed by collaboration, selected these results for a paper and provided two AI audit reports. The
+      contributor understands some parts of the paper. All AI work used OpenAI Codex with GPT-6.3-Astra max.
+      The agents developed and compared proofs, wrote the paper and the verification program, and revised the
+      text in response to the reviews. On 16 December 2026 independent AI reviews checked the mathematics and
+      exposition of the 16-page and 18-page drafts. Both found no proof gap and independently reproduced the
+      finite calculations. The first review proposed the fixed shift argument. The second checked the strengthened
+      Proposition 2 for every fixed positive logarithmic saving, including the two prime cutoffs and the conditional
+      divisibility estimates. It reproduced the PDF and verification ZIP byte for byte. The subsequent edits
+      clarify the summands in the abstract, the source of three equation numbers in Section 7.3 and an endpoint
+      convention in the verification guide, and update the review record. The proofs and verification code
+      are unchanged. See https://hexagonmath.org/2612.03199v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: The proof uses only the hypotheses in Theorem 4. Two Boolean sequences select the first and
+    second copies of each term, with second copies allowed only at selected positions. Both finite and infinite
+    selections are permitted. Requiring the spacing inequality for every later repeat is equivalent to requiring
+    it for the next one, which is the least later repeat. The cutoff is common to all targets. The local bound
+    expresses the vanishing loss using arbitrary positive δ. The constructions of sparse binary expansions,
+    representations with repeats and signed differences, the sieve, the reciprocal mass estimate, the Liouville
+    results and the remaining examples and corollaries are outside this proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: RareRepeats
+  statements:
+  - source: Lemma 11
+    lean: RareRepeats.hole
+    module: RareRepeatsSolution
+    status: proved
+  - source: Theorem 4, first inequality
+    lean: RareRepeats.local_bound
+    module: RareRepeatsSolution
+    status: proved
+  - source: Theorem 4, second inequality
+    lean: RareRepeats.total_bound
+    module: RareRepeatsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
