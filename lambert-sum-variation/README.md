@@ -5,6 +5,12 @@ Prepared with Codex
 
 [Read the paper](output/pdf/lambert-sum-variation.pdf) · [LaTeX source](paper/lambert-sum-variation.tex) · [Verification archive](output/pdf/lambert-sum-variation-checks.zip) · [Exact checks](checks/README.md) · [Sources](sources/README.md) · [Review scope](review/README.md)
 
+## Lean
+
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/be8381cabd7c6740a0120322773d89e00a7f39a6/lambert-sum-variation/lean/README.md) · [Current project](lean/README.md)
+
+For a Boolean polynomial in squarefree form with integer weight not divisible by 2^j, some nonempty family of its monomials has size plus the number of uncovered coordinates at most j. On at least jk coordinates this forces a face of dimension exactly k with odd weight, for every positive k. The Lambert series estimates, production of the divisor arrays, quantitative prime and shift results, coloring, examples and applications are outside this proof.
+
 [Erdős problem 257](https://www.erdosproblems.com/257) asks whether every infinite selection of the terms $1/(2^n-1)$ has irrational sum. What would the decisions to keep or drop terms have to look like in a counterexample?
 
 ## Taking half the terms
