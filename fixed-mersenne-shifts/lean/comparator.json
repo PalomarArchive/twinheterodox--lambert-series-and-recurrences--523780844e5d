@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FixedShiftsChallenge",
+  "solution_module": "FixedShiftsSolution",
+  "theorem_names": [
+    "FixedShifts.gap",
+    "FixedShifts.unique",
+    "FixedShifts.delay"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

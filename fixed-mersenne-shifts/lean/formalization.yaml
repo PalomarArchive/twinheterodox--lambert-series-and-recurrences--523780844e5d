@@ -1,0 +1,108 @@
+version: v0.4
+project:
+  name: Rational subsums with fixed sparse Mersenne shifts
+  description: For any fixed choice of shifts 1 or 2 from exponent 3 on, every term exceeds the entire following
+    tail. Every subsum has a unique selection. In every open interval and for every N, some rational misses
+    the subsum set at all halving indices from 0 through N.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11D68
+  - 11J72
+  - 11A63
+sources:
+- title: Rational subsums with fixed sparse Mersenne shifts
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.02532v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Section 1, Where the binary analogy breaks down. The strict gap, uniqueness and unbounded delay are
+    proved directly.
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  type: paper
+  relationship: background
+  note: The closed nowhere dense conclusion in Section 1 is related to the interval criterion on page 251.
+    The proof uses compactness and connected intervals directly.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  id: https://arxiv.org/abs/2406.17593v4
+  type: paper
+  relationship: background
+  note: Remark 4.1 gives the ordinary gap comparison. Here the geometric bound is proved for both shifts.
+status:
+  scope: For any fixed choice of shifts 1 or 2 from exponent 3 on, every term exceeds the entire following
+    tail. Every subsum has a unique selection. In every open interval and for every N, some rational misses
+    the subsum set at all halving indices from 0 through N. The sparse construction for rational targets, the
+    almost-everywhere result, the greedy survival bound, disagreement and restoration are outside this proof.
+    Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The contributor directed the investigation of Erdős problem 257, asked for the order of quantifiers
+      and the comparison with binary expansions to be made explicit, guided the exposition and supplied the
+      independent AI audit. The contributor understands some parts of the paper. All AI work used OpenAI Codex
+      with GPT-6.3-Astra max. Collaborating Codex agents developed the arguments. Codex wrote the manuscript
+      and verification program and revised them after the audit. An independent AI reviewer checked the proofs
+      of both main theorems and Lemmas 3–7, the exposition and the finite examples in the 15-page draft dated
+      15 December 2026. The reviewer found no mathematical gap and supplied arguments about disagreements between
+      selections and restoration of denominators. The 16-page revision combines these arguments in Lemma 8
+      and Corollaries 9 and 10. The revised arguments were checked locally. The independent audit preceded
+      this revision. See https://hexagonmath.org/2612.02532v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: The delay result includes index zero and all real open intervals. The proof avoids one closed
+    set at a time. It does not infer that any rational is missed at all indices. The sparse construction for
+    rational targets, the almost-everywhere result, the greedy survival bound, disagreement and restoration
+    are outside this proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: FixedShifts
+  statements:
+  - source: Section 1, gap inequality for every allowed list
+    lean: FixedShifts.gap
+    module: FixedShiftsSolution
+    status: proved
+  - source: Section 1, uniqueness
+    lean: FixedShifts.unique
+    module: FixedShiftsSolution
+    status: proved
+  - source: Section 1, unbounded delay in every interval
+    lean: FixedShifts.delay
+    module: FixedShiftsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.

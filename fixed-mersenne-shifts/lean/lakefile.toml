@@ -1,0 +1,24 @@
+name = "fixed-mersenne-shifts"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["FixedShifts"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "FixedShifts"
+
+[[lean_lib]]
+name = "FixedShiftsSolution"
+
+[[lean_lib]]
+name = "FixedShiftsChallenge"
