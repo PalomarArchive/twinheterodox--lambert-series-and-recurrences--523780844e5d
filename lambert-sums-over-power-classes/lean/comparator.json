@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PowerClassesChallenge",
+  "solution_module": "PowerClassesSolution",
+  "theorem_names": [
+    "PowerClasses.odd_free",
+    "PowerClasses.relation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: Linear independence of Lambert sums over power classes
+  description: The two sufficient conditions in Corollary 6 each give a rational relation. If every selected
+    exponent is even, the two signs give equal sums. If the nonzero level polynomials coincide and divide 1
+    − z^r, the quotient supplies explicit coefficients at powers of the positive base. The coefficient at the
+    negative base is one.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Linear independence of Lambert sums over power classes
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.03097v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Both sufficient conditions in Corollary 6, with explicit identities between the Lambert sums.
+status:
+  scope: The two sufficient conditions in Corollary 6 each give a rational relation. If every selected exponent
+    is even, the two signs give equal sums. If the nonzero level polynomials coincide and divide 1 − z^r, the
+    quotient supplies explicit coefficients at powers of the positive base. The coefficient at the negative
+    base is one. Necessity, the independence and quantitative variation theorems, sparse edits, deletion criteria
+    and separate examples remain outside this proof. Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The contributor directed the investigation of Erdős problem 257, requested independent approaches
+      followed by collaboration, selected this result for a paper and provided two independent AI review reports.
+      The contributor understands some parts of the paper. All AI work used OpenAI Codex with GPT-6.3-Astra
+      max. The agents developed and compared proofs. Codex wrote the paper and verification program and incorporated
+      the review findings. Two independent AI reviews on 16 December 2026 examined the mathematics and exposition
+      of the 22- and 24-page drafts. Neither found a proof gap. The second review covered Theorems 1–3, Corollaries
+      4–7 and Lemmas 8–13. It reproduced the eleven finite checks independently and rebuilt the PDF and verification
+      ZIP byte for byte. The final text adds the second reviewer’s example of deleting powers of three and
+      clarifies the proof of Corollary 7 and two conventions. These edits received local checks, including
+      a separate coefficient check through degree 65,536 for the added example. The theorem statements and
+      verification archive are unchanged. See https://hexagonmath.org/2612.03097v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: For whole r-th power classes, membership is unchanged on multiplication by 2^r. Pattern uses
+    just this periodicity and records the support S of P. Its constant coefficient is one because P is nonzero
+    with zero-one coefficients and divides a polynomial with constant term one. Thus each odd t has either
+    all levels absent or precisely S selected according as t is absent or present. The proof works for any
+    set with this pattern. The finite sum uses the coefficients of Q directly, so no choice of a nontrivial
+    relation is left implicit. Necessity, the independence and quantitative variation theorems, sparse edits,
+    deletion criteria and separate examples remain outside this proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: PowerClasses
+  statements:
+  - source: Corollary 6, case (i), sufficiency
+    lean: PowerClasses.odd_free
+    module: PowerClassesSolution
+    status: proved
+  - source: Corollary 6, case (ii), sufficiency
+    lean: PowerClasses.relation
+    module: PowerClassesSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
