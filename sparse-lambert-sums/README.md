@@ -15,9 +15,15 @@ Run `make -B` to rebuild the six-page PDF with pdfLaTeX. Run `make check` with P
 
 ## Lean formalization
 
-[Hexagon 2611.01392v1](https://hexagonmath.org/2611.01392v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5fee0df03c2a46fbe759681c16775bdda3b6707e/sparse-lambert-sums/lean/README.md)
+[Hexagon 2611.01392v1](https://hexagonmath.org/2611.01392v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/README.md)
 
 Lean proves the finite-support criterion, the symmetric-difference criterion, the result on rational linear combinations and both denominator variants. The proof uses finite progression samples to isolate one coefficient.
+
+### When the grid is discrete
+
+In [`SparseLambert.detection`](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/SparseLambert/Detection.lean#L23), [`Grid Q x`](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/SparseLambert/Definitions.lean#L28) means that $Qx$ is an integer. For $Q>0$ this describes the discrete grid $Q^{-1}\mathbb{Z}$. At $Q=0$ every real number satisfies the condition, since $0x=0$. Taking $D$ equal to the target term then gives zero approximation error automatically.
+
+The proof of [`vanish`](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/SparseLambert/Obstruction.lean#L36) requires $Q>0$ to bound the magnitude of a nonzero grid point below by $1/Q$. The [rationality criterion](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/SparseLambert/Rational.lean#L31) supplies this hypothesis using the positive denominator of the rational sum.
 
 ## License
 
