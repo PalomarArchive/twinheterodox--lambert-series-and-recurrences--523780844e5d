@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FormPrimesChallenge",
+  "solution_module": "FormPrimesSolution",
+  "theorem_names": [
+    "FormPrimes.prime_invariance"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

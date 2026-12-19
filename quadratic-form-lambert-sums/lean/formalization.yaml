@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: Rational relations among Lambert sums over quadratic forms
+  description: Lemma 3 is proved as stated. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv²
+    be a prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence
+    includes primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11E16
+  - 11E25
+sources:
+- title: Rational relations among Lambert sums over quadratic forms
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.03556v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Lemma 3 in full, including the joint residue and primitive test.
+- title: 'Divergent-reciprocal multiplicative supports, binary quadratic norm forms, parity-flip criteria,
+    and general-base smooth divisible gaps for Erdős Problem #257'
+  authors:
+  - E. Jongsma
+  id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000035&version=1
+  type: paper
+  relationship: background
+  note: Lemma 3.1 treats the diagonal case. The Lean proof establishes the general result directly.
+status:
+  scope: Lemma 3 is proved as stated. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv² be a
+    prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence includes
+    primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes. The
+    existence and density of common primes, rationality of Lambert sums, sparse changes, independence results
+    and pattern counts are outside this formalization. Only the separate Challenge contains statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: This work was carried out overwhelmingly by AI agents using OpenAI Codex with GPT-6.3-Astra
+      max, under the direction of the author. This includes the mathematical research, development of proofs,
+      computational verification and preparation of the manuscript. See https://hexagonmath.org/2612.03556v1#files
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
+      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
+    Lean formalization.
+fidelity:
+  divergences: Modulus one gives unrestricted residues. A Boolean flag selects primitive pairs, defined by
+    the absence of a common nonunit divisor. Nondivisibility by p forces Δ ≠ 0. The integer formulation also
+    covers nonpositive n. The four product identities replace the argument with a line over the residue field.
+    No additional hypotheses are used. The existence and density of common primes, rationality of Lambert sums,
+    sparse changes, independence results and pattern counts are outside this formalization.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
+    library.
+alignment:
+  namespace: FormPrimes
+  statements:
+  - source: Lemma 3, Section 2
+    lean: FormPrimes.prime_invariance
+    module: FormPrimesSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
