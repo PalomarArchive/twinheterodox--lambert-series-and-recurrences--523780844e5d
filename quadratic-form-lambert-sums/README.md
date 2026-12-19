@@ -27,6 +27,12 @@ Write $L_b(S)=\sum_{n\in S}1/(b^n-1)$, where $b\ge2$ is an integer. We count eac
 
 The first step is to find many primes preserving every answer. The second uses [our earlier estimate for signed coefficients](https://hexagonmath.org/2612.03097v1). The result concerns a family of selections in [Erdős Problem 257](https://www.erdosproblems.com/257). The arbitrary infinite set remains outside the argument.
 
+## Lean
+
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/462f032769a1f0dc8281c55f6308887db6378955/quadratic-form-lambert-sums/lean/README.md) · [Current project](lean/README.md)
+
+Lemma 3 is proved as stated. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv² be a prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence includes primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes. The existence and density of common primes, rationality of Lambert sums, sparse changes, independence results and pattern counts are outside this formalization.
+
 ## Reproduce
 
 From this directory, run

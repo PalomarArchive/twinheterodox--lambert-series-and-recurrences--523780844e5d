@@ -4,7 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
-- [Rational relations among Lambert sums over quadratic forms](quadratic-form-lambert-sums/output/pdf/quadratic-form-lambert-sums.pdf) · [Source and checks](quadratic-form-lambert-sums/README.md)
+- [Rational relations among Lambert sums over quadratic forms](quadratic-form-lambert-sums/output/pdf/quadratic-form-lambert-sums.pdf) · [Source and checks](quadratic-form-lambert-sums/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/462f032769a1f0dc8281c55f6308887db6378955/quadratic-form-lambert-sums/lean/README.md)
 - [Sparse binary digits and rare repetitions in Mersenne subsums](mersenne-subsums/output/pdf/mersenne-subsums.pdf) · [Source and checks](mersenne-subsums/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c2a8cc4ea653203724f292b4105fd09af83a7559/mersenne-subsums/lean/README.md)
 - [Linear independence of Lambert sums over power classes](lambert-sums-over-power-classes/output/pdf/lambert-sums-over-power-classes.pdf) · [Source and checks](lambert-sums-over-power-classes/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/22b0a0035954e473ee26e74afac42827c4ba9fe9/lambert-sums-over-power-classes/lean/README.md)
 - [Variation of the coefficients of a rational Lambert sum](lambert-sum-variation/output/pdf/lambert-sum-variation.pdf) · [Source and checks](lambert-sum-variation/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/be8381cabd7c6740a0120322773d89e00a7f39a6/lambert-sum-variation/lean/README.md)
