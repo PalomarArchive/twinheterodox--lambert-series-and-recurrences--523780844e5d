@@ -4,7 +4,12 @@
   "theorem_names": [
     "FixedShifts.gap",
     "FixedShifts.unique",
-    "FixedShifts.delay"
+    "FixedShifts.delay",
+    "FixedShifts.almost_every",
+    "FixedShifts.restore",
+    "FixedShifts.all_rationals",
+    "FixedShifts.finite_list",
+    "FixedShifts.ordinary_horizon"
   ],
   "definition_names": [],
   "permitted_axioms": [
