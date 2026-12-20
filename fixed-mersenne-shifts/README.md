@@ -7,9 +7,9 @@ Prepared with Codex
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/d1169b09432f8036deacfdedb37ae6ca0dfbc92b/fixed-mersenne-shifts/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/22fbfbf133fcac6521ddde7a02a71f009a8c8c0b/fixed-mersenne-shifts/lean/README.md) · [Current project](lean/README.md)
 
-For any fixed choice of shifts 1 or 2 from exponent 3 on, every term exceeds the entire following tail. Every subsum has a unique selection. In every open interval and for every N, some rational misses the subsum set at all halving indices from 0 through N. The sparse construction for rational targets, the almost-everywhere result, the greedy survival bound, disagreement and restoration are outside this proof.
+Lean proves uniqueness, unbounded delay, the almost-everywhere assertion and the restoration criterion. For the two sparse constructions and the polynomial greedy bound, the only extra hypothesis is Erdős’s theorem that the full ordinary Lambert sum is irrational. The [guide](lean/README.md) gives the exact eight statements and explains which parts of the paper remain outside Lean.
 
 Choose which denominators $2^d-1$ to decrease by one. Hand the resulting list to someone else, who names a positive rational $x$. Can the list be chosen so that, after enough halvings, their number is a sum of infinitely many distinct reciprocals on it?
 
