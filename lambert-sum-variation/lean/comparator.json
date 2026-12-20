@@ -3,7 +3,9 @@
   "solution_module": "LambertVariationSolution",
   "theorem_names": [
     "LambertVariation.covering",
-    "LambertVariation.odd_face"
+    "LambertVariation.odd_face",
+    "LambertVariation.variation",
+    "LambertVariation.prime_coloring"
   ],
   "definition_names": [],
   "permitted_axioms": [
