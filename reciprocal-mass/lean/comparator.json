@@ -3,7 +3,15 @@
   "solution_module": "ReciprocalMassSolution",
   "theorem_names": [
     "ReciprocalMass.fresh",
-    "ReciprocalMass.blocks"
+    "ReciprocalMass.blocks",
+    "ReciprocalMass.lower",
+    "ReciprocalMass.restricted_mass",
+    "ReciprocalMass.dilation",
+    "ReciprocalMass.fresh_independent",
+    "ReciprocalMass.composite",
+    "ReciprocalMass.block_count",
+    "ReciprocalMass.block_mass",
+    "ReciprocalMass.block_independent"
   ],
   "definition_names": [],
   "permitted_axioms": [

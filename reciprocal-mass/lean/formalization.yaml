@@ -1,9 +1,10 @@
 version: v0.4
 project:
   name: Reciprocal mass of rational Lambert sums
-  description: A nonzero finite rational combination of dilation indicators has unbounded support if infinitely
-    many primes divide members of the set. The same holds for every infinite subset of the logarithmic blocks
-    enlarged by primes and twice primes.
+  description: Lean proves the reciprocal mass bound, a localized bound for polynomial mass, the dilation
+    criterion at lower normalized mass zero, the fresh-prime consequence and the composite example including
+    counting, mass and independence for every infinite subset. The arithmetic noncancellation proof also
+    covers the enlarged blocks.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -24,15 +25,16 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: The arithmetic noncancellation argument in the proof of Corollary 3, including the finite-prime case.
-    The independent AI reviewer proposed the composite example in Section 2.1.
+  note: Theorem 1, the polynomial-mass consequence following Theorem 2, Section 2.1 and the indicated
+    cases of Corollary 3. The independent AI reviewer proposed the composite example in Section 2.1.
 status:
-  scope: A nonzero finite rational combination of dilation indicators has unbounded support if infinitely many
-    primes divide members of the set. The same holds for every infinite subset of the logarithmic blocks enlarged
-    by primes and twice primes. The analytic reciprocal mass estimates, the passage from rational Lambert sums
-    to eventual cancellation, linear independence of the sums, counting asymptotics, comparisons with earlier
-    criteria and the generating function characterization are outside this proof. Only the separate Challenge
-    contains statement placeholders.
+  scope: Lean proves the reciprocal mass bound, a localized bound for polynomial mass, the dilation criterion
+    at lower normalized mass zero, the fresh-prime consequence and the composite example including counting,
+    mass and independence for every infinite subset. The arithmetic noncancellation proof also covers
+    the enlarged blocks. The full variable-J assertion and specific cutoff formula of Theorem 2, the analytic
+    conclusions for blocks enlarged by primes and their doubles, the generating function characterization,
+    other examples and comparisons with earlier criteria are outside this selection. Only the independent
+    Challenge uses statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -45,37 +47,39 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.3-Astra max
-    tool_setup: The contributor directed the investigation of Erdős problem 257, asked the participating agents
-      to compare their independent approaches, selected this result for a paper and supplied the two independent
-      AI audit reports. The contributor understands some parts of the paper. All AI work used OpenAI Codex
-      with GPT-6.3-Astra max. The agents developed the proof through independent research and collaboration.
-      Codex wrote the manuscript and verification code and revised them following the audits. An independent
-      AI reviewer examined the mathematics and exposition of the drafts dated 15 and 16 December 2026. The
-      reviewer proposed the composite example in Section 2.1. The final review covered the revised 14-page
-      paper, including Theorems 1 and 2, Corollary 3 for every infinite subset of the enlarged example, and
-      the comparisons with Cook and Ringer. The reviewer found no proof gap, reproduced the finite checks with
-      separate code and rebuilt the PDF byte for byte. Subsequent edits clarified the abstract, the audit record
-      and the scope of the test at 4096. The proofs and the checker arithmetic are unchanged. See https://hexagonmath.org/2612.02914v1#files
+    tool_setup: The contributor directed the investigation of Erdős problem 257, asked the participating
+      agents to compare their independent approaches, selected this result for a paper and supplied the
+      two independent AI audit reports. The contributor understands some parts of the paper. All AI work
+      used OpenAI Codex with GPT-6.3-Astra max. The agents developed the proof through independent research
+      and collaboration. Codex wrote the manuscript and verification code and revised them following the
+      audits. An independent AI reviewer examined the mathematics and exposition of the drafts dated 15
+      and 16 December 2026. The reviewer proposed the composite example in Section 2.1. The final review
+      covered the revised 14-page paper, including Theorems 1 and 2, Corollary 3 for every infinite subset
+      of the enlarged example, and the comparisons with Cook and Ringer. The reviewer found no proof gap,
+      reproduced the finite checks with separate code and rebuilt the PDF byte for byte. Subsequent edits
+      clarified the abstract, the audit record and the scope of the test at 4096. The proofs and the checker
+      arithmetic are unchanged. See https://hexagonmath.org/2612.02914v1#files
   - method: agent
     models:
     - GPT-6
     framework: OpenAI Codex
-    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
-      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build,
+      target axiom audit, Comparator and independent replay with Lean, con-ron and nanoda. The guide credits
+      the progression-counting and series-expansion lemmas adapted from two earlier projects.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
 fidelity:
-  divergences: The proof strengthens the arithmetic conclusion by allowing every prime and its double in the
-    enlarged set. It uses a factorial construction in place of the Chinese remainder theorem. No assertion
-    about the mass or irrationality of this larger set is made. The analytic reciprocal mass estimates, the
-    passage from rational Lambert sums to eventual cancellation, linear independence of the sums, counting
-    asymptotics, comparisons with earlier criteria and the generating function characterization are outside
-    this proof.
+  divergences: The proof uses the cutoff (log x)² for the localized claim in the abstract. It proves the
+    required sieve and transfer estimates directly with Chebyshev bounds. The noncancellation proof for
+    bounded prime factors uses factorials to create gaps. The full variable-J assertion and specific cutoff
+    formula of Theorem 2, the analytic conclusions for blocks enlarged by primes and their doubles, the
+    generating function characterization, other examples and comparisons with earlier criteria are outside
+    this selection.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
-    library.
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the
+    proof library.
 alignment:
   namespace: ReciprocalMass
   statements:
@@ -85,6 +89,47 @@ alignment:
     status: proved
   - source: Section 2, Corollary 3 proof, logarithmic blocks and their enlargement
     lean: ReciprocalMass.blocks
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Theorem 1. For any integer base b ≥ 2 and bounded signed integer sequence of infinite support,
+      rationality of the Lambert sum forces support mass at least c T/log T for all sufficiently large
+      x, where T = log log x.
+    lean: ReciprocalMass.lower
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Polynomial-mass conclusion after Theorem 2. If the support mass is eventually at most T^k,
+      the same lower bound holds on exponents with a prime above (log x)² and small-prime part at most
+      C (log T)³, with multiplicity. The cutoff tends to infinity and eventually exceeds this bound for
+      every fixed C.
+    lean: ReciprocalMass.restricted_mass
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Corollary 3. When the lower limit of normalized support mass is zero, a finite rational combination
+      at positive powers of b is rational exactly when its grouped coefficients vanish eventually.
+    lean: ReciprocalMass.dilation
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Corollary 3. Under the same mass condition, unbounded prime divisors of the positive support
+      imply rational linear independence of the sums together with 1.
+    lean: ReciprocalMass.fresh_independent
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Section 2.1. Every member of the logarithmic blocks A₀ is composite.
+    lean: ReciprocalMass.composite
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Section 2.1. The count of members of A₀ through x is asymptotic to x/log x.
+    lean: ReciprocalMass.block_count
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Section 2.1. The reciprocal mass of A₀ differs from log log x by at most 10 for every sufficiently
+      large x.
+    lean: ReciprocalMass.block_mass
+    module: ReciprocalMassSolution
+    status: proved
+  - source: Section 2.1 and Corollary 3. For every infinite subset of A₀ the Lambert sums at all positive
+      powers of b, together with 1, are linearly independent over the rationals.
+    lean: ReciprocalMass.block_independent
     module: ReciprocalMassSolution
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib.
