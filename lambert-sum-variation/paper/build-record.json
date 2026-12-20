@@ -12,9 +12,9 @@
     "check.py"
   ],
   "sha256": {
-    "paper/lambert-sum-variation.tex": "c58760a61328216f7f6973eb22ecfadf96af697dd35be16eb0ede4e0c07f4607",
-    "output/pdf/lambert-sum-variation.pdf": "45d8d95fffa4b227b5eb69dacb919fcb26ec11b083676e6227229a2707f206dc",
+    "paper/lambert-sum-variation.tex": "39ffa372ca743ae506f01ef5319783558c0c9f599d82ce5835b9471bbeaa26b4",
+    "output/pdf/lambert-sum-variation.pdf": "91217da6aaefcaeeec3e7657f06dc0fef75c9ed9e903214804cb773df96007b2",
     "output/pdf/lambert-sum-variation-checks.zip": "0d1646291d5f813271ad0a83d4e1d3fbe2c6e69a68cf1eadf986ab1e7688a7f5"
   },
-  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/be8381cabd7c6740a0120322773d89e00a7f39a6/lambert-sum-variation/lean/README.md"
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/README.md"
 }
