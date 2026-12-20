@@ -7,9 +7,9 @@ Prepared with Codex
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5038cf703c65447c3f91927340098be83f0cd850/reciprocal-mass/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8b4f784a1eb93c2dd57edaf1a9309e0db9540f5d/reciprocal-mass/lean/README.md) · [Current project](lean/README.md)
 
-A nonzero finite rational combination of dilation indicators has unbounded support if infinitely many primes divide members of the set. The same holds for every infinite subset of the logarithmic blocks enlarged by primes and twice primes. The analytic reciprocal mass estimates, the passage from rational Lambert sums to eventual cancellation, linear independence of the sums, counting asymptotics, comparisons with earlier criteria and the generating function characterization are outside this proof.
+Lean proves the reciprocal mass bound, its localized form for polynomial mass with cutoff $(\log x)^2$, the dilation criterion for lower limit zero, and the counting, mass and independence results for the composite example. The [guide](lean/README.md) lists the ten statements and the limits of the formalization.
 
 [Erdős problem 257](https://www.erdosproblems.com/257) asks whether every infinite selection of the terms $1/(2^d-1)$ has irrational sum. How many exponents would a counterexample need?
 

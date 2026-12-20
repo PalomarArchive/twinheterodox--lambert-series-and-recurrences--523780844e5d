@@ -12,9 +12,9 @@
     "check.py"
   ],
   "sha256": {
-    "paper/reciprocal-mass.tex": "2fd6058492b88235fb433b375481ba9f34f2508e021692b2039128d664817008",
-    "output/pdf/reciprocal-mass.pdf": "a06ecf00fb1ff58eac56ddf42dfd1a077f09d71ce9828786a4dae291c915be99",
+    "paper/reciprocal-mass.tex": "80849a1ecdad5387806b741338e3d5b34afe9cc626badb53bddde8d42524ea65",
+    "output/pdf/reciprocal-mass.pdf": "be34de574ba6eec119d4bc76e2e62f5f03a208f2c71bcf39e9a31beb18d2dfbf",
     "output/pdf/reciprocal-mass-checks.zip": "0b6932d1010985d7534c85cc72c7c15cde1e5b8335c8269cfa5302e01117518c"
   },
-  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5038cf703c65447c3f91927340098be83f0cd850/reciprocal-mass/lean/README.md"
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8b4f784a1eb93c2dd57edaf1a9309e0db9540f5d/reciprocal-mass/lean/README.md"
 }
