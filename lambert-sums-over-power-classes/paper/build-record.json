@@ -12,9 +12,9 @@
     "check.py"
   ],
   "sha256": {
-    "paper/lambert-sums-over-power-classes.tex": "f839d2b5944a9c50605ee3d1ae0126e073948d8352ae117d7a2a10566c327f2f",
-    "output/pdf/lambert-sums-over-power-classes.pdf": "8f231aba8bc1b3dab7d58560083dbd3aa6ba7825acc62a0070419dd0eab4d6b7",
+    "paper/lambert-sums-over-power-classes.tex": "49c2bc9613910558b94bf95a57e4ba64e254f40131ce9ed5f83b24ec82775b92",
+    "output/pdf/lambert-sums-over-power-classes.pdf": "6105f94be37e57b4abc2aa2739f36c2d4f4935e7d60327bc5e892b33a583d2e0",
     "output/pdf/lambert-sums-over-power-classes-checks.zip": "8ea30437fe6f29ef9e1685f6577c5c4f11995d83a6a933a830a355989149e547"
   },
-  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/22b0a0035954e473ee26e74afac42827c4ba9fe9/lambert-sums-over-power-classes/lean/README.md"
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c3cce3de7ada839b8d48dcb43e2a7a24dfda5ab0/lambert-sums-over-power-classes/lean/README.md"
 }

@@ -7,9 +7,9 @@ Prepared with Codex
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/22b0a0035954e473ee26e74afac42827c4ba9fe9/lambert-sums-over-power-classes/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c3cce3de7ada839b8d48dcb43e2a7a24dfda5ab0/lambert-sums-over-power-classes/lean/README.md) · [Current project](lean/README.md)
 
-The two sufficient conditions in Corollary 6 each give a rational relation. If every selected exponent is even, the two signs give equal sums. If the nonzero level polynomials coincide and divide 1 − z^r, the quotient supplies explicit coefficients at powers of the positive base. The coefficient at the negative base is one. Necessity, the independence and quantitative variation theorems, sparse edits, deletion criteria and separate examples remain outside this proof.
+Lean proves the two explicit relations in Corollary 6. Assuming the multiplicative large sieve, it proves color independence, the criterion for both signs, the sparse changes and deletion results, and Theorem 3(i). For the power saving in the abstract it uses the longer cutoff $Z^{Z^{5c}}$ with $c=1/(10^7rb)$. The shorter cutoff in Theorem 3(ii) is outside this proof.
 
 Color 2 red and 3 blue. Color every other squarefree positive integer red or blue however you like. Give each integer the color of its squarefree part. Thus 8 and 18 are red, while 12 and 27 are blue.
 
