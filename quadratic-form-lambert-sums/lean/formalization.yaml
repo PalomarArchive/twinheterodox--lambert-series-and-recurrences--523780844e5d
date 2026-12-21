@@ -1,9 +1,9 @@
 version: v0.4
 project:
   name: Rational relations among Lambert sums over quadratic forms
-  description: Lemma 3 is proved as stated. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv²
-    be a prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence
-    includes primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes.
+  description: Lean proves the prime multiplier lemma. Under explicit literature hypotheses it establishes
+    exact cancellation, eventual cancellation after sparse edits, positive prime density for every pattern
+    and independence with 1 across all positive powers for both the pattern and squarefree families.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -26,7 +26,7 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: Lemma 3 in full, including the joint residue and primitive test.
+  note: Theorem 1, Lemma 3, the squarefree family of Theorem 7 and both assertions of Theorem 8.
 - title: 'Divergent-reciprocal multiplicative supports, binary quadratic norm forms, parity-flip criteria,
     and general-base smooth divisible gaps for Erdős Problem #257'
   authors:
@@ -35,12 +35,63 @@ sources:
   type: paper
   relationship: background
   note: Lemma 3.1 treats the diagonal case. The Lean proof establishes the general result directly.
+- title: The large sieve
+  authors:
+  - R. C. Vaughan
+  id: https://personal.science.psu.edu/rcv4/LargeSieve.pdf
+  type: paper
+  relationship: background
+  note: Theorem 4, p. 8, with offset zero. Used for LargeSieve.
+- title: An explicit bound for the least prime ideal in the Chebotarev density theorem
+  authors:
+  - J. Thorner
+  - A. Zaman
+  id: https://arxiv.org/pdf/1604.01750v2
+  type: paper
+  relationship: background
+  note: arXiv 1604.01750v2, p. 2, prime-counting form. Used for ChebSplit, ChebClasses.
+- title: Class field theory, ray class groups and ray class fields
+  authors:
+  - A. V. Sutherland
+  id: https://math.mit.edu/classes/18.785/2019fa/LectureNotes21.pdf
+  type: paper
+  relationship: background
+  note: MIT 18.785 (2019), Lecture 21, Proposition 21.1, §21.2 and Definition 21.3. Used for Cyclotomic,
+    NarrowRay, Cox.
+- title: The main theorems of global class field theory
+  authors:
+  - A. V. Sutherland
+  id: https://math.mit.edu/classes/18.785/2019fa/LectureNotes22.pdf
+  type: paper
+  relationship: background
+  note: MIT 18.785 (2019), Lecture 22, §22.5. Used for NarrowRay.
+- title: Galois extensions, Frobenius elements, and the Artin map
+  authors:
+  - A. V. Sutherland
+  id: https://math.mit.edu/classes/18.785/2019fa/LectureNotes7.pdf
+  type: paper
+  relationship: background
+  note: MIT 18.785 (2019), Lecture 7, Propositions 7.12, 7.13 and 7.20. Used for Ramification.
+- title: Primes of the Form x² + ny²
+  authors:
+  - D. A. Cox
+  id: https://www.math.utoronto.ca/~ila/Cox-Primes_of_the_form_x2%2Bny2.pdf
+  type: paper
+  relationship: background
+  note: Wiley (1989), Theorem 9.4, p. 181. Used for Cox.
+- title: Quadratic forms that represent almost the same primes
+  authors:
+  - J. Voight
+  id: https://jvoight.github.io/articles/quadforms-mcom-fixed-errata-071918.pdf
+  type: paper
+  relationship: background
+  note: corrected version, Proposition 2.1, p. 3. Used for Ramification.
 status:
-  scope: Lemma 3 is proved as stated. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv² be a
-    prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence includes
-    primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes. The
-    existence and density of common primes, rationality of Lambert sums, sparse changes, independence results
-    and pattern counts are outside this formalization. Only the separate Challenge contains statement placeholders.
+  scope: Lean proves the prime multiplier lemma. Under explicit literature hypotheses it establishes exact
+    cancellation, eventual cancellation after sparse edits, positive prime density for every pattern and
+    independence with 1 across all positive powers for both the pattern and squarefree families. The classification
+    for two forms, the general distinct-field theorem beyond the squarefree family, and the remaining
+    corollaries and examples are outside this selection. Only the separate Challenge uses statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -54,27 +105,30 @@ automation:
     models:
     - GPT-6.3-Astra max
     tool_setup: This work was carried out overwhelmingly by AI agents using OpenAI Codex with GPT-6.3-Astra
-      max, under the direction of the author. This includes the mathematical research, development of proofs,
-      computational verification and preparation of the manuscript. See https://hexagonmath.org/2612.03556v1#files
+      max, under the direction of the author. This includes the mathematical research, development of
+      proofs, computational verification and preparation of the manuscript. See https://hexagonmath.org/2612.03556v1#files
   - method: agent
     models:
     - GPT-6
     framework: OpenAI Codex
-    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
-      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build,
+      target axiom audit, Comparator and independent replay with Lean, con-ron and nanoda. The guide records
+      the external inputs and the proof modules adapted from the power class project.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
 fidelity:
-  divergences: Modulus one gives unrestricted residues. A Boolean flag selects primitive pairs, defined by
-    the absence of a common nonunit divisor. Nondivisibility by p forces Δ ≠ 0. The integer formulation also
-    covers nonpositive n. The four product identities replace the argument with a line over the residue field.
-    No additional hypotheses are used. The existence and density of common primes, rationality of Lambert sums,
-    sparse changes, independence results and pattern counts are outside this formalization.
+  divergences: Lemma 3 retains its stated hypotheses. A test stores the modulus minus one. Theorem 1 uses
+    arbitrary finite index sets and a splitting filter. A subpower edit bound for every exponent absorbs
+    the implied constant by halving the exponent. Independence with 1 is stated by requiring all nonconstant
+    coefficients to vanish whenever the combination is rational. For Theorem 8 inertia groups separate
+    the patterns. For squarefree k the proof uses quadratic reciprocity and Dirichlet in arithmetic progressions.
+    The classification for two forms, the general distinct-field theorem beyond the squarefree family,
+    and the remaining corollaries and examples are outside this selection.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
-    library.
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the
+    proof library.
 alignment:
   namespace: FormPrimes
   statements:
@@ -82,4 +136,80 @@ alignment:
     lean: FormPrimes.prime_invariance
     module: FormPrimesSolution
     status: proved
+  - source: Theorem 1. At any integer base b ≥ 2 a finite rational combination of selection sums at positive
+      powers of b is rational exactly when the weights cancel at every positive exponent over b. The value
+      must then be zero.
+    lean: FormPrimes.cancellation
+    module: FormPrimesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For every N,F ≥ 1 and complex sequence, the sum of squared character sums
+      on [1,N] over any subset of primitive characters of levels up to F is at most C(N + F²) times the
+      sum of squared absolute values on [1,N].
+    - ChebSplit F. The filter F tends to infinity and contains the primes. For each predicate in F there
+      is ρ > 0 such that for arbitrarily large real Z at least ρZ/log Z primes in [Z,2Z] satisfy it.
+    - Cyclotomic F. For each nonzero integer m, eventually along F one has p ≡ 1 modulo m.
+    - NarrowRay F. For each nonsquare integer d and nonzero integer M, eventually along F there exist
+      rational x,y with 2x and x² − dy² integral and (1 + Mx)² − d(My)² = p.
+  - source: Theorem 1 with edits. Allow independent changes at Xᵒ⁽¹⁾ exponents through X in each selection.
+      Rationality is equivalent to vanishing of the edited weights at all sufficiently large exponents.
+    lean: FormPrimes.edited
+    module: FormPrimesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For every N,F ≥ 1 and complex sequence, the sum of squared character sums
+      on [1,N] over any subset of primitive characters of levels up to F is at most C(N + F²) times the
+      sum of squared absolute values on [1,N].
+    - ChebSplit F. The filter F tends to infinity and contains the primes. For each predicate in F there
+      is ρ > 0 such that for arbitrarily large real Z at least ρZ/log Z primes in [Z,2Z] satisfy it.
+    - Cyclotomic F. For each nonzero integer m, eventually along F one has p ≡ 1 modulo m.
+    - NarrowRay F. For each nonsquare integer d and nonzero integer M, eventually along F there exist
+      rational x,y with 2x and x² − dy² integral and (1 + Mx)² − d(My)² = p.
+  - source: Theorem 8. For every finite set Q of odd primes and each subset T the primes represented by
+      x² + qy² exactly for q in T among Q have a positive limiting proportion among primes.
+    lean: FormPrimes.pattern_density
+    module: FormPrimesSolution
+    status: conditional
+    hypotheses:
+    - ChebClasses fr. For every conjugation-invariant subset D of the finite group G, the proportion of
+      primes p ≤ N with fr(p) in D tends to |D|/|G|.
+    - Cox Q U fr. For each q in Q, all sufficiently large primes p are represented by x² + qy² exactly
+      when fr(p) belongs to U(q).
+    - Ramification Q U I. For each q in Q the subgroup U(q) is normal and does not contain I(q). It contains
+      I(l) for every prime l not dividing 4q.
+  - source: Theorem 8. The sums for all these patterns at all positive powers of b are linearly independent
+      over the rationals together with 1, even after independent subpower changes.
+    lean: FormPrimes.pattern_independence
+    module: FormPrimesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For every N,F ≥ 1 and complex sequence, the sum of squared character sums
+      on [1,N] over any subset of primitive characters of levels up to F is at most C(N + F²) times the
+      sum of squared absolute values on [1,N].
+    - ChebSplit F. The filter F tends to infinity and contains the primes. For each predicate in F there
+      is ρ > 0 such that for arbitrarily large real Z at least ρZ/log Z primes in [Z,2Z] satisfy it.
+    - Cyclotomic F. For each nonzero integer m, eventually along F one has p ≡ 1 modulo m.
+    - NarrowRay F. For each nonsquare integer d and nonzero integer M, eventually along F there exist
+      rational x,y with 2x and x² − dy² integral and (1 + Mx)² − d(My)² = p.
+    - ChebClasses fr. For every conjugation-invariant subset D of the finite group G, the proportion of
+      primes p ≤ N with fr(p) in D tends to |D|/|G|.
+    - Cox Q U fr. For each q in Q, all sufficiently large primes p are represented by x² + qy² exactly
+      when fr(p) belongs to U(q).
+    - Ramification Q U I. For each q in Q the subgroup U(q) is normal and does not contain I(q). It contains
+      I(l) for every prime l not dividing 4q.
+  - source: Theorem 7, squarefree family. The sums over values of x² + ky² for all positive squarefree
+      integers k and all positive powers of b are linearly independent over the rationals together with
+      1, even after independent subpower changes.
+    lean: FormPrimes.squarefree_independence
+    module: FormPrimesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For every N,F ≥ 1 and complex sequence, the sum of squared character sums
+      on [1,N] over any subset of primitive characters of levels up to F is at most C(N + F²) times the
+      sum of squared absolute values on [1,N].
+    - ChebSplit F. The filter F tends to infinity and contains the primes. For each predicate in F there
+      is ρ > 0 such that for arbitrarily large real Z at least ρZ/log Z primes in [Z,2Z] satisfy it.
+    - Cyclotomic F. For each nonzero integer m, eventually along F one has p ≡ 1 modulo m.
+    - NarrowRay F. For each nonsquare integer d and nonzero integer M, eventually along F there exist
+      rational x,y with 2x and x² − dy² integral and (1 + Mx)² − d(My)² = p.
 acknowledgements: Prepared with Codex using Lean and Mathlib.

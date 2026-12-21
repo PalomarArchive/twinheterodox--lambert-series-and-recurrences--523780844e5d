@@ -2,7 +2,12 @@
   "challenge_module": "FormPrimesChallenge",
   "solution_module": "FormPrimesSolution",
   "theorem_names": [
-    "FormPrimes.prime_invariance"
+    "FormPrimes.prime_invariance",
+    "FormPrimes.cancellation",
+    "FormPrimes.edited",
+    "FormPrimes.pattern_density",
+    "FormPrimes.pattern_independence",
+    "FormPrimes.squarefree_independence"
   ],
   "definition_names": [],
   "permitted_axioms": [
