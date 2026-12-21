@@ -12,9 +12,9 @@
     "check.py"
   ],
   "sha256": {
-    "paper/quadratic-form-lambert-sums.tex": "4650a0d9b42a5518ec71b4e5eee797e26bfbcbfcf62eddbd69c12c6e9d1dd488",
-    "output/pdf/quadratic-form-lambert-sums.pdf": "7e7d31268d444106e6c346980b3efefc6b935e76a0520f0565c824e7d09c0ff6",
+    "paper/quadratic-form-lambert-sums.tex": "bf0a2d268c475f81ff07c50cba6a94f63fd372e631abf02b23056ebb75fe20c1",
+    "output/pdf/quadratic-form-lambert-sums.pdf": "3bd0bbfc0db7ad6b763ffaadd6d98101bf516492bd2c3424280c0b633f566dc8",
     "output/pdf/quadratic-form-lambert-sums-checks.zip": "fac96b2b2d2f6b95e3166a3da9eb4b03e0c8efb46a11c500268bc46538dc8ee6"
   },
-  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/462f032769a1f0dc8281c55f6308887db6378955/quadratic-form-lambert-sums/lean/README.md"
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/76ea442f6152ba488c325dab0810d2a338aa0e2f/quadratic-form-lambert-sums/lean/README.md"
 }

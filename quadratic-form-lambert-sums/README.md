@@ -29,9 +29,9 @@ The first step is to find many primes preserving every answer. The second uses [
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/462f032769a1f0dc8281c55f6308887db6378955/quadratic-form-lambert-sums/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/76ea442f6152ba488c325dab0810d2a338aa0e2f/quadratic-form-lambert-sums/lean/README.md) · [Current project](lean/README.md)
 
-Lemma 3 is proved as stated. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv² be a prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence includes primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes. The existence and density of common primes, rationality of Lambert sums, sparse changes, independence results and pattern counts are outside this formalization.
+Lean proves the prime multiplier lemma. Under explicit literature hypotheses it establishes exact cancellation, eventual cancellation after sparse edits, positive prime density for every pattern and independence with 1 across all positive powers for both the pattern and squarefree families. The classification for two forms, the general distinct-field theorem beyond the squarefree family, and the remaining corollaries and examples are outside this selection.
 
 ## Reproduce
 
