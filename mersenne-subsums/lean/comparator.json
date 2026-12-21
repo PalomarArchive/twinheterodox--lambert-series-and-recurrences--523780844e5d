@@ -4,7 +4,10 @@
   "theorem_names": [
     "RareRepeats.hole",
     "RareRepeats.local_bound",
-    "RareRepeats.total_bound"
+    "RareRepeats.total_bound",
+    "RareRepeats.common_repeats",
+    "RareRepeats.listed",
+    "RareRepeats.signed"
   ],
   "definition_names": [],
   "permitted_axioms": [

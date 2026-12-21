@@ -1,10 +1,11 @@
 version: v0.4
 project:
   name: Sparse binary digits and rare repetitions in Mersenne subsums
-  description: Represent each sufficiently small positive dyadic rational as a sum of terms 1/(2ⁿ − 1), using
-    each term at most twice. Suppose that beyond a fixed cutoff the repeats must lie in one common list E and
-    consecutive repeats must satisfy i′ > i^(1+η) for some fixed η > 0. Even allowing finite sums, E must offer
-    at least (η/2)(log₂ X)² − (3 + 3η/2) log₂ X positions through X for all sufficiently large X.
+  description: Lean proves the interval lemma and both lower bounds on common lists. With a prime number
+    theorem error bound it constructs representations of every sufficiently small positive real using
+    separated repeats. With the additional inputs of Erdős on irrationality and Ringer on thin series,
+    it proves the sparse binary and divergence results and constructs disjoint Liouville pairs at the
+    stated rational distances.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -26,7 +27,8 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: Both lower bounds of Theorem 4 and the interval estimate of Lemma 11, including its constant.
+  note: The principal conclusions in the abstract, the explicit estimates for the size of the common list,
+    and the interval lemma.
 - title: On the set of partial sums of an infinite series
   authors:
   - S. Kakeya
@@ -48,15 +50,43 @@ sources:
   id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
   type: paper
   relationship: background
-  note: Theorems 1.8 and 1.11 discuss the ordinary subsum set and the greedy test. Neither theorem is assumed.
+  note: Theorems 1.8 and 1.11 discuss the ordinary subsum set and the greedy test. Neither theorem is
+    assumed.
+- title: Updating the error term in the prime number theorem
+  authors:
+  - T. Trudgian
+  id: https://arxiv.org/pdf/1401.2689v2
+  type: paper
+  relationship: background
+  note: Theorem 1 on page 3, taking the asymptotic consequence. PrimeEstimate. For θ(x) the sum of log
+    p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log x)² ≤ εx for all sufficiently large real
+    x.
+- title: On arithmetical properties of Lambert series
+  authors:
+  - P. Erdős
+  id: https://www.renyi.hu/~p_erdos/1948-04.pdf
+  type: paper
+  relationship: background
+  note: J. Indian Math. Soc. 12 (1948), theorem on page 63 at t = 2. The full sum W = ∑_{n ≥ 1} 1/(2ⁿ
+    − 1) is irrational.
+- title: The Erdős–Borwein constant and the digits of Lambert series
+  authors:
+  - S. Ringer
+  id: https://hexagonmath.org/2612.01141v1
+  type: paper
+  relationship: background
+  note: Proposition 9.5(i), base two, Boolean coefficients and η = 1, including the rational consequence.
+    ThinObstruction. If the reciprocals of the selected positive indices have finite sum, a rational Mersenne
+    subsum has odd reduced denominator. An irrational such subsum y satisfies |y − p·2^(−h)| > 2^(−2h)
+    for every integer p and all sufficiently large h.
 status:
-  scope: Represent each sufficiently small positive dyadic rational as a sum of terms 1/(2ⁿ − 1), using each
-    term at most twice. Suppose that beyond a fixed cutoff the repeats must lie in one common list E and consecutive
-    repeats must satisfy i′ > i^(1+η) for some fixed η > 0. Even allowing finite sums, E must offer at least
-    (η/2)(log₂ X)² − (3 + 3η/2) log₂ X positions through X for all sufficiently large X. The constructions
-    of sparse binary expansions, representations with repeats and signed differences, the sieve, the reciprocal
-    mass estimate, the Liouville results and the remaining examples and corollaries are outside this proof.
-    Only the separate Challenge contains statement placeholders.
+  scope: Lean proves the interval lemma and both lower bounds on common lists. With a prime number theorem
+    error bound it constructs representations of every sufficiently small positive real using separated
+    repeats. With the additional inputs of Erdős on irrationality and Ringer on thin series, it proves
+    the sparse binary and divergence results and constructs disjoint Liouville pairs at the stated rational
+    distances. The stronger quantitative mass estimate, larger repeat targets, the prescribed grid formula
+    and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences
+    are outside this selection. Only the separate Challenge uses statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -69,39 +99,38 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.3-Astra max
-    tool_setup: The contributor directed an investigation of Erdős problem 257, asked for independent approaches
-      followed by collaboration, selected these results for a paper and provided two AI audit reports. The
-      contributor understands some parts of the paper. All AI work used OpenAI Codex with GPT-6.3-Astra max.
-      The agents developed and compared proofs, wrote the paper and the verification program, and revised the
-      text in response to the reviews. On 16 December 2026 independent AI reviews checked the mathematics and
-      exposition of the 16-page and 18-page drafts. Both found no proof gap and independently reproduced the
-      finite calculations. The first review proposed the fixed shift argument. The second checked the strengthened
-      Proposition 2 for every fixed positive logarithmic saving, including the two prime cutoffs and the conditional
-      divisibility estimates. It reproduced the PDF and verification ZIP byte for byte. The subsequent edits
-      clarify the summands in the abstract, the source of three equation numbers in Section 7.3 and an endpoint
-      convention in the verification guide, and update the review record. The proofs and verification code
-      are unchanged. See https://hexagonmath.org/2612.03199v1#files
+    tool_setup: The contributor directed an investigation of Erdős problem 257, asked for independent
+      approaches followed by collaboration, selected these results for a paper and provided two AI audit
+      reports. The contributor understands some parts of the paper. All AI work used OpenAI Codex with
+      GPT-6.3-Astra max. The agents developed and compared proofs, wrote the paper and the verification
+      program, and revised the text in response to the reviews. On 16 December 2026 independent AI reviews
+      checked the mathematics and exposition of the 16-page and 18-page drafts. Both found no proof gap
+      and independently reproduced the finite calculations. The first review proposed the fixed shift
+      argument. The second checked the strengthened Proposition 2 for every fixed positive logarithmic
+      saving, including the two prime cutoffs and the conditional divisibility estimates. It reproduced
+      the PDF and verification ZIP byte for byte. The subsequent edits clarify the summands in the abstract,
+      the source of three equation numbers in Section 7.3 and an endpoint convention in the verification
+      guide, and update the review record. The proofs and verification code are unchanged. See https://hexagonmath.org/2612.03199v1#files
   - method: agent
     models:
     - GPT-6
     framework: OpenAI Codex
-    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
-      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build,
+      target axiom audit, Comparator and independent replay with Lean, con-ron and nanoda. The guide identifies
+      the added literature inputs and the adaptations from work on sparse Mersenne shifts and variation.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
 fidelity:
-  divergences: The proof uses only the hypotheses in Theorem 4. Two Boolean sequences select the first and
-    second copies of each term, with second copies allowed only at selected positions. Both finite and infinite
-    selections are permitted. Requiring the spacing inequality for every later repeat is equivalent to requiring
-    it for the next one, which is the least later repeat. The cutoff is common to all targets. The local bound
-    expresses the vanishing loss using arbitrary positive δ. The constructions of sparse binary expansions,
-    representations with repeats and signed differences, the sieve, the reciprocal mass estimate, the Liouville
-    results and the remaining examples and corollaries are outside this proof.
+  divergences: The lower bounds use only the hypotheses of Theorem 4. The cutoff is common to all targets.
+    The constructions state the external inputs explicitly. The binary counts use the parity of the floor
+    of 2^i times the sum. The common list uses dyadic cells and selects a prime if available. The stronger
+    quantitative mass estimate, larger repeat targets, the prescribed grid formula and exponent, higher
+    powers, and the multiplicity and avoidance refinements for signed differences are outside this selection.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
-    library.
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the
+    proof library.
 alignment:
   namespace: RareRepeats
   statements:
@@ -117,4 +146,42 @@ alignment:
     lean: RareRepeats.total_bound
     module: RareRepeatsSolution
     status: proved
+  - source: Theorem 3, small targets. One list with O((log X)²) entries through X and one δ > 0 suffice
+      to write every sufficiently small positive real as an infinite Mersenne subsum with a second copy
+      allowed only on the list. Repeats i < j satisfy j > i^(1+δ) and each representation uses O(log log
+      X) repeats through X.
+    lean: RareRepeats.common_repeats
+    module: RareRepeatsSolution
+    status: conditional
+    hypotheses:
+    - PrimeEstimate. For θ(x) the sum of log p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log
+      x)² ≤ εx for all sufficiently large real x.
+  - source: Theorem 1 and the divergence consequence of Proposition 2. After any finite initial decisions,
+      continuum many distinct Liouville sums have O(log log X) binary ones through X. All sufficiently
+      late ones can be required to lie among primes, among squares or on one fixed list as in the repeat
+      result. The selected exponents in each sum have divergent reciprocal sum. The same fixed list works
+      for both constructions.
+    lean: RareRepeats.listed
+    module: RareRepeatsSolution
+    status: conditional
+    hypotheses:
+    - PrimeEstimate. For θ(x) the sum of log p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log
+      x)² ≤ εx for all sufficiently large real x.
+    - The full sum W = ∑_{n ≥ 1} 1/(2ⁿ − 1) is irrational.
+    - ThinObstruction. If the reciprocals of the selected positive indices have finite sum, a rational
+      Mersenne subsum has odd reduced denominator. An irrational such subsum y satisfies |y − p·2^(−h)|
+      > 2^(−2h) for every integer p and all sufficiently large h.
+  - source: Theorem 5, existence. For every rational x of even reduced denominator with 0 < x < W there
+      are disjoint infinite selections whose sums are Liouville numbers and whose first sum minus the
+      second equals x.
+    lean: RareRepeats.signed
+    module: RareRepeatsSolution
+    status: conditional
+    hypotheses:
+    - PrimeEstimate. For θ(x) the sum of log p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log
+      x)² ≤ εx for all sufficiently large real x.
+    - The full sum W = ∑_{n ≥ 1} 1/(2ⁿ − 1) is irrational.
+    - ThinObstruction. If the reciprocals of the selected positive indices have finite sum, a rational
+      Mersenne subsum has odd reduced denominator. An irrational such subsum y satisfies |y − p·2^(−h)|
+      > 2^(−2h) for every integer p and all sufficiently large h.
 acknowledgements: Prepared with Codex using Lean and Mathlib.

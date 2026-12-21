@@ -9,6 +9,8 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
+public import Mathlib.NumberTheory.Transcendental.Liouville.Basic
+
 @[expose] public section
 noncomputable section
 namespace RareRepeats
@@ -51,6 +53,86 @@ The coefficient of the linear error depends only on the spacing exponent. -/
 theorem total_bound (η : ℝ) (hp : 0 < η) (E : ℕ → Bool) (hc : Covers E η) :
     ∀ᶠ X : ℝ in atTop,
       η / 2 * (logb 2 X)^2 - (3+3*η/2) * logb 2 X ≤ (count E 0 ⌊X⌋₊ : ℝ) := by
+  sorry
+
+open Finset
+open scoped Classical
+
+def primesTo (x : ℝ) := (Ioc 0 ⌊x⌋₊).filter Nat.Prime
+
+def theta (x : ℝ) := ∑ p ∈ primesTo x, log p
+
+def PrimeEstimate : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in atTop, |theta x - x| * (log x)^2 ≤ ε * x
+
+def W := ∑' i, w i
+
+def q (n : ℕ) : ℝ := (1/2:ℝ)^n
+def R (n : ℕ) : ℝ := ∑' i, w (i+(n+1))
+def partialSum (A : ℕ → Bool) (n : ℕ) : ℝ := ∑ i ∈ Finset.range (n+1), digit A i
+
+def Clears (n : ℕ) (x : ℝ) := ∃ z : ℤ, (n:ℝ)*x = z
+
+def Rational (x : ℝ) := ∃ n : ℕ, 0 < n ∧ Clears n x
+
+def OddDen (x : ℝ) := ∃ n : ℕ, Odd n ∧ Clears n x
+
+def Rare (b : ℕ → Bool) :=
+  ∃ C : ℕ, ∀ X, count b 0 X ≤ C * (Nat.log 2 (Nat.log 2 X)+1)
+
+def oneAt (x : ℝ) (i : ℕ) : Bool := decide (Odd ⌊((2:ℕ):ℝ)^i * x⌋)
+
+def SparseDigits (L : ℕ → Prop) (x : ℝ) :=
+  Rare (oneAt x) ∧ ∃ h, ∀ i, h < i → oneAt x i = true → L i
+
+def Thin (a : ℕ → Bool) := Summable (fun i : ℕ => if a i then 1/(i:ℝ) else 0)
+
+def ThinObstruction :=
+  ∀ a : ℕ → Bool, Thin a →
+  (Rational (subsum a) → OddDen (subsum a)) ∧
+  (Irrational (subsum a) → ∀ᶠ i : ℕ in atTop,
+    ∀ p : ℤ, q (2*i) < |subsum a - (p:ℝ)*q i|)
+
+def Endless (b : ℕ → Bool) := ∀ l, ∃ i, l < i ∧ b i = true
+
+def Apart (a b : ℕ → Bool) := ∀ i, b i = true → a i = false
+
+def Repeats (L : ℕ → Prop) :=
+  ∃ δ ε : ℝ, 0 < δ ∧ 0 < ε ∧ ∀ x : ℝ, 0 < x → x < ε →
+    ∃ a b : ℕ → Bool, Endless a ∧ x = subsum a + subsum b ∧ Rare b ∧
+      (∀ i, b i = true → a i = true ∧ L i) ∧
+        ∀ i j, b i = true → b j = true → i < j → (i:ℝ)^(1+δ) < j
+
+def Continuum (L : ℕ → Prop) :=
+  ∀ (a : ℕ → Bool) (h : ℕ), ∃ f : (ℕ → Bool) → ℕ → Bool,
+    Function.Injective (fun c => subsum (f c)) ∧
+    ∀ c, (∀ i ≤ h, f c i = a i) ∧ Endless (f c) ∧ Liouville (subsum (f c)) ∧
+      SparseDigits L (subsum (f c)) ∧ ¬Thin (f c)
+
+namespace Trial
+
+def tally (L : ℕ → Prop) (X : ℕ) := ((Ioc 0 X).filter L).card
+
+def Quadratic (L : ℕ → Prop) : Prop :=
+  ∃ C : ℕ, ∀ X : ℕ, tally L X ≤ C*(Nat.log 2 X+1)^2
+
+end Trial
+
+open Trial
+
+theorem common_repeats (hp : PrimeEstimate) :
+    ∃ L, Quadratic L ∧ Repeats L := by
+  sorry
+
+theorem listed (hp : PrimeEstimate) (hw : Irrational W) (ho : ThinObstruction) :
+    Continuum Nat.Prime ∧ Continuum IsSquare ∧
+    (∃ L, Quadratic L ∧ Continuum L ∧ Repeats L) := by
+  sorry
+
+theorem signed (hp : PrimeEstimate) (hw : Irrational W) (ho : ThinObstruction)
+    (x : ℚ) (hx : 0 < x) (hl : (x:ℝ) < W) (hd : Even x.den) :
+    ∃ a b, Apart a b ∧ Endless a ∧ Endless b ∧ Liouville (subsum a) ∧ Liouville (subsum b) ∧
+      (x:ℝ) = subsum a - subsum b := by
   sorry
 
 end RareRepeats
