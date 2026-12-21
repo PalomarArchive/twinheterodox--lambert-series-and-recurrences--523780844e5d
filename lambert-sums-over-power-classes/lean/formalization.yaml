@@ -1,10 +1,9 @@
 version: v0.4
 project:
   name: Linear independence of Lambert sums over power classes
-  description: The two sufficient conditions in Corollary 6 each give a rational relation. If every selected
-    exponent is even, the two signs give equal sums. If the nonzero level polynomials coincide and divide 1
-    − z^r, the quotient supplies explicit coefficients at powers of the positive base. The coefficient at the
-    negative base is one.
+  description: Lean proves the two explicit relations directly. Assuming the multiplicative large sieve,
+    it proves color independence, the criteria for both signs and sparse changes, the polynomial search
+    and the power saving in the abstract. The power saving uses a longer search than Theorem 3(ii).
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -25,13 +24,24 @@ sources:
   type: paper
   relationship: formalizes
   license: CC-BY-4.0
-  note: Both sufficient conditions in Corollary 6, with explicit identities between the Lambert sums.
+  note: The independence, dependence criteria, edits and quantitative conclusions of the abstract.
+- title: The large sieve
+  authors:
+  - R. C. Vaughan
+  id: https://personal.science.psu.edu/rcv4/LargeSieve.pdf
+  type: paper
+  relationship: background
+  note: Theorem 4 with zero starting offset, omitting the weights. LargeSieve C with C ≥ 1. For all positive
+    integers N and F, any finite set of distinct primitive Dirichlet characters of conductors at most
+    F and any complex coefficients u, the sum over the characters of the squared absolute values of ∑_{n=1}^N
+    u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
 status:
-  scope: The two sufficient conditions in Corollary 6 each give a rational relation. If every selected exponent
-    is even, the two signs give equal sums. If the nonzero level polynomials coincide and divide 1 − z^r, the
-    quotient supplies explicit coefficients at powers of the positive base. The coefficient at the negative
-    base is one. Necessity, the independence and quantitative variation theorems, sparse edits, deletion criteria
-    and separate examples remain outside this proof. Only the separate Challenge contains statement placeholders.
+  scope: Lean proves the two explicit relations directly. Assuming the multiplicative large sieve, it
+    proves color independence, the criteria for both signs and sparse changes, the polynomial search and
+    the power saving in the abstract. The power saving uses a longer search than Theorem 3(ii). The shorter
+    cutoff exp((log Z)^126) in Theorem 3(ii) is outside this proof. The separate exact-period theorem,
+    overlapping families, additional prime divisor applications, numerical checks and other examples are
+    outside the selection. Only the separate Challenge uses statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -44,38 +54,43 @@ automation:
     framework: OpenAI Codex
     models:
     - GPT-6.3-Astra max
-    tool_setup: The contributor directed the investigation of Erdős problem 257, requested independent approaches
-      followed by collaboration, selected this result for a paper and provided two independent AI review reports.
-      The contributor understands some parts of the paper. All AI work used OpenAI Codex with GPT-6.3-Astra
-      max. The agents developed and compared proofs. Codex wrote the paper and verification program and incorporated
-      the review findings. Two independent AI reviews on 16 December 2026 examined the mathematics and exposition
-      of the 22- and 24-page drafts. Neither found a proof gap. The second review covered Theorems 1–3, Corollaries
-      4–7 and Lemmas 8–13. It reproduced the eleven finite checks independently and rebuilt the PDF and verification
-      ZIP byte for byte. The final text adds the second reviewer’s example of deleting powers of three and
-      clarifies the proof of Corollary 7 and two conventions. These edits received local checks, including
-      a separate coefficient check through degree 65,536 for the added example. The theorem statements and
-      verification archive are unchanged. See https://hexagonmath.org/2612.03097v1#files
+    tool_setup: The contributor directed the investigation of Erdős problem 257, requested independent
+      approaches followed by collaboration, selected this result for a paper and provided two independent
+      AI review reports. The contributor understands some parts of the paper. All AI work used OpenAI
+      Codex with GPT-6.3-Astra max. The agents developed and compared proofs. Codex wrote the paper and
+      verification program and incorporated the review findings. Two independent AI reviews on 16 December
+      2026 examined the mathematics and exposition of the 22- and 24-page drafts. Neither found a proof
+      gap. The second review covered Theorems 1–3, Corollaries 4–7 and Lemmas 8–13. It reproduced the
+      eleven finite checks independently and rebuilt the PDF and verification ZIP byte for byte. The final
+      text adds the second reviewer’s example of deleting powers of three and clarifies the proof of Corollary
+      7 and two conventions. These edits received local checks, including a separate coefficient check
+      through degree 65,536 for the added example. The theorem statements and verification archive are
+      unchanged. See https://hexagonmath.org/2612.03097v1#files
   - method: agent
     models:
     - GPT-6
     framework: OpenAI Codex
-    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build, target
-      axiom audit, Comparator and independent replay with Lean, con-ron and nanoda.
+    tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build,
+      target axiom audit, Comparator and independent replay with Lean, con-ron and nanoda. The guide credits
+      earlier modules on divisor counts, sampling and congruences. The seven new statements assume the
+      multiplicative large sieve.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
 fidelity:
-  divergences: For whole r-th power classes, membership is unchanged on multiplication by 2^r. Pattern uses
-    just this periodicity and records the support S of P. Its constant coefficient is one because P is nonzero
-    with zero-one coefficients and divides a polynomial with constant term one. Thus each odd t has either
-    all levels absent or precisely S selected according as t is absent or present. The proof works for any
-    set with this pattern. The finite sum uses the coefficients of Q directly, so no choice of a nontrivial
-    relation is left implicit. Necessity, the independence and quantitative variation theorems, sparse edits,
-    deletion criteria and separate examples remain outside this proof.
+  divergences: For whole r-th power classes, membership is unchanged on multiplication by 2^r. Pattern
+    uses just this periodicity and records the support S of P. Its constant coefficient is one because
+    P is nonzero with zero-one coefficients and divides a polynomial with constant term one. Thus each
+    odd t has either all levels absent or precisely S selected according as t is absent or present. The
+    proof works for any set with this pattern. The finite sum uses the coefficients of Q directly, so
+    no choice of a nontrivial relation is left implicit. The power saving uses Z^(Z^(5c)) with c = 1/(10⁷rb).
+    The shorter cutoff exp((log Z)^126) in Theorem 3(ii) is outside this proof. The separate exact-period
+    theorem, overlapping families, additional prime divisor applications, numerical checks and other examples
+    are outside the selection.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the proof
-    library.
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the
+    proof library.
 alignment:
   namespace: PowerClasses
   statements:
@@ -87,4 +102,70 @@ alignment:
     lean: PowerClasses.relation
     module: PowerClassesSolution
     status: proved
+  - source: Theorem 3(i). For any bounded integer sequence a of infinite support with rational Lambert
+      sum at b, and every ε > 0, there exist C, δ > 0 such that for all large Z fewer than ε Z/log Z primes
+      p in [Z, 2Z] have at most Z^δ changes a(p^r n) ≠ a(n) through n ≤ Z^C.
+    lean: PowerClasses.polynomial_search
+    module: PowerClassesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For all positive integers N and F, any finite set of distinct primitive
+      Dirichlet characters of conductors at most F and any complex coefficients u, the sum over the characters
+      of the squared absolute values of ∑_{n=1}^N u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
+  - source: Final sentence of the abstract. Under the same sequence hypotheses, put c = 1/(10⁷rb). For
+      all large Z fewer than Z^(1−c) primes p in [Z, 2Z] have at most Z^c changes through n ≤ Z^(Z^(5c)).
+    lean: PowerClasses.long_search
+    module: PowerClassesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For all positive integers N and F, any finite set of distinct primitive
+      Dirichlet characters of conductors at most F and any complex coefficients u, the sum over the characters
+      of the squared absolute values of ∑_{n=1}^N u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
+  - source: Theorem 1 and Corollary 4. For disjoint nonempty unions of r-th power classes, the sums together
+      with 1 are linearly independent over ℚ, including after each set is changed at X^o(1) positions
+      through X.
+    lean: PowerClasses.color_independence
+    module: PowerClassesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For all positive integers N and F, any finite set of distinct primitive
+      Dirichlet characters of conductors at most F and any complex coefficients u, the sum over the characters
+      of the squared absolute values of ∑_{n=1}^N u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
+  - source: Corollary 7(i). A nonempty union of r-th power classes with subpower edits gives independent
+      sums at the positive powers of b together with 1. If independence holds for both signs before editing,
+      it persists after editing.
+    lean: PowerClasses.edit_independence
+    module: PowerClassesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For all positive integers N and F, any finite set of distinct primitive
+      Dirichlet characters of conductors at most F and any complex coefficients u, the sum over the characters
+      of the squared absolute values of ∑_{n=1}^N u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
+  - source: Corollary 6. A nonempty union of r-th power classes gives dependence for both signs exactly
+      when it has no odd member or its nonzero level polynomials coincide and divide 1 − z^r over ℚ.
+    lean: PowerClasses.sign_criterion
+    module: PowerClassesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For all positive integers N and F, any finite set of distinct primitive
+      Dirichlet characters of conductors at most F and any complex coefficients u, the sum over the characters
+      of the squared absolute values of ∑_{n=1}^N u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
+  - source: Corollary 7(ii). For perfect r-th powers edited on finitely many odd parts, independence for
+      both signs holds exactly when the indicator differs between n and 2^r n for infinitely many n.
+    lean: PowerClasses.edited_powers
+    module: PowerClassesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For all positive integers N and F, any finite set of distinct primitive
+      Dirichlet characters of conductors at most F and any complex coefficients u, the sum over the characters
+      of the squared absolute values of ∑_{n=1}^N u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
+  - source: Corollary 7, powers of two. For deletions among the powers of two alone, independence for
+      both signs holds exactly when infinitely many powers of two are deleted and infinitely many retained.
+    lean: PowerClasses.ray_deletion
+    module: PowerClassesSolution
+    status: conditional
+    hypotheses:
+    - LargeSieve C with C ≥ 1. For all positive integers N and F, any finite set of distinct primitive
+      Dirichlet characters of conductors at most F and any complex coefficients u, the sum over the characters
+      of the squared absolute values of ∑_{n=1}^N u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
 acknowledgements: Prepared with Codex using Lean and Mathlib.

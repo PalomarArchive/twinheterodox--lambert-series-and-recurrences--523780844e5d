@@ -3,7 +3,14 @@
   "solution_module": "PowerClassesSolution",
   "theorem_names": [
     "PowerClasses.odd_free",
-    "PowerClasses.relation"
+    "PowerClasses.relation",
+    "PowerClasses.polynomial_search",
+    "PowerClasses.long_search",
+    "PowerClasses.color_independence",
+    "PowerClasses.edit_independence",
+    "PowerClasses.sign_criterion",
+    "PowerClasses.edited_powers",
+    "PowerClasses.ray_deletion"
   ],
   "definition_names": [],
   "permitted_axioms": [
