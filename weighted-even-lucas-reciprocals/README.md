@@ -8,6 +8,16 @@ Write $B_j=\sum_{m\ge1}m^{2j-1}/L_{2m}$. For some $2\le j\le10$, the numbers $1,
 
 Lean proves both theorems for all the stated parameters, including every positive Lucas stride. The proof constructs a different family of integer forms and proves its own growth estimates. The guide explains how they yield the paper’s rank bound.
 
+### Rank criterion and series identities
+
+The proof of [`nesterenko`](higher/lean/HigherLucas/Rank.lean) adapts Nesterenko’s linear independence criterion in the quadratic-rate form of [Jouhet and Mosaki, Proposition 1.4](https://doi.org/10.1090/S0002-9947-2010-05236-5), as in Section 4 of the paper. The Lean statement explicitly singles out a coordinate equal to $1$.
+
+For $j \ge 1$, the paper uses [`as_q_beta`](higher/lean/HigherLucas/Convergence.lean) with $0 < q < 1$ and [`stride_value`](higher/lean/HigherLucas/Main.lean) with integer stride $a \ge 1$. Both series identities then compare absolutely convergent sums. For $q > 1$ the first series also converges, since replacing $q$ by $1/q$ leaves each term unchanged.
+
+The identities themselves allow $q=1$ and $a=0$, respectively. At either boundary the terms on both sides are $n^{2j-1}/2$ for $n \ge 1$, so they fail to tend to zero. Lean’s `tsum` assigns zero to a divergent series. The boundary identities therefore say only $0=0$. The rank and independence theorems exclude both boundaries.
+
+### Checking the coefficients
+
 Run `python3 -B checks/check_higher_weight_forms.py` from this paper’s directory to check five cases by exact arithmetic at both quadratic embeddings. [Build instructions](README.txt) · [Expected output](checks/higher-weight-expected.json)
 
 ## A weighted reciprocal Lucas sum lies outside ℚ(√5)
