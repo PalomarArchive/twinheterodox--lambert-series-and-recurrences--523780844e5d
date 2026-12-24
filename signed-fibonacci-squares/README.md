@@ -53,6 +53,14 @@ manuscript. The proof for unbounded determinant size uses those results
 and the arguments in Sections 3–5. The finite checks can be replayed
 independently of the PDF build.
 
+## Manuscript review
+
+Two AI collaborators reviewed the argument and the manuscript. A separate
+AI session then checked the Fibonacci, Pisot and Salem proofs and used
+a separate program to recalculate the cubic saving. The [review record](review/scope.txt)
+gives the resulting bounds and distinguishes this calculation from the
+bundled check and the bound used in Lean.
+
 ## Lean formalization
 
 [Hexagon 2612.00644v1](https://hexagonmath.org/2612.00644v1) · [Proof guide and statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c1949e6eff0f79da2d742cbf77a4981fa2c0db73/signed-fibonacci-squares/lean/README.md)

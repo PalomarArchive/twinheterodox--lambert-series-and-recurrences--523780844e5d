@@ -18,11 +18,17 @@ argument, and points to that proof from the proof of Theorem 1. The written
 argument takes the cited cyclotomic denominator bounds as input. The
 bundled checks cover the finite examples listed in the Verification section.
 
-A separate December 6 audit reviewed the revision whose abstract names
-Pisot and Salem bases. It covered the field exclusion, the trace and
-Fibonacci specializations, and both determinant arguments. Its
-independent calculation bounded the cubic saving 1.3984375 - C(7/8)
-between 0.057149191038 and 0.057149195811. Rerunning the audit program
-reproduced its recorded output. The subsequent exposition revision
-identifies the classical unsigned sum on the same even indices and
-derives the two interpolation conditions from the kernel equations.
+On December 6 a separate AI session reviewed the revision whose abstract
+names Pisot and Salem bases. This session was distinct from the drafting
+session and the two earlier reviewers. It checked the field exclusion,
+the trace and Fibonacci specializations, and both determinant arguments.
+
+The audit used a separate program to bound the cubic saving
+1.3984375 - C(7/8) between 0.057149191038 and 0.057149195811.
+Rerunning the audit program reproduced its recorded output. The bundled
+checks/check_margin.py uses a coarser rational bound to certify a saving
+greater than 1/20. The Lean proof needs only a saving of 59/3200.
+
+The subsequent exposition revision identifies the classical unsigned
+sum on the same even indices and derives the two interpolation conditions
+from the kernel equations.

@@ -89,9 +89,10 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Under human direction Codex adapted the determinant argument to algebraic bases
-      and drafted the text and verification code. Two AI collaborators reviewed the argument.
-      An independent audit checked the Fibonacci, Pisot and Salem proofs and the numerical
-      saving. See https://hexagonmath.org/2612.00644v1#provenance
+      and drafted the text and verification code. Two AI collaborators reviewed the argument
+      and the manuscript. A separate AI session audited the Fibonacci, Pisot and Salem
+      proofs and used a separate program to recalculate the cubic saving. A rerun reproduced
+      the program’s output. See https://hexagonmath.org/2612.00644v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
