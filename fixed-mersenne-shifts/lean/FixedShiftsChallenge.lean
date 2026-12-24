@@ -67,21 +67,20 @@ theorem restore (E D : ℕ → Bool) (h : light E) (q : ℚ) (he : subsum E D = 
     (∃ y : ℚ, subsum ordinary D = y) ↔ (used E D).Finite := by
   sorry
 
-/-- The last three targets take the full Lambert series result of Erdős as input. -/
-theorem all_rationals (hir : Irrational (∑' a, weight ordinary a)) (b : ℕ)
+theorem all_rationals (b : ℕ)
     (g : ℕ → ℝ) (hg : Tendsto g atTop atTop) :
     ∃ E : ℕ → Bool, (∀ i < b, E i = false) ∧ light E ∧
       (∀ᶠ N in atTop, (#(through E N):ℝ) ≤ g N * Nat.log 2 N) ∧
       ∀ x : ℚ, 0 < x → represents E x := by
   sorry
 
-theorem finite_list (hir : Irrational (∑' a, weight ordinary a)) (b : ℕ) (s : Finset ℚ) :
+theorem finite_list (b : ℕ) (s : Finset ℚ) :
     ∃ (E : ℕ → Bool) (C : ℕ), (∀ i < b, E i = false) ∧ light E ∧
       (∀ N, #(through E N) ≤ C * Nat.log 2 N) ∧
       ∀ x ∈ s, 0 < x → represents E x := by
   sorry
 
-theorem ordinary_horizon (hir : Irrational (∑' a, weight ordinary a)) (x : ℚ) (hx : 0 < x) :
+theorem ordinary_horizon (x : ℚ) (hx : 0 < x) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ m : ℕ in atTop, ∀ n ≤ ⌊(m:ℝ)^(1+δ)⌋₊,
       greedy (weight ordinary) ((x:ℝ)/2^m) n ≤ ∑' j, weight ordinary (j+n) := by
   sorry

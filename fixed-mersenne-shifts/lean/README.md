@@ -2,9 +2,9 @@
 
 [Paper on Hexagon](https://hexagonmath.org/2612.02532v1) · [Statements](FixedShiftsChallenge.lean) · [Proofs](FixedShifts.lean) · [Scope and credits](formalization.yaml)
 
-Lean proves the strict gap, uniqueness, unbounded delay, almost-everywhere infinite representation and the restoration criterion. With the irrationality of the full ordinary Lambert sum as an input, Lean constructs one sparse change pattern for all positive rationals, obtains the logarithmic bound for finite lists and proves the polynomial survival bound for ordinary greedy search.
+Lean proves all eight selected results as stated. They include a single sparse pattern for all positive rationals, a logarithmic bound for finite lists, the polynomial bound for ordinary greedy search, the strict gap, uniqueness, unbounded delay, almost-everywhere infinite representation and the restoration criterion.
 
-## Five results proved as stated
+## Gap, representation and restoration
 
 - `FixedShifts.gap` — At each exponent the sum of all subsequent terms is strictly smaller than that term.
 
@@ -16,9 +16,11 @@ Lean proves the strict gap, uniqueness, unbounded delay, almost-everywhere infin
 
 - `FixedShifts.restore` — Corollary 10. For any rational subsum with the changed indices of summable reciprocal mass, restoring the original denominators with the same selection gives a rational number exactly when only finitely many selected terms were changed.
 
-## Three results using one theorem of Erdős
+## Sparse constructions and the greedy bound
 
-The full ordinary Lambert sum ∑_{d ≥ 1} 1/(2^d − 1) is irrational. This is the theorem on page 63 of [On arithmetical properties of Lambert series](https://www.renyi.hu/~p_erdos/1948-04.pdf), with t = 2. Expanding the geometric series groups the terms by the divisors of the exponent. The hypothesis concerns the full sum only. It enters as the explicit argument `hir` in each statement below.
+The full ordinary Lambert sum ∑_{d ≥ 1} 1/(2^d − 1) is irrational. This is the theorem on page 63 of [On arithmetical properties of Lambert series](https://www.renyi.hu/~p_erdos/1948-04.pdf), with t = 2.
+
+[FullSum](FixedShifts/FullSum.lean) proves irrationality by applying the [coloring lemma](FixedShifts/LambertVariation/Common.lean) to the constant sequence 1. If the sum were rational, then for any sufficiently large prime p the lemma with ε = 1 would give an index n for which the sum over unitary divisors of p is odd. Those divisors are 1 and p. The two coefficients at n and np add to 2.
 
 - `FixedShifts.all_rationals` — Theorem 1. For any g tending to infinity and any prescribed unchanged initial segment, a single pattern with finite reciprocal mass and eventually at most g(N) floor(log₂ N) changes through N represents every sufficiently late halving of each positive rational by infinitely many terms.
 
@@ -40,7 +42,7 @@ The Boolean value at n selects exponent n + 1. The first two shift bits are igno
 
 For the rational targets the first obstruction is a finite selected sum in an extremely short interval. [Readout](FixedShifts/Readout.lean) bounds errors from reading the selected terms at different spacings. The construction chooses many test positions at once. A divisor sieve controls conflicting choices and protects previously fixed changes. [Schedules](FixedShifts/Schedules.lean) handles the two counting bounds.
 
-[Threshold](FixedShifts/Threshold.lean) excludes arbitrarily large obstructions by taking a limit. The sampling positions become divisible by each fixed period. Rationality places the corrected readings on a discrete lattice. The full-sum irrationality input excludes a degenerate limit. Doubling relations and the overlap inequalities then give a contradiction. [ListsOfTargets](FixedShifts/ListsOfTargets.lean) applies this to the two sparse constructions. [Horizon](FixedShifts/Horizon.lean) uses the same obstruction argument within the polynomial range where the ordinary weights suffice.
+[Threshold](FixedShifts/Threshold.lean) excludes arbitrarily large obstructions by taking a limit. The sampling positions become divisible by each fixed period. Rationality places the corrected readings on a discrete lattice. The irrationality proved in [FullSum](FixedShifts/FullSum.lean) excludes a degenerate limit. Doubling relations and the overlap inequalities then give a contradiction. [ListsOfTargets](FixedShifts/ListsOfTargets.lean) applies this to the two sparse constructions. [Horizon](FixedShifts/Horizon.lean) uses the same obstruction argument within the polynomial range where the ordinary weights suffice.
 
 ## Limits of the result
 
@@ -50,6 +52,7 @@ The disagreement result for different halvings, the variant allowing a new selec
 
 The following proof modules come from earlier papers by twinheterodox. The only changes are the module paths of local imports. They are compiled and checked in this project.
 
+- [LambertVariation](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/LambertVariation) has 70 modules here.
 - [SparseLambert](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/SparseLambert) has 17 modules here.
 - [CoprimeSums](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/00c263ff11582d777c3cfa222ecdbfcd77471b2c/coprime-fibonacci-lucas/lean/CoprimeSums) has 4 modules here.
 - [PrimeWords](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/ccb6f0e7ae511351a5a24dac88c8b9b85c39e50a/ordered-prime-lambert-sums/lean/PrimeWords) has 12 modules here.

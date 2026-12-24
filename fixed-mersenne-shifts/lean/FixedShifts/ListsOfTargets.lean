@@ -1,4 +1,5 @@
 module
+public import FixedShifts.FullSum
 public import FixedShifts.Threshold
 
 @[expose] public section
@@ -27,24 +28,23 @@ theorem sufficient (hir : Irrational (∑' a, weight ordinary a)) (x : ℚ) :
 
 end Screen
 
-/-- A single list works for all positive rationals. The only external theorem is
-Erdős's irrationality of the complete Lambert series at base two. -/
-theorem all_rationals (hir : Irrational (∑' a, weight ordinary a)) (b : ℕ)
+/-- A single list works for all positive rationals. -/
+theorem all_rationals (b : ℕ)
     (g : ℕ → ℝ) (hg : Tendsto g atTop atTop) :
     ∃ E : ℕ → Bool, (∀ i < b, E i = false) ∧ light E ∧
       (∀ᶠ N in atTop, (#(through E N):ℝ) ≤ g N * Nat.log 2 N) ∧
       ∀ x : ℚ, 0 < x → represents E x := by
   obtain ⟨F,hb,ht,hg'⟩ := Screen.vary g hg b
   refine ⟨F.pattern,fun i hi => F.untouched (hi.trans_le hb),F.light_pattern,hg',fun x => ?_⟩
-  obtain ⟨k,hk⟩ := Screen.sufficient hir x
+  obtain ⟨k,hk⟩ := Screen.sufficient ordinary_irrational x
   exact hk F (ht.eventually (eventually_ge_atTop k))
 
 /-- A prescribed finite set of targets permits a logarithmic bound. -/
-theorem finite_list (hir : Irrational (∑' a, weight ordinary a)) (b : ℕ) (s : Finset ℚ) :
+theorem finite_list (b : ℕ) (s : Finset ℚ) :
     ∃ (E : ℕ → Bool) (C : ℕ), (∀ i < b, E i = false) ∧ light E ∧
       (∀ N, #(through E N) ≤ C * Nat.log 2 N) ∧
       ∀ x ∈ s, 0 < x → represents E x := by
-  choose k hk using Screen.sufficient hir
+  choose k hk using Screen.sufficient ordinary_irrational
   obtain ⟨F,hb,ht,C'⟩ := Screen.fixed (2000 + s.sup k) b (by omega)
   refine ⟨F.pattern,_,fun i hi => F.untouched (hi.trans_le hb),F.light_pattern,C',?_⟩
   intro x hx

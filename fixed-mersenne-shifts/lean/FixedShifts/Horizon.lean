@@ -77,11 +77,11 @@ theorem horizon (hir : Irrational (∑' a, weight ordinary a)) (a : ℕ) (q : �
 end Screen
 
 /-- With no changes, ordinary greedy search survives a polynomial number of steps. -/
-theorem ordinary_horizon (hir : Irrational (∑' a, weight ordinary a)) (x : ℚ) (hx : 0 < x) :
+theorem ordinary_horizon (x : ℚ) (hx : 0 < x) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ m : ℕ in atTop, ∀ n ≤ ⌊(m:ℝ)^(1+δ)⌋₊,
       greedy (weight ordinary) ((x:ℝ)/2^m) n ≤ ∑' j, weight ordinary (j+n) := by
   obtain ⟨a,q,_,hq,he⟩ := Screen.normalize x hx
-  obtain ⟨e,hl,h⟩ := Screen.horizon hir a q
+  obtain ⟨e,hl,h⟩ := Screen.horizon ordinary_irrational a q
   refine ⟨1/e,by positivity,?_⟩
   filter_upwards [eventually_ge_atTop a,h] with m hm hh
   intro n hn
